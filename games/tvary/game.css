@@ -1,0 +1,10 @@
+.game-shell {
+  width: min(100% - 32px, 760px);
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 32px;
+}

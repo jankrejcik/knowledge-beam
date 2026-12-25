@@ -1,0 +1,808 @@
+{
+  "Vyjmenovaná slova": {
+    "B": [
+      {
+        "prompt": "b_t naživu",
+        "answer": "ý"
+      },
+      {
+        "prompt": "ob_vatel města",
+        "answer": "y"
+      },
+      {
+        "prompt": "b_t do bubnu",
+        "answer": "í"
+      },
+      {
+        "prompt": "ob_vatelka vesnice",
+        "answer": "y"
+      },
+      {
+        "prompt": "b_t na buben",
+        "answer": "í"
+      },
+      {
+        "prompt": "ob_dlí",
+        "answer": "y"
+      },
+      {
+        "prompt": "nab_t telefon",
+        "answer": "í"
+      },
+      {
+        "prompt": "b_dlení",
+        "answer": "y"
+      },
+      {
+        "prompt": "nab_ječka telefonu",
+        "answer": "í"
+      },
+      {
+        "prompt": "spolub_dlící",
+        "answer": "y"
+      },
+      {
+        "prompt": "vyb_t baterii",
+        "answer": "í"
+      },
+      {
+        "prompt": "náb_tek",
+        "answer": "y"
+      },
+      {
+        "prompt": "vyb_jená ve škole",
+        "answer": "í"
+      },
+      {
+        "prompt": "b_valý",
+        "answer": "ý"
+      },
+      {
+        "prompt": "dob_t pevnost",
+        "answer": "í"
+      },
+      {
+        "prompt": "b_k",
+        "answer": "ý"
+      },
+      {
+        "prompt": "dob_jet telefon",
+        "answer": "í"
+      },
+      {
+        "prompt": "kob_la",
+        "answer": "y"
+      },
+      {
+        "prompt": "b_lina v květináči",
+        "answer": "y"
+      },
+      {
+        "prompt": "ub_t komára",
+        "answer": "í"
+      },
+      {
+        "prompt": "b_linkový čaj",
+        "answer": "y"
+      },
+      {
+        "prompt": "rozb_t sklenici",
+        "answer": "í"
+      },
+      {
+        "prompt": "b_lí na louce",
+        "answer": "ý"
+      },
+      {
+        "prompt": "odb_t poledne",
+        "answer": "í"
+      },
+      {
+        "prompt": "b_strý žák",
+        "answer": "y"
+      },
+      {
+        "prompt": "v_r ve vodě",
+        "answer": "í"
+      },
+      {
+        "prompt": "b_ložravec",
+        "answer": "y"
+      },
+      {
+        "prompt": "v_řit prach",
+        "answer": "í"
+      }
+    ],
+    "F": [
+      {
+        "prompt": "f_lm",
+        "answer": "i"
+      },
+      {
+        "prompt": "f_gurka",
+        "answer": "i"
+      },
+      {
+        "prompt": "f_nále",
+        "answer": "i"
+      },
+      {
+        "prompt": "f_kový koláč",
+        "answer": "í"
+      },
+      {
+        "prompt": "f_zika ve škole",
+        "answer": "y"
+      },
+      {
+        "prompt": "f_zikální pokus",
+        "answer": "y"
+      },
+      {
+        "prompt": "f_zický test",
+        "answer": "y"
+      },
+      {
+        "prompt": "f_zikář ve třídě",
+        "answer": "y"
+      },
+      {
+        "prompt": "f_zikářka učí fyziku",
+        "answer": "y"
+      }
+    ],
+    "L": [
+      {
+        "prompt": "l_st na stromě",
+        "answer": "i"
+      },
+      {
+        "prompt": "žv_kat sousto",
+        "answer": "y"
+      },
+      {
+        "prompt": "l_stek do kina",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_žle",
+        "answer": "ý"
+      },
+      {
+        "prompt": "l_s na ovoce",
+        "answer": "i"
+      },
+      {
+        "prompt": "l_sý muž",
+        "answer": "y"
+      },
+      {
+        "prompt": "l_sovat výherce",
+        "answer": "i"
+      },
+      {
+        "prompt": "l_sina",
+        "answer": "y"
+      },
+      {
+        "prompt": "l_t vodu",
+        "answer": "í"
+      },
+      {
+        "prompt": "l_ska na rybníku",
+        "answer": "y"
+      },
+      {
+        "prompt": "l_tání draka",
+        "answer": "í"
+      },
+      {
+        "prompt": "pol_kat sousto",
+        "answer": "y"
+      },
+      {
+        "prompt": "l_bat maminku",
+        "answer": "í"
+      },
+      {
+        "prompt": "pl_tvat vodou",
+        "answer": "ý"
+      },
+      {
+        "prompt": "l_bivý film",
+        "answer": "í"
+      },
+      {
+        "prompt": "pl_šová hračka",
+        "answer": "y"
+      },
+      {
+        "prompt": "pl_nový sporák",
+        "answer": "y"
+      }
+    ],
+    "M": [
+      {
+        "prompt": "m_sa na stole",
+        "answer": "í"
+      },
+      {
+        "prompt": "m_š v díře",
+        "answer": "y"
+      },
+      {
+        "prompt": "m_ska s ovocem",
+        "answer": "i"
+      },
+      {
+        "prompt": "m_ška v lese",
+        "answer": "y"
+      },
+      {
+        "prompt": "m_ček",
+        "answer": "í"
+      },
+      {
+        "prompt": "m_ší ocásek",
+        "answer": "y"
+      },
+      {
+        "prompt": "m_řit na cíl",
+        "answer": "í"
+      },
+      {
+        "prompt": "hlem_žď na listu",
+        "answer": "ý"
+      },
+      {
+        "prompt": "m_ření délky",
+        "answer": "í"
+      },
+      {
+        "prompt": "m_r mezi lidmi",
+        "answer": "í"
+      },
+      {
+        "prompt": "m_lý úsměv",
+        "answer": "i"
+      },
+      {
+        "prompt": "m_lovat obrázek",
+        "answer": "i"
+      },
+      {
+        "prompt": "m_lovník češtiny",
+        "answer": "i"
+      },
+      {
+        "prompt": "m_lit se",
+        "answer": "ý"
+      },
+      {
+        "prompt": "om_l v diktátu",
+        "answer": "y"
+      },
+      {
+        "prompt": "zm_lit se",
+        "answer": "ý"
+      },
+      {
+        "prompt": "m_dlo",
+        "answer": "ý"
+      },
+      {
+        "prompt": "v_tat hosty",
+        "answer": "í"
+      },
+      {
+        "prompt": "m_dlová bublina",
+        "answer": "ý"
+      },
+      {
+        "prompt": "v_těz závodu",
+        "answer": "í"
+      },
+      {
+        "prompt": "m_čka nádobí",
+        "answer": "y"
+      },
+      {
+        "prompt": "v_tězství týmu",
+        "answer": "í"
+      },
+      {
+        "prompt": "m_šlenka dne",
+        "answer": "y"
+      },
+      {
+        "prompt": "v_tr na kopci",
+        "answer": "í"
+      },
+      {
+        "prompt": "m_slet na prázdniny",
+        "answer": "y"
+      },
+      {
+        "prompt": "v_taný host",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_myslet hru",
+        "answer": "y"
+      },
+      {
+        "prompt": "d_vadlo pro děti",
+        "answer": "i"
+      },
+      {
+        "prompt": "pom_slet na kamaráda",
+        "answer": "y"
+      }
+    ],
+    "P": [
+      {
+        "prompt": "v_ření prachu",
+        "answer": "í"
+      },
+      {
+        "prompt": "p_šný člověk",
+        "answer": "ý"
+      },
+      {
+        "prompt": "p_t vodu",
+        "answer": "í"
+      },
+      {
+        "prompt": "p_cha v srdci",
+        "answer": "y"
+      },
+      {
+        "prompt": "p_tí vody",
+        "answer": "í"
+      },
+      {
+        "prompt": "p_kat za chybu",
+        "answer": "y"
+      },
+      {
+        "prompt": "nap_t se vody",
+        "answer": "í"
+      },
+      {
+        "prompt": "p_řit se studem",
+        "answer": "ý"
+      },
+      {
+        "prompt": "p_tel s penězi",
+        "answer": "y"
+      },
+      {
+        "prompt": "vyp_t mléko",
+        "answer": "í"
+      },
+      {
+        "prompt": "p_tel s obilím",
+        "answer": "y"
+      },
+      {
+        "prompt": "p_tko pro ptáky",
+        "answer": "í"
+      },
+      {
+        "prompt": "p_žamo na spaní",
+        "answer": "y"
+      },
+      {
+        "prompt": "p_la na dřevo",
+        "answer": "i"
+      },
+      {
+        "prompt": "p_lník na nehty",
+        "answer": "i"
+      },
+      {
+        "prompt": "p_lovat dřevo",
+        "answer": "i"
+      },
+      {
+        "prompt": "p_lný žák",
+        "answer": "i"
+      },
+      {
+        "prompt": "p_líř domu",
+        "answer": "i"
+      }
+    ],
+    "S": [
+      {
+        "prompt": "s_n",
+        "answer": "y"
+      },
+      {
+        "prompt": "s_novec na návštěvě",
+        "answer": "y"
+      },
+      {
+        "prompt": "s_nek se směje",
+        "answer": "y"
+      },
+      {
+        "prompt": "s_la v rukou",
+        "answer": "í"
+      },
+      {
+        "prompt": "s_rové maso",
+        "answer": "y"
+      },
+      {
+        "prompt": "s_lný vítr",
+        "answer": "i"
+      },
+      {
+        "prompt": "s_rovátka ve sklenici",
+        "answer": "y"
+      },
+      {
+        "prompt": "s_lnice ve městě",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_soký strom",
+        "answer": "y"
+      },
+      {
+        "prompt": "s_rup na kašel",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_šina nad městem",
+        "answer": "ý"
+      },
+      {
+        "prompt": "s_tě na ryby",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_cházka parkem",
+        "answer": "y"
+      },
+      {
+        "prompt": "s_tko na čaj",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_chovatel psů",
+        "answer": "y"
+      },
+      {
+        "prompt": "s_tá barva",
+        "answer": "y"
+      },
+      {
+        "prompt": "v_zvednout ruku",
+        "answer": "y"
+      }
+    ],
+    "V": [
+      {
+        "prompt": "d_vák v hledišti",
+        "answer": "i"
+      },
+      {
+        "prompt": "n_t v plechu",
+        "answer": "ý"
+      },
+      {
+        "prompt": "d_vit se světu",
+        "answer": "i"
+      },
+      {
+        "prompt": "n_tovat plech",
+        "answer": "ý"
+      },
+      {
+        "prompt": "d_voká kachna",
+        "answer": "i"
+      },
+      {
+        "prompt": "n_ní ráno",
+        "answer": "y"
+      },
+      {
+        "prompt": "d_vný nápad",
+        "answer": "i"
+      },
+      {
+        "prompt": "d_chat zhluboka",
+        "answer": "ý"
+      },
+      {
+        "prompt": "t_chý hlas",
+        "answer": "i"
+      },
+      {
+        "prompt": "nad_chat se vzduchu",
+        "answer": "ý"
+      },
+      {
+        "prompt": "t_šina v lese",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_dechnout kouř",
+        "answer": "y"
+      },
+      {
+        "prompt": "t_ha batohu",
+        "answer": "í"
+      },
+      {
+        "prompt": "d_chnout na sklo",
+        "answer": "ý"
+      },
+      {
+        "prompt": "ž_t zdravě",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_r noční pták",
+        "answer": "ý"
+      },
+      {
+        "prompt": "ž_vot ve městě",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_skat radostí",
+        "answer": "ý"
+      },
+      {
+        "prompt": "ž_vý plot",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_let do Prahy",
+        "answer": "ý"
+      },
+      {
+        "prompt": "ž_viny pro rostliny",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_letní loď",
+        "answer": "ý"
+      },
+      {
+        "prompt": "ř_ct pravdu",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_tah v domě",
+        "answer": "ý"
+      },
+      {
+        "prompt": "ř_dit auto",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_kon na závodech",
+        "answer": "ý"
+      },
+      {
+        "prompt": "ř_dký les",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_rok soudu",
+        "answer": "ý"
+      },
+      {
+        "prompt": "v_běr zboží",
+        "answer": "ý"
+      },
+      {
+        "prompt": "v_hra v soutěži",
+        "answer": "ý"
+      },
+      {
+        "prompt": "kř_k v davu",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_zva k účasti",
+        "answer": "ý"
+      },
+      {
+        "prompt": "chv_le klidu",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_zkum vesmíru",
+        "answer": "ý"
+      },
+      {
+        "prompt": "chv_lka ticha",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_hled z okna",
+        "answer": "ý"
+      },
+      {
+        "prompt": "bl_zko domova",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_hoda pro žáky",
+        "answer": "ý"
+      },
+      {
+        "prompt": "bl_zký kamarád",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_jimečný den",
+        "answer": "ý"
+      },
+      {
+        "prompt": "kl_dný večer",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_jmenovaná slova",
+        "answer": "ý"
+      },
+      {
+        "prompt": "kl_t od dveří",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_letní tábor",
+        "answer": "ý"
+      },
+      {
+        "prompt": "klav_rní koncert",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_robek z dílny",
+        "answer": "ý"
+      },
+      {
+        "prompt": "kn_ha na stole",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_robce hraček",
+        "answer": "ý"
+      },
+      {
+        "prompt": "kn_hovna školy",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_voj rostlin",
+        "answer": "ý"
+      },
+      {
+        "prompt": "p_smeno A",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_raz ve tváři",
+        "answer": "ý"
+      },
+      {
+        "prompt": "p_snička pro děti",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_živa sportovce",
+        "answer": "ý"
+      },
+      {
+        "prompt": "p_sat dopis",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_bava na cestu",
+        "answer": "ý"
+      },
+      {
+        "prompt": "p_sanka do školy",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_tvarný kroužek",
+        "answer": "ý"
+      }
+    ],
+    "Z": [
+      {
+        "prompt": "z_ma v horách",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_tisk knihy",
+        "answer": "ý"
+      },
+      {
+        "prompt": "z_mní kabát",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_ška domu",
+        "answer": "ý"
+      },
+      {
+        "prompt": "je z_ma",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_šková budova",
+        "answer": "ý"
+      },
+      {
+        "prompt": "brz_ ráno",
+        "answer": "y"
+      },
+      {
+        "prompt": "v_stup na jeviště",
+        "answer": "ý"
+      },
+      {
+        "prompt": "h_storka ze školy",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_let s rodinou",
+        "answer": "ý"
+      },
+      {
+        "prompt": "h_storie města",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_čitka v hlase",
+        "answer": "ý"
+      },
+      {
+        "prompt": "h_řiště za školou",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_měna názorů",
+        "answer": "ý"
+      },
+      {
+        "prompt": "kl_č v zámku",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_borný nápad",
+        "answer": "ý"
+      },
+      {
+        "prompt": "k_ček od skříňky",
+        "answer": "í"
+      },
+      {
+        "prompt": "v_chod slunce",
+        "answer": "ý"
+      },
+      {
+        "prompt": "k_no ve městě",
+        "answer": "i"
+      },
+      {
+        "prompt": "v_uka matematiky",
+        "answer": "ý"
+      },
+      {
+        "prompt": "min_atura v muzeu",
+        "answer": "i"
+      }
+    ]
+  }
+}

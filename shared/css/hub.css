@@ -1,0 +1,155 @@
+body {
+  background-color: #f4f7ef;
+  background-image: radial-gradient(#d5e5cb 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.hub {
+  width: min(100% - 32px, 960px);
+  margin: 0 auto;
+  padding: 72px 0 96px;
+}
+
+.hub__intro {
+  max-width: 620px;
+  margin-bottom: 52px;
+}
+
+.hub__eyebrow {
+  margin: 0 0 8px;
+  color: #b44221;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 600px;
+  margin-bottom: 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+
+.hub__lead {
+  margin-bottom: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid #202633;
+}
+
+.section-heading h2 {
+  margin-bottom: 10px;
+  font-size: 1.25rem;
+}
+
+.section-heading p {
+  margin-bottom: 10px;
+  color: #5a6471;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.game-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 148px;
+  padding: 20px;
+  border: 2px solid #202633;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 5px 5px 0 #202633;
+  text-decoration: none;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.game-card:hover,
+.game-card:focus-visible {
+  box-shadow: 8px 8px 0 #202633;
+  outline: 3px solid #f0bb35;
+  outline-offset: 3px;
+  transform: translate(-3px, -3px);
+}
+
+.game-card__badge {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 50%;
+  color: #202633;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.game-card--letters .game-card__badge {
+  background: #f0bb35;
+}
+
+.game-card--numbers .game-card__badge {
+  background: #8ed3c7;
+}
+
+.game-card--shapes .game-card__badge {
+  background: #eaa09c;
+}
+
+.game-card__content {
+  display: grid;
+  gap: 4px;
+}
+
+.game-card__content strong {
+  font-size: 1.25rem;
+}
+
+.game-card__content span {
+  color: #5a6471;
+  font-size: 0.9rem;
+}
+
+.game-card__arrow {
+  font-size: 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .hub {
+    padding-top: 48px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-card {
+    min-height: 112px;
+  }
+}

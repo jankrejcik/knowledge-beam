@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vyjmenovaná slova | Hraj a objevuj</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="game.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game-page">
+      <header class="game-header">
+        <a class="back-link" href="../../">Zpět na rozcestník</a>
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">Český jazyk</p>
+            <h1>Vyjmenovaná slova</h1>
+            <p class="game-rule">Odbouchni jen slova, kam patří tvrdé <strong>Y</strong>.</p>
+          </div>
+          <button class="restart-button" id="restart" type="button">Začít znovu</button>
+        </div>
+      </header>
+
+      <div class="game-layout">
+        <section class="play-area" aria-label="Herní plocha">
+          <div class="scoreboard" aria-label="Skóre hry">
+            <p><span>Správně odhaleno</span><output id="correct">0</output></p>
+            <p><span>Chybně označeno</span><output id="wrong">0</output></p>
+            <p><span>Nezachyceno</span><output id="missed">0</output></p>
+            <p><span>Bezpečně dopadlo</span><output id="safe">0</output></p>
+          </div>
+
+          <div class="game-board" id="game-board">
+            <div class="game-board__sky" aria-hidden="true"></div>
+            <div class="game-board__floor" aria-hidden="true"></div>
+          </div>
+
+          <p class="game-message" id="game-message" aria-live="polite">Hra běží.</p>
+        </section>
+
+        <aside class="result-log" aria-labelledby="result-log-heading">
+          <h2 id="result-log-heading">Označená slova</h2>
+          <ul class="result-log__list" id="result-list" aria-live="polite"></ul>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

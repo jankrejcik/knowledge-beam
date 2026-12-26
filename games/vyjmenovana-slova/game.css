@@ -12,7 +12,7 @@ body {
 .game-page {
   width: min(100% - 32px, 1100px);
   margin: 0 auto;
-  padding: 32px 0 64px;
+  padding: 16px 0 24px;
 }
 
 .back-link {
@@ -26,7 +26,7 @@ body {
   align-items: end;
   justify-content: space-between;
   gap: 24px;
-  margin: 38px 0 28px;
+  margin: 12px 0 16px;
 }
 
 .eyebrow {
@@ -41,13 +41,13 @@ body {
 h1 {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(1.6rem, 4vw, 3rem);
   letter-spacing: 0;
   line-height: 1;
 }
 
 .game-rule {
-  margin: 14px 0 0;
+  margin: 6px 0 0;
   font-size: 1.125rem;
 }
 
@@ -99,7 +99,7 @@ h1 {
 .result-log__list {
   display: grid;
   gap: 8px;
-  max-height: 620px;
+  max-height: min(660px, 100dvh - 260px);
   margin: 0;
   padding: 12px;
   overflow-y: auto;
@@ -113,20 +113,20 @@ h1 {
   border-radius: 6px;
   color: #202633;
   font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.result-log__item--clicked-correct {
-  background: #c9e6b6;
+.result-log__list:empty::after {
+  content: "Tady uvidíš doplněná slova.";
+  color: #5a6471;
+  padding: 8px;
 }
 
-.result-log__item--clicked-wrong {
-  background: #f3c4c0;
-}
-
-.result-log__item--landed-wrong {
-  background: #b44221;
-  color: #ffffff;
-}
+#correct { color: #286035; }
+#wrong { color: #a42e20; }
 
 .scoreboard {
   display: grid;
@@ -142,9 +142,9 @@ h1 {
 .scoreboard p {
   display: grid;
   gap: 2px;
-  min-height: 70px;
+  min-height: 54px;
   margin: 0;
-  padding: 10px 14px;
+  padding: 6px 12px;
   background: #fffdf5;
 }
 
@@ -165,20 +165,16 @@ h1 {
 .game-board {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 1 / 1;
-  min-height: 360px;
+  height: clamp(280px, 100dvh - 350px, 660px);
+  display: grid;
+  place-items: center;
+  user-select: none;
   border: 2px solid #202633;
   background: #d9eef3;
   isolation: isolate;
 }
 
-.game-board--ready {
-  cursor: pointer;
-}
-
-.game-board--word-under-pointer {
-  cursor: crosshair;
-}
+.game-board:has(#start:not([hidden])) { cursor: pointer; }
 
 .game-board__sky {
   position: absolute;
@@ -201,6 +197,9 @@ h1 {
 .falling-word {
   position: absolute;
   top: 0;
+  left: 0;
+  width: max-content;
+  max-width: calc(100% - 16px);
   z-index: 1;
   min-width: 104px;
   min-height: 50px;
@@ -209,7 +208,7 @@ h1 {
   border-radius: 6px;
   background: #fffdf5;
   color: #202633;
-  cursor: crosshair;
+  cursor: pointer;
   font-size: clamp(1.1rem, 3vw, 1.45rem);
   font-weight: 800;
   letter-spacing: 0.03em;
@@ -217,56 +216,84 @@ h1 {
   transition: opacity 120ms ease;
 }
 
-.falling-word:hover,
-.falling-word:focus-visible,
-.falling-word--pointer-hover {
-  background: #f0bb35;
+.falling-word.target, .falling-word:focus-visible {
+  outline: 4px solid #202633;
+  outline-offset: 3px;
+  background: #ffda72;
+  z-index: 2;
 }
+
+.falling-word:disabled {
+  pointer-events: none;
+  z-index: 0;
+}
+
+.correct { background: #c9e6b6; }
+.wrong { background: #f3c4c0; }
+.missed { background: #ffe2aa; }
 
 .word-blank {
-  position: relative;
   display: inline-block;
-  min-width: 0.52em;
+  min-width: 0.8em;
+  color: #aa391d;
 }
 
-.word-blank--long::after {
-  position: absolute;
-  top: 0.08em;
-  left: 50%;
-  color: currentcolor;
-  content: "\00b4";
-  font-size: 0.8em;
-  font-weight: 700;
-  transform: translateX(-50%);
-}
-
-.falling-word--landed,
-.falling-word--landed:hover {
+.answers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 12px 14px 15px;
+  border: 2px solid #202633;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
   background: #fffdf5;
+}
+
+.answers button, .ghost {
+  font: bold 2rem Georgia, serif;
+  background: #8ed3c7;
+  color: #202633;
+  border: 2px solid #202633;
+  border-radius: 8px;
   box-shadow: 3px 3px 0 #202633;
-  color: #202633;
-  cursor: default;
+  height: 54px;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
 }
 
-.falling-word--clicked-correct,
-.falling-word--clicked-correct:hover {
-  background: #c9e6b6;
-  color: #202633;
-  cursor: default;
+.answers button:nth-child(n+3) { background: #ffd074; }
+.answers button:disabled { opacity: 0.55; cursor: default; }
+.answers button.dragging, .answers button[aria-pressed="true"] {
+  cursor: grabbing;
+  background: #202633;
+  color: white;
+  box-shadow: none;
+  transform: translate(2px, 2px);
 }
 
-.falling-word--clicked-wrong,
-.falling-word--clicked-wrong:hover {
-  background: #f3c4c0;
-  color: #202633;
-  cursor: default;
+.ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+  background: #fffdf5;
+  width: 48px;
+  height: 48px;
+  line-height: 42px;
+  text-align: center;
+  transform: translate(-50%, -165%);
 }
 
-.falling-word--landed-wrong,
-.falling-word--landed-wrong:hover {
-  background: #b44221;
-  color: #ffffff;
-  cursor: default;
+.ghost::after {
+  position: absolute;
+  content: "";
+  left: 16px;
+  top: 71px;
+  width: 12px;
+  height: 12px;
+  background: #202633;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px white;
 }
 
 .game-message {
@@ -277,23 +304,18 @@ h1 {
 }
 
 @media (max-width: 640px) {
-  .game-page {
-    padding-top: 24px;
-  }
-
-  .game-heading {
-    align-items: start;
-    flex-direction: column;
-    margin: 28px 0 24px;
-  }
-
-  .game-board {
-    min-height: 0;
-  }
-
+  .game-page { padding-top: 10px; }
+  .game-heading { gap: 8px; align-items: center; margin: 10px 0; }
+  .game-rule { font-size: 0.9rem; }
+  .eyebrow { display: none; }
+  .game-board { height: clamp(280px, 100dvh - 335px, 600px); }
+  .falling-word { font-size: clamp(15px, 4.7vw, 19px); padding: 8px; }
+  .restart-button { padding: 0 8px; font-size: 0.85rem; }
+  .answers { gap: 8px; padding: 8px 8px 12px; }
+  .scoreboard output { font-size: 1.15rem; }
   .scoreboard p {
-    min-height: 64px;
-    padding: 8px 10px;
+    min-height: 48px;
+    padding: 6px 4px;
   }
 
   .scoreboard span {

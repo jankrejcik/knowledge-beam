@@ -49,27 +49,26 @@
       </label>
     </div>
     <section>
-      <div id="display" class="display" aria-live="polite">
-        <p id="task"></p>
-        <h2 id="prompt"></h2>
-        <div id="answer" hidden>
-          <h2 id="word"></h2>
-          <p id="example"></p>
-          <p id="rule"></p>
+      <div class="display" aria-live="polite">
+        <div id="display">
+          <p id="task"></p>
+          <h2 id="prompt"></h2>
+          <div id="answer" hidden>
+            <h2 id="word"></h2>
+            <p id="example"></p>
+            <p id="rule"></p>
+          </div>
+          <p id="status"></p>
         </div>
         <div class="row" id="controls" hidden>
           <button id="normal">Přečíst</button>
           <button id="slow">Pomalu</button>
-          <button id="help" aria-controls="hint" aria-expanded="false" hidden>Nápověda</button>
         </div>
-        <p id="status"></p>
+        <p id="hint" role="status" hidden>Táhni po tlačítku a pusť</p>
       </div>
-      <div class="pad">
-        <p id="hint" role="status" hidden>Táhni po tlačítku a pusť<br><strong>→ Věděl jsem　↑ Nevěděl jsem</strong></p>
-        <button id="hold" class="primary">
-          <span id="action">Podrž pro odpověď</span>
-        </button>
-      </div>
+      <button id="hold" class="primary">
+        <span id="action">Podrž pro odpověď</span>
+      </button>
     </section>
   </main>
 </body>

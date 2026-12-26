@@ -53,7 +53,6 @@ function speak(text, rate = 0.9) {
 
 function showHint(visible) {
   $("hint").hidden = !visible;
-  $("help").setAttribute("aria-expanded", String(visible));
 }
 
 function resetPress() {
@@ -69,7 +68,6 @@ function nextCard() {
   card = deck.shift();
   $("action").textContent = "Podrž pro odpověď";
   $("controls").hidden = !card.promptSpeech;
-  $("help").hidden = true;
   if ($("auto").checked && card.promptSpeech) speak(sentence(card.promptSpeech));
   else stopAudio();
   $("display").scrollTop = 0;
@@ -120,7 +118,6 @@ function reveal() {
   if (!$("answer").hidden) return;
   $("answer").hidden = false;
   $("controls").hidden = false;
-  $("help").hidden = false;
   if ($("auto").checked && !card.reverse) playAnswer();
 }
 
@@ -221,7 +218,6 @@ function replay(rate) {
 }
 $("normal").onclick = () => replay(0.9);
 $("slow").onclick = () => replay(0.65);
-$("help").onclick = () => showHint($("hint").hidden);
 $("auto").onchange = () => { if (!$("auto").checked) stopAudio(); };
 synth?.getVoices();
 restart();

@@ -16,7 +16,7 @@ select, button { background: white; border: 1px solid #bdceca; color: inherit; b
 select { display: block; width: 100%; margin-top: 6px; padding: 11px 8px; font-weight: 400 }
 section { background: #fff; padding: 16px; text-align: center; border: 1px solid #dfe4da; border-radius: 26px; box-shadow: 0 14px 36px #21382209 }
 p { margin: 0 }
-#task, #translation { color: #516967 }
+#task, #rule { color: #516967 }
 #task { font-weight: 600 }
 h2 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.25; margin: 8px auto; overflow-wrap: anywhere }
 mark { background: linear-gradient(transparent 65%, #ffe098 65%); color: inherit }
@@ -27,7 +27,11 @@ button:hover { background: #eff7f3 }
 .primary:hover { background: #0b5149 }
 :focus-visible { outline: 3px solid #cb8010; outline-offset: 3px }
 .row { flex-wrap: wrap; justify-content: center; margin-top: 16px }
-.display { display: flex; flex-direction: column; justify-content: center; min-height: clamp(260px, 38dvh, 360px); padding: 14px 0 }
+.display { display: flex; flex-direction: column; min-height: clamp(260px, 38dvh, 360px); padding: 14px 0 }
+.display:has(#answer[hidden]) { justify-content: center }
+#answer { margin-top: 12px; border-top: 1px solid #dfe4da }
+#answer[data-concealed] { visibility: hidden }
+#word { color: #14675e; margin-bottom: 0 }
 #example { font-size: clamp(1.2rem, 4vw, 1.65rem); color: #14675e; font-weight: 600 }
 #status:not(:empty) { margin-top: 10px; font-size: .9rem; color: #91440a }
 #hold { width: 100%; min-height: clamp(96px, 16dvh, 160px); font-size: 1.2rem; border-radius: 18px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }

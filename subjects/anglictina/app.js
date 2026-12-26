@@ -54,8 +54,7 @@ function ready() {
   $("task").textContent = grammar ? "Doplňování sloves" : "Překlad";
   $("prompt").lang = "cs";
   $("prompt").textContent = "Podrž plochu dole.";
-  $("example").textContent = $("translation").textContent = "";
-  $("repeat").hidden = true;
+  $("answer").hidden = true;
   $("action").textContent = "Podrž pro otázku";
 }
 
@@ -67,29 +66,30 @@ function begin(source) {
   card = deck.shift();
   hold.setAttribute("data-held", "");
   $("action").textContent = "Pusť pro odpověď";
-  $("repeat").hidden = true;
-  $("example").textContent = $("translation").textContent = "";
   $("task").textContent = card.base ? "Doplň tvar slovesa " + card.base
     : card.reverse ? "Přelož do češtiny" : "Přelož do angličtiny";
   $("prompt").lang = card.base || card.reverse ? "en" : "cs";
   const target = card.focus || "_";
   const index = card.prompt.lastIndexOf(target);
   const mark = document.createElement("mark");
-  mark.textContent = card.focus || "___";
-  $("prompt").replaceChildren(card.prompt.slice(0, index), mark, card.prompt.slice(index + target.length));
+  const prompt = sentence(card.prompt);
+  mark.textContent = card.focus ? prompt.slice(index, index + target.length) : "___";
+  $("prompt").replaceChildren(prompt.slice(0, index), mark, prompt.slice(index + target.length));
+
+  // Reserve the exact space for this answer, including any wrapped lines.
+  $("answer").setAttribute("data-concealed", "");
+  $("answer").hidden = false;
+  $("word").lang = $("example").lang = card.reverse ? "cs" : "en";
+  $("word").textContent = sentence(card.answer).slice(0, -1);
+  $("example").textContent = sentence(card.reverse ? card.cs : card.en);
+  $("rule").textContent = card.rule || "";
 }
 
 function finish(source) {
   if (source !== heldBy) return;
   heldBy = null;
   hold.removeAttribute("data-held");
-  $("task").textContent = "Řešení";
-  $("prompt").lang = $("example").lang = card.reverse ? "cs" : "en";
-  $("prompt").textContent = sentence(card.answer);
-  $("example").textContent = sentence(card.reverse ? card.cs : card.en);
-  $("translation").lang = card.reverse ? "en" : "cs";
-  $("translation").textContent = card.rule || sentence(card.prompt);
-  $("repeat").hidden = false;
+  $("answer").removeAttribute("data-concealed");
   $("action").textContent = "Podrž pro další otázku";
   if ($("auto").checked) play();
 }

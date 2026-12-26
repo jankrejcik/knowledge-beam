@@ -18,9 +18,9 @@ section { background: #fff; padding: 16px; text-align: center; border: 1px solid
 p { margin: 0 }
 #task, #rule { color: #516967 }
 #task { font-weight: 600 }
-#task strong { font: 800 1.35em/1.2 "Segoe UI", sans-serif; padding: 0 .28em }
+#task strong { font: 800 1.35em/1.2 "Segoe UI", sans-serif }
 h2 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.25; margin: 8px auto; overflow-wrap: anywhere }
-mark, #task strong { color: #382600; background: #ffe192; border-radius: .18em; box-decoration-break: clone }
+mark, #task strong { color: inherit; background: linear-gradient(transparent 65%, var(--highlight, #ffe098) 65%) }
 #prompt mark[lang] { font-style: italic }
 button, select { cursor: pointer }
 button { justify-content: center; min-height: 48px; color: #14675e }
@@ -69,7 +69,7 @@ section:not(:has([data-held])) .display:has(#answer[hidden]) { justify-content: 
   #rule { font-size: .88rem }
 }
 @media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark }
+  :root { color-scheme: dark; --highlight: #956911 }
   body { background: #101b1c; color: #eef7f4 }
   section, select, .row button { background: #1b2b2c; border-color: #506869 }
   a, small, .row button, #word, #example { color: #96e5d1 }
@@ -77,5 +77,5 @@ section:not(:has([data-held])) .display:has(#answer[hidden]) { justify-content: 
   #task, #rule { color: #c4d6d3 }
   #answer { border-top-color: #506869 }
   #status:not(:empty) { color: #ffba97 }
-  mark, #task strong { color: #241900; background: #ffd376 }
+  #task strong { color: #eef7f4 }
 }

@@ -19,9 +19,12 @@ function sentence(text) {
   return text[0].toUpperCase() + text.slice(1).replace(/\.$/, "") + ".";
 }
 
-function play(rate = 0.9) {
+function playAnswer(rate = 0.9) {
+  speak(card.speech || sentence(card.english || card.answer) + " " + sentence(card.en), rate);
+}
+
+function speak(text, rate = 0.9) {
   stopAudio();
-  const text = card.speech || sentence(card.english || card.answer) + " " + sentence(card.en);
   let retries = 10;
   function start() {
     const voices = synth?.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) || [];
@@ -69,9 +72,10 @@ function begin(source) {
   startedAt = performance.now();
   $("hint").hidden = true;
   heldBy = source;
-  stopAudio();
   if (!deck.length) deck = lesson($("topic").value, $("direction").value);
   card = deck.shift();
+  if ($("auto").checked && card.promptSpeech) speak(sentence(card.promptSpeech));
+  else stopAudio();
   hold.setAttribute("data-held", "");
   $("action").textContent = "Pusť pro odpověď";
   $("display").scrollTop = 0;
@@ -129,7 +133,8 @@ function finish(source) {
   hold.removeAttribute("data-held");
   $("answer").hidden = false;
   $("action").textContent = "Podrž pro další otázku";
-  if ($("auto").checked) play();
+  // The English prompt can still be playing when the Czech answer appears.
+  if ($("auto").checked && !card.reverse) playAnswer();
 }
 
 function interrupt() {
@@ -158,8 +163,8 @@ hold.onblur = () => { if (typeof heldBy === "string") interrupt(); };
 window.addEventListener("blur", interrupt);
 window.addEventListener("pagehide", () => { interrupt(); stopAudio(); });
 $("topic").onchange = $("direction").onchange = () => { deck = []; ready(); };
-$("normal").onclick = () => play();
-$("slow").onclick = () => play(0.65);
+$("normal").onclick = () => playAnswer();
+$("slow").onclick = () => playAnswer(0.65);
 $("auto").onchange = () => { if (!$("auto").checked) stopAudio(); };
 synth?.getVoices();
 ready();

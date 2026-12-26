@@ -148,6 +148,7 @@ export function lesson(topic, direction) {
     return shuffle(irregular.map(([base, past, participle, cs]) => ({
       base, cs, forms: [base, past, participle],
       // Isolated "read" needs a pronunciation hint for speech synthesis.
+      promptSpeech: base === "Read" ? "Reed" : base,
       speech: base === "Read" ? "Reed. Red. Red." : `${base}. ${past.replace(" / ", ", ")}. ${participle}.`,
     })));
   }
@@ -159,6 +160,7 @@ export function lesson(topic, direction) {
     if (!directions.length) directions = shuffle(["en", "en", "en", "cs", "cs"]);
     const reverse = (direction === "mix" ? directions.pop() : direction) === "cs";
     return { ...entry, reverse, prompt: reverse ? entry.en : entry.cs,
+      promptSpeech: reverse ? entry.en : null,
       focus: reverse ? entry.english : entry.inflected,
       answer: reverse ? entry.czech : entry.english };
   });

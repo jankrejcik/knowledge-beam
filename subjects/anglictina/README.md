@@ -1,0 +1,71 @@
+# Angličtina 2.0 – hodnocení a opakování
+
+## Co zažije hráč
+
+Hráč se hodnotí sám. Doprava znamená „věděl jsem“, nahoru „nevěděl jsem“. Stejně fungují šipky po odkrytí odpovědi. Samotné odkrytí, přehrání nebo zrušení gesta historii nemění.
+
+| Situace | Chování |
+|---|---|
+| Nová karta | Má základní váhu 1. |
+| Chyba v běžném režimu | Stejná karta včetně směru se vrátí po čtyřech dalších kartách, i přes konec balíčku. |
+| Chyba v „Náhodně · vše“ | Každá sedmice obsahuje po jedné kartě z každého tématu. Chyba ze sedmice 1 se vrátí v sedmici 3. Mezitím přijde jedna jiná karta téhož tématu. |
+| Chyba při opravném pokusu | Započítá se do historie. Další okamžitý opravný pokus nevytvoří, aby hráč postupoval i při sérii chyb. |
+| Další průchod | Slabší karty mají vyšší šanci přijít dříve. Každá karta přijde v základním průchodu jednou, opravné pokusy jsou navíc. |
+| Změna tématu, směru nebo obnovení stránky | Zahodí rozpracované pořadí a čekající opravy. Nové pořadí vychází z uložené historie. |
+
+Slovíčka mají samostatnou historii pro každý směr i pro různé cíle ve stejné frázi. „Všechna slovíčka“ a „Náhodně“ sdílejí výsledky s jednotlivými tématy. Ve střídavém režimu dostane každá položka před losováním jeden směr, ve skupinách po pěti se přidělují tři překlady do AJ a dva do ČJ. Po seřazení a opravách může být poměr v krátké sérii jiný. Gramatika a nepravidelná slovesa směr nemají.
+
+## Jak ladit výběr
+
+Váha ovlivňuje pořadí uvnitř balíčku. Počty jednotlivých témat v náhodném režimu zůstávají vyrovnané. Hra zatím neplánuje opakování podle kalendáře.
+
+V `review.js` funkce `weight` čte nejvýše sedm odpovědí od nejnovější. Správná přičte 1, chyba odečte 1. Příspěvek každé starší odpovědi se násobí další mocninou 0,6. Váha je `2 ** (-skóre)`.
+
+| Historie od nejstarší | Skóre | Váha |
+|---|---:|---:|
+| žádná | 0 | 1 |
+| ✓ | 1 | 0,50 |
+| ✗ | −1 | 2 |
+| ✓ ✗ | −0,4 | 1,32 |
+| ✗ ✓ | 0,4 | 0,76 |
+| 7× ✓ | 2,43 | 0,19 |
+| 7× ✗ | −2,43 | 5,39 |
+
+V `lesson.js` funkce `rounds` každé kartě vylosuje klíč `-ln(1-U) / váha`, kde U je rovnoměrné náhodné číslo z [0, 1). Nejmenší klíč vyhrává. Ze dvou karet s vahami 2 a 0,5 přijde první před druhou v 80 % losování. Přednost mají naplánované opravy. Při běžném výběru se přeskočí nedávno zobrazená ID, pokud zbývá jiná možnost. Pořadí se přepočítá až při sestavení dalšího balíčku daného tématu.
+
+| Co chceme změnit | Kde a jak | Co sledovat |
+|---|---|---|
+| Rychlejší návrat po chybě | V `practice` sniž `retryGap` ze 4, u náhodného režimu z 1. Jednotkou je tah daného balíčku. | Úspěch při opravě a při příštím běžném výskytu téže karty. Příliš krátká mezera může měřit jen krátkodobou paměť. |
+| Větší vliv poslední odpovědi oproti starším | Ve `weight` sniž 0,6. | Jak rychle se po sérii chyb karta vrací k běžné prioritě. |
+| Větší rozdíl mezi slabými a silnými | Ve `weight` zvyš základ mocniny 2. Hodnota 1 vypne vážení. | Podíl nových karet v prvních 20 tazích a různorodost krátkých lekcí. |
+| Změna poměru směrů | V `lesson` uprav pole `directions`. | Úspěšnost a počet pokusů zvlášť pro každý směr. |
+
+Při srovnání variant měň jeden parametr a použij stejné výchozí historie. Pro test pořadí opakuj losování mnohokrát. Pro posouzení učení odděl opravy od běžných pokusů. Uvedené metriky jsou návrh pro experiment, aplikace nesbírá analytiku.
+
+## Uložení v2
+
+`app.js` předá známku do `review.record` a stejnou známkou posune generátor `practice`. Každé ID má jeden bajt. Nula značí nehodnocenou kartu. Nejvyšší nastavený bit je zarážka, nižší bity jsou odpovědi. Bit 0 je nejnovější, 1 znamená úspěch a 0 chybu. Při první odpovědi začni zarážkou 1, posuň doleva a připoj odpověď. Po zaplnění zachovej zarážku v bitu 7 a posledních sedm odpovědí. Například ✓ ✗ ✓ dá `00001101`. V2 neuchovává čas, celkové počty ani příznak opravy.
+
+- Klíč v localStorage má tvar `knowledge-beam.english.v2:<encodeURIComponent(profile)>:<floor(id/128)>`. Pozice v bloku je `id % 128`. Zápis mění pouze dotčený blok.
+- Blok má 128 bajtů a v Base64 zabere 172 znaků. Pro ID 0–731 jde o šest bloků, 768 bajtů před převodem a 1 032 znaků po převodu bez klíčů a starých dat. Skutečná režie záleží na prohlížeči. Blok vznikne až při zápisu.
+- Výchozí profil je `guest`. Pro budoucí výběr hráče vytvoř `createReview(stáléIdHráče)` a restartuj lekci s touto instancí. Zobrazované jméno může být proměnlivé. Profily neposkytují ověření identity ani ochranu před jiným uživatelem prohlížeče.
+- Data jsou místní pro daný prohlížeč a origin. Beta a produkce je nesdílejí. Souběžné zápisy dvou oken do stejného bloku se mohou přepsat. Při chybě zápisu hra upozorní a drží výsledek v paměti. Další hodnocení téže karty zkusí zápis znovu.
+
+### Přechod z v1
+
+U hosta bez bajtu v2 hledá `legacyHistory` původní JSON podle kategorie, anglické věty nebo infinitivu a cílového slova. Poslední známku zná přesně. Ze zbývajících počtů odhadne až šest předchozích odpovědí. Pro pozici i použije rozdíl zaokrouhlených hodnot `i × úspěšnost` a `(i−1) × úspěšnost`. První nové hodnocení uloží doplněnou historii do v2, v1 ponechá beze změny. Pokud se před převodem změní text tvořící starý klíč, je pro dohledání v1 potřeba zachovat původní klíč jako alias.
+
+### Rozšíření obsahu a formátu
+
+První číslo řádku je trvalé počáteční ID. Pořadí ani pravopis na v2 nemají vliv. Při změně významu přiděl nové ID. Vyřazená ID nikdy znovu nepoužívej. První volné ID je nyní **732**. Při přidání posuň tento údaj a aktualizuj testy.
+
+| Zdroj | Rezervace na řádek |
+|---|---|
+| `games/anglictina/questions.js` – verbs, adjectives | 4 ID. +0 a +1 pro hlavní slovo, +2 a +3 pro podstatné jméno. V každé dvojici je první směr do AJ. |
+| nouns | 2 ID pro oba směry |
+| sentences a `lesson.js` – irregular | 1 ID |
+| patterns | 8 ID podle pevných posunů v `subjects`. Další podměty potřebují nový rozsah mimo stávající bloky. |
+
+Nové téma přidej do nabídky v `index.html`, tvorby karet v `lesson` a seznamu `topics` pro náhodný režim. Uprav viditelnost směru v `app.js` a ověř unikátnost všech ID. Při změně bodování lze zachovat bajty. Při změně významu bitů nebo velikosti bloků použij nový prefix a převod ze staré verze.
+
+Testy spustíš z kořene repozitáře příkazem `node --test subjects/anglictina/review.test.mjs`. Při samostatném nasazení přibal také `review.js` vedle `app.js` a `lesson.js`.

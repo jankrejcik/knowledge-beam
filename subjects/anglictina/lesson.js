@@ -1,120 +1,125 @@
 import { vocabulary, questions } from "../../games/anglictina/questions.js";
 
-// Base form, past simple, past participle, Czech meaning (British English).
+// ID, base form, past simple, past participle, Czech meaning (British English).
+// Permanent first card ID per row (1 slot). Never renumber or reuse.
 const irregular = [
-  ["Be", "Was / Were", "Been", "Být"],
-  ["Become", "Became", "Become", "Stát se"],
-  ["Begin", "Began", "Begun", "Začít"],
-  ["Bend", "Bent", "Bent", "Ohnout"],
-  ["Bite", "Bit", "Bitten", "Kousnout"],
-  ["Blow", "Blew", "Blown", "Foukat"],
-  ["Break", "Broke", "Broken", "Rozbít"],
-  ["Bring", "Brought", "Brought", "Přinést"],
-  ["Build", "Built", "Built", "Stavět"],
-  ["Buy", "Bought", "Bought", "Koupit"],
-  ["Catch", "Caught", "Caught", "Chytit"],
-  ["Choose", "Chose", "Chosen", "Vybrat"],
-  ["Come", "Came", "Come", "Přijít"],
-  ["Cost", "Cost", "Cost", "Stát (o ceně)"],
-  ["Cut", "Cut", "Cut", "Řezat"],
-  ["Dig", "Dug", "Dug", "Kopat"],
-  ["Do", "Did", "Done", "Dělat"],
-  ["Draw", "Drew", "Drawn", "Kreslit"],
-  ["Drink", "Drank", "Drunk", "Pít"],
-  ["Drive", "Drove", "Driven", "Řídit"],
-  ["Eat", "Ate", "Eaten", "Jíst"],
-  ["Fall", "Fell", "Fallen", "Spadnout"],
-  ["Feed", "Fed", "Fed", "Krmit"],
-  ["Feel", "Felt", "Felt", "Cítit"],
-  ["Fight", "Fought", "Fought", "Bojovat"],
-  ["Find", "Found", "Found", "Najít"],
-  ["Fly", "Flew", "Flown", "Létat"],
-  ["Forget", "Forgot", "Forgotten", "Zapomenout"],
-  ["Forgive", "Forgave", "Forgiven", "Odpustit"],
-  ["Freeze", "Froze", "Frozen", "Zmrznout"],
-  ["Get", "Got", "Got", "Dostat"],
-  ["Give", "Gave", "Given", "Dát"],
-  ["Go", "Went", "Gone", "Jít"],
-  ["Grow", "Grew", "Grown", "Růst"],
-  ["Have", "Had", "Had", "Mít"],
-  ["Hear", "Heard", "Heard", "Slyšet"],
-  ["Hide", "Hid", "Hidden", "Schovat"],
-  ["Hit", "Hit", "Hit", "Udeřit"],
-  ["Hold", "Held", "Held", "Držet"],
-  ["Hurt", "Hurt", "Hurt", "Ublížit"],
-  ["Keep", "Kept", "Kept", "Ponechat si"],
-  ["Know", "Knew", "Known", "Vědět, znát"],
-  ["Learn", "Learnt", "Learnt", "Učit se"],
-  ["Leave", "Left", "Left", "Odejít"],
-  ["Lend", "Lent", "Lent", "Půjčit někomu"],
-  ["Let", "Let", "Let", "Dovolit"],
-  ["Lie", "Lay", "Lain", "Ležet"],
-  ["Light", "Lit", "Lit", "Zapálit"],
-  ["Lose", "Lost", "Lost", "Ztratit"],
-  ["Make", "Made", "Made", "Vyrobit"],
-  ["Mean", "Meant", "Meant", "Znamenat"],
-  ["Meet", "Met", "Met", "Potkat"],
-  ["Pay", "Paid", "Paid", "Platit"],
-  ["Put", "Put", "Put", "Položit"],
-  ["Read", "Read", "Read", "Číst"],
-  ["Ride", "Rode", "Ridden", "Jet na kole nebo na koni"],
-  ["Ring", "Rang", "Rung", "Zvonit"],
-  ["Rise", "Rose", "Risen", "Stoupat"],
-  ["Run", "Ran", "Run", "Běžet"],
-  ["Say", "Said", "Said", "Říct"],
-  ["See", "Saw", "Seen", "Vidět"],
-  ["Sell", "Sold", "Sold", "Prodat"],
-  ["Send", "Sent", "Sent", "Poslat"],
-  ["Shake", "Shook", "Shaken", "Třást"],
-  ["Shine", "Shone", "Shone", "Svítit"],
-  ["Shoot", "Shot", "Shot", "Střílet"],
-  ["Show", "Showed", "Shown", "Ukázat"],
-  ["Shut", "Shut", "Shut", "Zavřít"],
-  ["Sing", "Sang", "Sung", "Zpívat"],
-  ["Sit", "Sat", "Sat", "Sedět"],
-  ["Sleep", "Slept", "Slept", "Spát"],
-  ["Speak", "Spoke", "Spoken", "Mluvit"],
-  ["Spend", "Spent", "Spent", "Utratit, strávit čas"],
-  ["Stand", "Stood", "Stood", "Stát na nohou"],
-  ["Steal", "Stole", "Stolen", "Ukrást"],
-  ["Swim", "Swam", "Swum", "Plavat"],
-  ["Take", "Took", "Taken", "Vzít"],
-  ["Teach", "Taught", "Taught", "Učit někoho"],
-  ["Tear", "Tore", "Torn", "Roztrhnout"],
-  ["Tell", "Told", "Told", "Vyprávět"],
-  ["Think", "Thought", "Thought", "Myslet"],
-  ["Throw", "Threw", "Thrown", "Hodit"],
-  ["Understand", "Understood", "Understood", "Rozumět"],
-  ["Wake", "Woke", "Woken", "Probudit se"],
-  ["Wear", "Wore", "Worn", "Nosit na sobě"],
-  ["Win", "Won", "Won", "Vyhrát"],
-  ["Write", "Wrote", "Written", "Psát"],
+  [549, "Be", "Was / Were", "Been", "Být"],
+  [550, "Become", "Became", "Become", "Stát se"],
+  [551, "Begin", "Began", "Begun", "Začít"],
+  [552, "Bend", "Bent", "Bent", "Ohnout"],
+  [553, "Bite", "Bit", "Bitten", "Kousnout"],
+  [554, "Blow", "Blew", "Blown", "Foukat"],
+  [555, "Break", "Broke", "Broken", "Rozbít"],
+  [556, "Bring", "Brought", "Brought", "Přinést"],
+  [557, "Build", "Built", "Built", "Stavět"],
+  [558, "Buy", "Bought", "Bought", "Koupit"],
+  [559, "Catch", "Caught", "Caught", "Chytit"],
+  [560, "Choose", "Chose", "Chosen", "Vybrat"],
+  [561, "Come", "Came", "Come", "Přijít"],
+  [562, "Cost", "Cost", "Cost", "Stát (o ceně)"],
+  [563, "Cut", "Cut", "Cut", "Řezat"],
+  [564, "Dig", "Dug", "Dug", "Kopat"],
+  [565, "Do", "Did", "Done", "Dělat"],
+  [566, "Draw", "Drew", "Drawn", "Kreslit"],
+  [567, "Drink", "Drank", "Drunk", "Pít"],
+  [568, "Drive", "Drove", "Driven", "Řídit"],
+  [569, "Eat", "Ate", "Eaten", "Jíst"],
+  [570, "Fall", "Fell", "Fallen", "Spadnout"],
+  [571, "Feed", "Fed", "Fed", "Krmit"],
+  [572, "Feel", "Felt", "Felt", "Cítit"],
+  [573, "Fight", "Fought", "Fought", "Bojovat"],
+  [574, "Find", "Found", "Found", "Najít"],
+  [575, "Fly", "Flew", "Flown", "Létat"],
+  [576, "Forget", "Forgot", "Forgotten", "Zapomenout"],
+  [577, "Forgive", "Forgave", "Forgiven", "Odpustit"],
+  [578, "Freeze", "Froze", "Frozen", "Zmrznout"],
+  [579, "Get", "Got", "Got", "Dostat"],
+  [580, "Give", "Gave", "Given", "Dát"],
+  [581, "Go", "Went", "Gone", "Jít"],
+  [582, "Grow", "Grew", "Grown", "Růst"],
+  [583, "Have", "Had", "Had", "Mít"],
+  [584, "Hear", "Heard", "Heard", "Slyšet"],
+  [585, "Hide", "Hid", "Hidden", "Schovat"],
+  [586, "Hit", "Hit", "Hit", "Udeřit"],
+  [587, "Hold", "Held", "Held", "Držet"],
+  [588, "Hurt", "Hurt", "Hurt", "Ublížit"],
+  [589, "Keep", "Kept", "Kept", "Ponechat si"],
+  [590, "Know", "Knew", "Known", "Vědět, znát"],
+  [591, "Learn", "Learnt", "Learnt", "Učit se"],
+  [592, "Leave", "Left", "Left", "Odejít"],
+  [593, "Lend", "Lent", "Lent", "Půjčit někomu"],
+  [594, "Let", "Let", "Let", "Dovolit"],
+  [595, "Lie", "Lay", "Lain", "Ležet"],
+  [596, "Light", "Lit", "Lit", "Zapálit"],
+  [597, "Lose", "Lost", "Lost", "Ztratit"],
+  [598, "Make", "Made", "Made", "Vyrobit"],
+  [599, "Mean", "Meant", "Meant", "Znamenat"],
+  [600, "Meet", "Met", "Met", "Potkat"],
+  [601, "Pay", "Paid", "Paid", "Platit"],
+  [602, "Put", "Put", "Put", "Položit"],
+  [603, "Read", "Read", "Read", "Číst"],
+  [604, "Ride", "Rode", "Ridden", "Jet na kole nebo na koni"],
+  [605, "Ring", "Rang", "Rung", "Zvonit"],
+  [606, "Rise", "Rose", "Risen", "Stoupat"],
+  [607, "Run", "Ran", "Run", "Běžet"],
+  [608, "Say", "Said", "Said", "Říct"],
+  [609, "See", "Saw", "Seen", "Vidět"],
+  [610, "Sell", "Sold", "Sold", "Prodat"],
+  [611, "Send", "Sent", "Sent", "Poslat"],
+  [612, "Shake", "Shook", "Shaken", "Třást"],
+  [613, "Shine", "Shone", "Shone", "Svítit"],
+  [614, "Shoot", "Shot", "Shot", "Střílet"],
+  [615, "Show", "Showed", "Shown", "Ukázat"],
+  [616, "Shut", "Shut", "Shut", "Zavřít"],
+  [617, "Sing", "Sang", "Sung", "Zpívat"],
+  [618, "Sit", "Sat", "Sat", "Sedět"],
+  [619, "Sleep", "Slept", "Slept", "Spát"],
+  [620, "Speak", "Spoke", "Spoken", "Mluvit"],
+  [621, "Spend", "Spent", "Spent", "Utratit, strávit čas"],
+  [622, "Stand", "Stood", "Stood", "Stát na nohou"],
+  [623, "Steal", "Stole", "Stolen", "Ukrást"],
+  [624, "Swim", "Swam", "Swum", "Plavat"],
+  [625, "Take", "Took", "Taken", "Vzít"],
+  [626, "Teach", "Taught", "Taught", "Učit někoho"],
+  [627, "Tear", "Tore", "Torn", "Roztrhnout"],
+  [628, "Tell", "Told", "Told", "Vyprávět"],
+  [629, "Think", "Thought", "Thought", "Myslet"],
+  [630, "Throw", "Threw", "Thrown", "Hodit"],
+  [631, "Understand", "Understood", "Understood", "Rozumět"],
+  [632, "Wake", "Woke", "Woken", "Probudit se"],
+  [633, "Wear", "Wore", "Worn", "Nosit na sobě"],
+  [634, "Win", "Won", "Won", "Vyhrát"],
+  [635, "Write", "Wrote", "Written", "Psát"],
 ];
 
+// Permanent first card ID per row (8 slots). Never renumber or reuse.
 const patterns = [
-  ["have", "has", "a bike"], ["have", "has", "time"],
-  ["have", "has", "a question"], ["have", "has", "a dog"],
-  ["play", "plays", "tennis"], ["read", "reads", "every day"],
-  ["watch", "watches", "TV"], ["study", "studies", "English"],
-  ["go", "goes", "to school"], ["do", "does", "the dishes"],
-  ["like", "likes", "music"], ["wash", "washes", "the car"],
+  [636, "have", "has", "a bike"], [644, "have", "has", "time"],
+  [652, "have", "has", "a question"], [660, "have", "has", "a dog"],
+  [668, "play", "plays", "tennis"], [676, "read", "reads", "every day"],
+  [684, "watch", "watches", "TV"], [692, "study", "studies", "English"],
+  [700, "go", "goes", "to school"], [708, "do", "does", "the dishes"],
+  [716, "like", "likes", "music"], [724, "wash", "washes", "the car"],
 ];
+
+// Offsets are part of saved IDs.
+const subjects = [[0, "I"], [1, "You"], [2, "We"], [3, "They"], [4, "He"], [5, "She"], [6, "Tom"], [7, "My sister"]];
 
 function grammar(topic) {
   if (topic === "be") {
-    return questions("be").map(({ prompt, answer }) => ({
+    return questions("be").map(({ id, prompt, answer }) => ({ id,
       prompt, answer, base: "be", en: prompt.replace("_", answer),
       rule: "I am · he / she / it is · you / we / they are",
     }));
   }
   const cards = [];
-  for (const [base, third, rest] of patterns) {
+  for (const [id, base, third, rest] of patterns) {
     if ((topic === "have") !== (base === "have")) continue;
-    for (const subject of ["I", "You", "We", "They", "He", "She", "Tom", "My sister"]) {
+    for (const [offset, subject] of subjects) {
       const single = ["He", "She", "Tom", "My sister"].includes(subject);
       const answer = single ? third : base;
       const prompt = subject + " _ " + rest + ".";
-      cards.push({ prompt, answer, base, en: prompt.replace("_", answer),
+      cards.push({ id: id + offset, prompt, answer, base, en: prompt.replace("_", answer),
         rule: `He / she / it → ${third} · I / you / we / they → ${base}` });
     }
   }
@@ -129,39 +134,62 @@ function shuffle(items) {
   return items;
 }
 
-export function lesson(topic, direction) {
-  if (topic === "random") {
-    const topics = ["verbs", "nouns", "adjectives", "be", "have", "present", "irregular"];
-    const decks = topics.map(name => lesson(name, direction));
-    const rounds = Math.max(...decks.map(deck => deck.length));
-    const cards = [];
-    for (let round = 0; round < rounds; round++) {
-      const batch = topics.map((name, i) => {
-        if (!decks[i].length) decks[i] = lesson(name, direction);
-        return decks[i].shift();
-      });
-      cards.push(...shuffle(batch));
-    }
-    return cards;
-  }
+function lesson(topic, direction) {
   if (topic === "irregular") {
-    return shuffle(irregular.map(([base, past, participle, cs]) => ({
-      base, cs, forms: [base, past, participle],
+    return irregular.map(([id, base, past, participle, cs]) => ({
+      id, base, cs, forms: [base, past, participle],
       // Isolated "read" needs a pronunciation hint for speech synthesis.
       promptSpeech: base === "Read" ? "Reed" : base,
       speech: base === "Read" ? "Reed. Red. Red." : `${base}. ${past.replace(" / ", ", ")}. ${participle}.`,
-    })));
+    }));
   }
-  if (["be", "have", "present"].includes(topic)) return shuffle(grammar(topic));
+  if (["be", "have", "present"].includes(topic)) return grammar(topic);
   const topics = topic === "all" ? ["verbs", "nouns", "adjectives"] : [topic];
   const entries = shuffle(topics.flatMap(vocabulary));
   let directions = [];
   return entries.map(entry => {
     if (!directions.length) directions = shuffle(["en", "en", "en", "cs", "cs"]);
     const reverse = (direction === "mix" ? directions.pop() : direction) === "cs";
-    return { ...entry, reverse, prompt: reverse ? entry.en : entry.cs,
+    return { ...entry, id: entry.id + Number(reverse), reverse, prompt: reverse ? entry.en : entry.cs,
       promptSpeech: reverse ? entry.en : null,
       focus: reverse ? entry.english : entry.inflected,
       answer: reverse ? entry.czech : entry.english };
   });
+}
+
+const topics = ["verbs", "nouns", "adjectives", "be", "have", "present", "irregular"];
+
+function* rounds(topic, direction, review, retryGap) {
+  const recent = [];
+  const retries = new Map();
+  let queue = [];
+  for (let turn = 0; ; turn++) {
+    const retry = retries.get(turn);
+    retries.delete(turn);
+    // Weighted shuffle without replacement. Even mastered cards get a turn.
+    if (!retry && !queue.length) {
+      queue = lesson(topic, direction)
+        .map(card => ({ card, order: -Math.log(1 - Math.random()) / review.weight(card) }))
+        .sort((a, b) => a.order - b.order);
+    }
+    const index = retry ? -1 : queue.findIndex(item => !recent.includes(item.card.id));
+    const card = retry ?? queue.splice(Math.max(0, index), 1)[0].card;
+    recent.push(card.id);
+    if (recent.length > retryGap) recent.shift();
+    const grade = yield card;
+    if (!retry && grade === "missed") retries.set(turn + retryGap + 1, card);
+  }
+}
+
+export function* practice(topic, direction, review) {
+  if (topic !== "random") {
+    yield* rounds(topic, direction, review, 4);
+    return;
+  }
+  const decks = topics.map(name => ({ cards: rounds(name, direction, review, 1) }));
+  while (true) {
+    for (const deck of shuffle(decks)) {
+      deck.grade = yield deck.cards.next(deck.grade).value;
+    }
+  }
 }

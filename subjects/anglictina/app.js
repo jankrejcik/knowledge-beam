@@ -1,9 +1,12 @@
-import { lesson } from "./lesson.js";
+import { practice } from "./lesson.js";
+import { createReview } from "./review.js";
+
+const review = createReview();
 
 const $ = id => document.getElementById(id);
 const hold = $("hold");
 const synth = window.speechSynthesis;
-let deck = [], card, press;
+let deck, card, press;
 let utterance, pending;
 const hintThresholdMs = 450;
 const swipeDistance = 42;
@@ -61,11 +64,10 @@ function resetPress() {
   hold.removeAttribute("data-grade");
 }
 
-function nextCard() {
+function nextCard(grade) {
   resetPress();
   showHint(false);
-  if (!deck.length) deck = lesson($("topic").value, $("direction").value);
-  card = deck.shift();
+  card = deck.next(grade).value;
   $("action").textContent = "Podrž pro odpověď";
   $("controls").hidden = !card.promptSpeech;
   if ($("auto").checked && card.promptSpeech) speak(sentence(card.promptSpeech));
@@ -153,25 +155,10 @@ function showSwipe(axis, distance) {
   return grade;
 }
 
-function record(grade) {
-  const category = card.forms ? "irregular" : card.base ? "grammar" : card.reverse ? "cs" : "en";
-  const key = "knowledge-beam.english.v1:" + JSON.stringify([category, card.en || card.base, card.english]);
-  try {
-    const stats = JSON.parse(localStorage.getItem(key)) || { known: 0, missed: 0 };
-    stats[grade]++;
-    stats.last = grade;
-    stats.updated = Date.now();
-    localStorage.setItem(key, JSON.stringify(stats));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function finish(grade) {
   if (grade) {
-    const saved = record(grade);
-    nextCard();
+    const saved = review.record(card, grade);
+    nextCard(grade);
     if (!saved) $("status").textContent = "Prohlížeč neuložil hodnocení.";
     return;
   }
@@ -218,7 +205,7 @@ hold.onblur = () => { if (typeof press?.source === "string") cancelPress(); };
 window.addEventListener("blur", cancelPress);
 window.addEventListener("pagehide", () => { cancelPress(); stopAudio(); });
 function restart() {
-  deck = [];
+  deck = practice($("topic").value, $("direction").value, review);
   $("directionLabel").hidden = ["be", "have", "present", "irregular"].includes($("topic").value);
   nextCard();
 }

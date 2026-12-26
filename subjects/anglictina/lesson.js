@@ -130,6 +130,20 @@ function shuffle(items) {
 }
 
 export function lesson(topic, direction) {
+  if (topic === "random") {
+    const topics = ["verbs", "nouns", "adjectives", "be", "have", "present", "irregular"];
+    const decks = topics.map(name => lesson(name, direction));
+    const rounds = Math.max(...decks.map(deck => deck.length));
+    const cards = [];
+    for (let round = 0; round < rounds; round++) {
+      const batch = topics.map((name, i) => {
+        if (!decks[i].length) decks[i] = lesson(name, direction);
+        return decks[i].shift();
+      });
+      cards.push(...shuffle(batch));
+    }
+    return cards;
+  }
   if (topic === "irregular") {
     return shuffle(irregular.map(([base, past, participle, cs]) => ({
       base, cs, forms: [base, past, participle],

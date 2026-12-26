@@ -54,7 +54,7 @@ function ready() {
   $("directionLabel").hidden = grammar || topic === "irregular";
   $("task").lang = topic === "irregular" ? "en" : "cs";
   $("task").textContent = topic === "irregular" ? "Past & Present Perfect"
-    : grammar ? "Doplňování sloves" : "Překlad";
+    : topic === "random" ? "Náhodně · vše" : grammar ? "Doplňování sloves" : "Překlad";
   $("prompt").lang = "cs";
   $("prompt").textContent = "Podrž plochu dole.";
   $("answer").hidden = true;
@@ -69,12 +69,15 @@ function begin(source) {
   card = deck.shift();
   hold.setAttribute("data-held", "");
   $("action").textContent = "Pusť pro odpověď";
-  // Reserve the exact space for this answer, including any wrapped lines.
+  $("display").scrollTop = 0;
+  $("task").lang = card.forms ? "en" : "cs";
+  $("prompt").lang = "cs";
   $("answer").setAttribute("data-concealed", "");
   $("answer").hidden = false;
   $("word").lang = $("example").lang = card.reverse ? "cs" : "en";
   $("rule").textContent = card.rule || "";
   if (card.forms) {
+    $("task").textContent = "Past & Present Perfect";
     const verb = document.createElement("em");
     verb.lang = "en";
     verb.textContent = card.base;

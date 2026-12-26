@@ -1,10 +1,6 @@
-.game-shell {
-  width: min(100% - 32px, 760px);
-  margin: 0 auto;
-  padding: 48px 0;
+.answers button, .ghost {
+  font: bold clamp(1.25rem, 5vw, 1.75rem) "Trebuchet MS", sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
-.back-link {
-  display: inline-block;
-  margin-bottom: 32px;
-}
+.word-blank { min-width: 1.5em; }

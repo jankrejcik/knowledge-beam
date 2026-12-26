@@ -6,11 +6,14 @@ Spusť v kořeni projektu `python start_server.py` a otevři
 ## Pravidla
 
 - Kolo spustíš kliknutím do plochy. Tlačítko **Začít znovu** ihned spustí nové kolo.
-- Přetáhni i, í, y nebo ý na celou kartu. Zvýraznění označuje cíl bez ohledu na správnost.
+- V zásobníku je jedno písmeno pro každé z 10 slov. Přetáhni i, í, y nebo ý na kartu.
+  Stačí překryv dílku a karty. Při překryvu dvou karet rozhoduje větší společná plocha.
 - Písmeno a slovo můžeš také vybrat dvěma kliknutími nebo klávesami Tab a Enter.
 - Esc nebo puštění mimo kartu zruší tah bez penalizace.
 - Rozhoduje i délka samohlásky. Každé nedoplněné slovo se po dopadu počítá jako zmeškané.
-- Po 20 slovech se objeví výsledek. V seznamu jsou vždy správné tvary, u chyb i zvolené písmeno.
+- Po chybě nebo dopadu zmizí správný dílek pro vyřešenou kartu. Chybně zvolený zůstane.
+- Po 10 slovech se objeví výsledek. V seznamu jsou vždy správné tvary, u chyb i zvolené písmeno.
+- [Malá násobilka](http://127.0.0.1:8000/games/pocitani/) používá stejná pravidla s pěti příklady a vzestupně seřazenými výsledky.
 
 ## Data a pohyb
 
@@ -19,6 +22,7 @@ Položka má například podobu `{"prompt":"b_t naživu","answer":"ý"}`.
 Použij právě jedno podtržítko a krátký kontext pro rozlišení významu.
 Hra vybírá ze všech skupin bez opakování položky během kola.
 
+Společná pravidla a přetahování jsou v `shared/js/falling.js`.
 Čas pádu určuje `FALL_MS`. Na nízké ploše se interval mezi slovy automaticky
 prodlouží nad `MIN_SPAWN_MS`. Cíl se přepočítává i pod nehybným ukazatelem.
 

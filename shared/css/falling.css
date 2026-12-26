@@ -15,6 +15,8 @@ body {
   padding: 16px 0 24px;
 }
 
+nav { display: flex; justify-content: space-between; }
+
 .back-link {
   color: #48505a;
   font-weight: 700;
@@ -120,7 +122,7 @@ h1 {
 }
 
 .result-log__list:empty::after {
-  content: "Tady uvidíš doplněná slova.";
+  content: "Tady uvidíš správná řešení.";
   color: #5a6471;
   padding: 8px;
 }
@@ -240,8 +242,8 @@ h1 {
 
 .answers {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: 8px;
   padding: 12px 14px 15px;
   border: 2px solid #202633;
   border-top: 0;
@@ -250,6 +252,7 @@ h1 {
 }
 
 .answers button, .ghost {
+  padding: 0;
   font: bold 2rem Georgia, serif;
   background: #8ed3c7;
   color: #202633;
@@ -262,7 +265,15 @@ h1 {
   cursor: grab;
 }
 
-.answers button:nth-child(n+3) { background: #ffd074; }
+.answers button.hard, .ghost.hard { background: #ffd074; }
+.answers button.spent {
+  opacity: 1;
+  background: #eee9dc;
+  border: 2px dashed #c3bda9;
+  color: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
 .answers button:disabled { opacity: 0.55; cursor: default; }
 .answers button.dragging, .answers button[aria-pressed="true"] {
   cursor: grabbing;
@@ -276,24 +287,22 @@ h1 {
   position: fixed;
   pointer-events: none;
   z-index: 5;
-  background: #fffdf5;
   width: 48px;
   height: 48px;
   line-height: 42px;
   text-align: center;
-  transform: translate(-50%, -165%);
+  transform: translate(-50%, -50%);
+  opacity: .9;
 }
 
-.ghost::after {
-  position: absolute;
-  content: "";
-  left: 16px;
-  top: 71px;
-  width: 12px;
-  height: 12px;
-  background: #202633;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px white;
+.ghost.touch { transform: translate(-50%, -90%); }
+
+@media (max-width: 640px) {
+  .answers { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .answers button { height: 46px; }
+  .play-area:has(.answers button:nth-child(6)) .game-board {
+    height: clamp(255px, 100dvh - 390px, 555px);
+  }
 }
 
 .game-message {

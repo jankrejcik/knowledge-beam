@@ -3,16 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pocitani | Hraj a objevuj</title>
+    <title>Malá násobilka | Hraj a objevuj</title>
     <link rel="stylesheet" href="../../shared/css/base.css" />
-    <link rel="stylesheet" href="game.css" />
-    <script src="game.js" defer></script>
+    <link rel="stylesheet" href="../../shared/css/falling.css?v=tray" />
+    <link rel="stylesheet" href="game.css?v=tray" />
+    <script type="module" src="game.js?v=tray"></script>
   </head>
   <body>
-    <main class="game-shell">
-      <a class="back-link" href="../../">Zpet na rozcestnik</a>
-      <h1>Pocitani</h1>
-      <p>Hra se brzy zabydli prave tady.</p>
+    <main class="game-page">
+      <header class="game-header">
+        <nav><a class="back-link" href="../../">Zpět na rozcestník</a>
+          <a class="back-link" href="../vyjmenovana-slova/?v=tray">Čeština →</a></nav>
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">Matematika</p>
+            <h1>Malá násobilka</h1>
+            <p class="game-rule">Přetáhni výsledek na padající příklad.</p>
+          </div>
+          <button class="restart-button" id="restart" type="button">Začít znovu</button>
+        </div>
+      </header>
+
+      <div class="game-layout"></div>
     </main>
   </body>
 </html>

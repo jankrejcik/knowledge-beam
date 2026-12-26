@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vyjmenovaná slova | Hraj a objevuj</title>
     <link rel="stylesheet" href="../../shared/css/base.css" />
-    <link rel="stylesheet" href="game.css?v=drag" />
-    <script src="game.js?v=drag" defer></script>
+    <link rel="stylesheet" href="../../shared/css/falling.css?v=tray" />
+    <script type="module" src="game.js?v=tray"></script>
   </head>
   <body>
     <main class="game-page">
       <header class="game-header">
-        <a class="back-link" href="../../">Zpět na rozcestník</a>
+        <nav><a class="back-link" href="../../">Zpět na rozcestník</a>
+          <a class="back-link" href="../pocitani/?v=tray">Matematika →</a></nav>
         <div class="game-heading">
           <div>
             <p class="eyebrow">Český jazyk</p>
@@ -22,34 +23,7 @@
         </div>
       </header>
 
-      <div class="game-layout">
-        <section class="play-area" aria-label="Herní plocha">
-          <div class="scoreboard" aria-label="Skóre hry">
-            <p><span>Správně</span><output id="correct">0</output></p>
-            <p><span>Chyby</span><output id="wrong">0</output></p>
-            <p><span>Uteklo</span><output id="missed">0</output></p>
-            <p><span>Hotovo</span><output id="progress">0 / 20</output></p>
-          </div>
-
-          <div class="game-board" id="game-board">
-            <div class="game-board__sky" aria-hidden="true"></div>
-            <div class="game-board__floor" aria-hidden="true"></div>
-            <button type="button" class="restart-button" id="start" disabled>Načítám…</button>
-          </div>
-          <div class="answers" role="group" aria-label="Písmena k přetažení">
-            <button type="button" disabled>i</button>
-            <button type="button" disabled>í</button>
-            <button type="button" disabled>y</button>
-            <button type="button" disabled>ý</button>
-          </div>
-          <p class="game-message" id="game-message" aria-live="polite"></p>
-        </section>
-
-        <aside class="result-log" aria-labelledby="result-log-heading">
-          <h2 id="result-log-heading">Výsledky kola</h2>
-          <ul class="result-log__list" id="result-list" aria-live="polite"></ul>
-        </aside>
-      </div>
+      <div class="game-layout"></div>
     </main>
   </body>
 </html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Angličtina | Hraj a objevuj</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/falling.css" />
+    <link rel="stylesheet" href="game.css" />
+    <script type="module" src="game.js"></script>
+  </head>
+  <body>
+    <main class="game-page">
+      <header class="game-header">
+        <nav><a class="back-link" href="../../">Zpět na rozcestník</a></nav>
+        <div class="game-heading">
+          <h1>Angličtina</h1>
+          <button class="restart-button" id="restart" type="button">Začít znovu</button>
+        </div>
+        <form id="settings">
+          <select name="topic" aria-label="Typ úloh">
+            <option value="verbs">Slovesa v akci</option>
+            <option value="adjectives">Přídavná jména</option>
+            <option value="be">Sloveso to be</option>
+          </select>
+          <select name="direction" aria-label="Směr překladu">
+            <option value="en-cs">Angličtina → čeština</option>
+            <option value="cs-en">Čeština → angličtina</option>
+          </select>
+        </form>
+        <p class="game-rule"></p>
+      </header>
+      <div class="game-layout"></div>
+    </main>
+  </body>
+</html>

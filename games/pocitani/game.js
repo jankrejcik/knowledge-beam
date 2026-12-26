@@ -7,4 +7,7 @@ for (let a = 2; a <= 10; a++) {
   }
 }
 
-setup(examples, 5, (a, b) => Number(a) - Number(b));
+setup(examples, 5, (a, b) => Number(a) - Number(b), {
+  fallMs: 14000,
+  minSpawnMs: 4500,
+});

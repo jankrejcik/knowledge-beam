@@ -23,8 +23,8 @@ document.querySelector(".game-layout").innerHTML = `
 
 let roundSize;
 let compareAnswers;
-const FALL_MS = 8500;
-const MIN_SPAWN_MS = 2450;
+let fallMs;
+let minSpawnMs;
 const board = document.querySelector("#game-board");
 const start = document.querySelector("#start");
 const message = document.querySelector("#game-message");
@@ -41,7 +41,9 @@ let untilSpawn = 0;
 let drag = null;
 let selected = null;
 
-export function setup(pool, size, compare) {
+export function setup(pool, size, compare, timing = {}) {
+  fallMs = timing.fallMs ?? 8500;
+  minSpawnMs = timing.minSpawnMs ?? 2450;
   dictionary = pool;
   roundSize = size;
   compareAnswers = compare;
@@ -65,7 +67,7 @@ function prepareRound() {
 }
 
 function consume(answer, used) {
-  // A mistake must leave the dragged tile available for its own question.
+  // On landing, prefer a duplicate that the player is not holding.
   const matches = answers.filter(tile => !tile.disabled && tile.textContent === answer);
   const tile = matches.includes(used) ? used :
     matches.find(tile => tile !== drag?.button && tile !== selected) ?? matches[0];
@@ -89,16 +91,16 @@ function selectAnswer(button) {
 }
 
 function spawn() {
-  const { prompt, answer } = queue.pop();
+  const { prompt, answer, focus, solution } = queue.pop();
   const element = document.createElement("button");
   element.className = "falling-word";
   element.type = "button";
-  const [before, after] = prompt.split("_");
-  const blank = document.createElement("span");
-  blank.className = "word-blank";
-  blank.textContent = "_";
-  element.append(before, blank, after);
-  const card = { element, prompt, answer, age: 0, lane: Math.random() };
+  const [before, after] = prompt.split(focus ?? "_");
+  const part = document.createElement("span");
+  part.className = focus ? "word-focus" : "word-blank";
+  part.textContent = focus ?? "_";
+  element.append(before, part, after);
+  const card = { element, solution: solution ?? prompt.replace("_", answer), answer, age: 0, lane: Math.random() };
   element.addEventListener("click", () => {
     if (selected) resolve(card, selected);
     else message.textContent = "Nejdřív vyber odpověď dole.";
@@ -109,12 +111,11 @@ function spawn() {
 
 function resolve(card, used) {
   if (!cards.delete(card)) return;
-  const { element, prompt, answer } = card;
+  const { element, solution, answer } = card;
   const choice = used?.textContent;
-  consume(answer, used);
   const outcome = !choice ? "missed" : choice === answer ? "correct" : "wrong";
+  if (outcome !== "wrong") consume(answer, used);
   scores[outcome]++;
-  const solution = prompt.replace("_", answer);
   const label = { correct: "Správně", wrong: "Oprava", missed: "Uteklo" }[outcome];
   message.textContent = `${label} · ${solution}`;
   const item = document.createElement("li");
@@ -233,15 +234,15 @@ function frame(now) {
   if (queue.length && untilSpawn <= 0) {
     spawn();
     // Keep at least one card plus a gap between consecutive prompts on short screens.
-    untilSpawn = Math.max(MIN_SPAWN_MS, FALL_MS * 72 / (board.clientHeight - 92));
+    untilSpawn = Math.max(minSpawnMs, fallMs * 72 / (board.clientHeight - 92));
   }
   for (const card of cards) {
     card.age += elapsed;
     const { element, age, lane } = card;
     const x = 8 + lane * Math.max(0, board.clientWidth - element.offsetWidth - 16);
-    const y = 6 + (board.clientHeight - element.offsetHeight - 40) * age / FALL_MS;
+    const y = 6 + (board.clientHeight - element.offsetHeight - 40) * age / fallMs;
     element.style.transform = `translate(${x}px, ${y}px)`;
-    if (age >= FALL_MS) resolve(card, null);
+    if (age >= fallMs) resolve(card, null);
   }
   if (drag) findTarget();
   if (playing) requestAnimationFrame(frame);

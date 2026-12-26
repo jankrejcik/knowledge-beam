@@ -11,7 +11,7 @@ Spusť v kořeni projektu `python start_server.py` a otevři
 - Písmeno a slovo můžeš také vybrat dvěma kliknutími nebo klávesami Tab a Enter.
 - Esc nebo puštění mimo kartu zruší tah bez penalizace.
 - Rozhoduje i délka samohlásky. Každé nedoplněné slovo se po dopadu počítá jako zmeškané.
-- Po chybě nebo dopadu zmizí správný dílek pro vyřešenou kartu. Chybně zvolený zůstane.
+- Po chybě zůstanou v zásobníku oba dílky. Po správné odpovědi nebo dopadu zmizí správný dílek.
 - Po 10 slovech se objeví výsledek. V seznamu jsou vždy správné tvary, u chyb i zvolené písmeno.
 - [Malá násobilka](http://127.0.0.1:8000/games/pocitani/) používá stejná pravidla s pěti příklady a vzestupně seřazenými výsledky.
 
@@ -23,8 +23,8 @@ Použij právě jedno podtržítko a krátký kontext pro rozlišení významu.
 Hra vybírá ze všech skupin bez opakování položky během kola.
 
 Společná pravidla a přetahování jsou v `shared/js/falling.js`.
-Čas pádu určuje `FALL_MS`. Na nízké ploše se interval mezi slovy automaticky
-prodlouží nad `MIN_SPAWN_MS`. Cíl se přepočítává i pod nehybným ukazatelem.
+Čas pádu určuje `fallMs`. Na nízké ploše se interval mezi slovy automaticky
+prodlouží nad `minSpawnMs`. Cíl se přepočítává i pod nehybným ukazatelem.
 
 ## Ověření
 

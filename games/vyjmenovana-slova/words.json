@@ -59,7 +59,7 @@
       },
       {
         "prompt": "dob_t pevnost",
-        "answer": "í"
+        "answer": "ý"
       },
       {
         "prompt": "b_k",
@@ -178,7 +178,7 @@
         "answer": "y"
       },
       {
-        "prompt": "l_sovat výherce",
+        "prompt": "l_sovat ovoce",
         "answer": "i"
       },
       {
@@ -355,11 +355,11 @@
       },
       {
         "prompt": "p_cha v srdci",
-        "answer": "y"
+        "answer": "ý"
       },
       {
         "prompt": "p_tí vody",
-        "answer": "í"
+        "answer": "i"
       },
       {
         "prompt": "p_kat za chybu",
@@ -651,10 +651,10 @@
       },
       {
         "prompt": "v_jmenovaná slova",
-        "answer": "ý"
+        "answer": "y"
       },
       {
-        "prompt": "kl_t od dveří",
+        "prompt": "kl_č od dveří",
         "answer": "í"
       },
       {
@@ -702,7 +702,7 @@
         "answer": "ý"
       },
       {
-        "prompt": "p_sat dopis",
+        "prompt": "p_šu dopis",
         "answer": "í"
       },
       {
@@ -711,7 +711,7 @@
       },
       {
         "prompt": "p_sanka do školy",
-        "answer": "i"
+        "answer": "í"
       },
       {
         "prompt": "v_tvarný kroužek",
@@ -768,8 +768,8 @@
         "answer": "ý"
       },
       {
-        "prompt": "h_řiště za školou",
-        "answer": "í"
+        "prompt": "hř_ště za školou",
+        "answer": "i"
       },
       {
         "prompt": "v_měna názorů",
@@ -784,7 +784,7 @@
         "answer": "ý"
       },
       {
-        "prompt": "k_ček od skříňky",
+        "prompt": "kl_ček od skříňky",
         "answer": "í"
       },
       {

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angličtina 2.0</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../../">← Předměty</a>
+    <label><input id="auto" type="checkbox" checked> Přečíst řešení</label>
+  </header>
+  <main>
+    <h1>
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="15" fill="#14675e"/>
+        <path d="M10 23v3m7-10v16m7-23v30m7-23v16m7-9v3" stroke="#fff1b7" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      Angličtina <small>2.0</small>
+    </h1>
+    <div class="settings">
+      <label>Co procvičíme?
+        <select id="topic">
+          <optgroup label="Slovíčka">
+            <option value="all">Všechna slovíčka</option>
+            <option value="nouns">Podstatná jména</option>
+            <option value="verbs">Slovesa</option>
+            <option value="adjectives">Přídavná jména</option>
+          </optgroup>
+          <optgroup label="Přítomný čas">
+            <option value="be">Be · am, is, are</option>
+            <option value="have">Have · have, has</option>
+            <option value="present">3. osoba · play, plays</option>
+          </optgroup>
+        </select>
+      </label>
+      <label id="directionLabel">Směr překladu
+        <select id="direction">
+          <option value="mix">Střídat · více do AJ</option>
+          <option value="en">Čeština → angličtina</option>
+          <option value="cs">Angličtina → čeština</option>
+        </select>
+      </label>
+    </div>
+    <section>
+      <div aria-live="polite">
+        <p id="task"></p>
+        <h2 id="prompt"></h2>
+      </div>
+      <button id="listen" hidden>Poslechnout zadání</button>
+      <div id="attempt">
+        <div class="row">
+          <button id="mic" class="primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 7v4m-4 0h8"/>
+            </svg>
+            <span id="micText"></span>
+          </button>
+          <button id="reveal">Ukázat řešení</button>
+        </div>
+        <p id="hint"></p>
+        <details id="typing">
+          <summary>Napsat odpověď</summary>
+          <form class="row">
+            <input id="answer" aria-label="Odpověď" autocomplete="off" spellcheck="false" required>
+            <button class="primary">Zkontrolovat</button>
+          </form>
+        </details>
+      </div>
+      <div id="result" hidden>
+        <div aria-live="polite">
+          <p id="feedback"></p>
+          <strong id="solution"></strong>
+          <p id="example" lang="en"></p>
+        </div>
+        <audio id="recording" controls hidden></audio>
+        <div class="row">
+          <button id="word">Slovíčko</button>
+          <button id="normal">Celé spojení</button>
+          <button id="slow">Pomalu</button>
+        </div>
+        <div class="row">
+          <button id="retry">Zkusit znovu</button>
+          <button class="primary" id="next">Další →</button>
+        </div>
+      </div>
+      <p role="status" id="status"></p>
+    </section>
+  </main>
+</body>
+</html>

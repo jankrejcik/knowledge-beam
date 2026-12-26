@@ -169,7 +169,7 @@ const sentences = [
   ["They _ lost.", "are"], ["He _ in orbit.", "is"], ["I _ out of fuel.", "am"],
 ];
 
-function vocabulary(topic) {
+export function vocabulary(topic) {
   const entries = [];
   for (const [en, verb, object, noun, nounFocus = object] of verbs) {
     const cs = verb + " " + object;

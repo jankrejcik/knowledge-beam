@@ -1,0 +1,43 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; color: #183637; background: #f5f5ee; font: 17px/1.5 "Segoe UI", sans-serif }
+header, h1, .row, button, .settings { display: flex; align-items: center; gap: 12px }
+header { justify-content: space-between; max-width: 1080px; padding: 22px 18px; margin: auto; font-size: .92rem }
+a, summary, small { color: #14675e }
+a { text-decoration: none; font-weight: 600 }
+input { accent-color: #14675e }
+main { width: min(680px, 94%); margin: clamp(8px, 5vh, 60px) auto 48px }
+h1, h2, strong { font-family: Georgia, serif }
+h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 0 0 24px }
+small { font: bold .95rem "Segoe UI", sans-serif; background: #dcece3; border-radius: 12px; padding: 3px 9px }
+.settings { margin-bottom: 20px; font-size: .88rem; font-weight: 600 }
+.settings label { flex: 1; min-width: 0 }
+select, button, #answer { background: white; border: 1px solid #bdceca; color: inherit; border-radius: 12px; padding: 12px 18px; font: 600 1rem "Segoe UI", sans-serif }
+select { display: block; width: 100%; margin-top: 6px; padding: 11px 8px; font-weight: 400 }
+section { background: #fff; padding: clamp(22px, 5vw, 44px) 16px; text-align: center; border: 1px solid #dfe4da; border-radius: 26px; box-shadow: 0 14px 36px #21382209 }
+p { margin: 0 }
+#task, #hint, #feedback, #example { color: #516967 }
+#task { font-weight: 600 }
+h2 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.25; margin: 18px auto 34px; overflow-wrap: anywhere }
+mark { background: linear-gradient(transparent 65%, #ffe098 65%); color: inherit }
+button, select, summary { cursor: pointer }
+button { justify-content: center; min-height: 48px; color: #14675e }
+button:hover { background: #eff7f3 }
+.primary { background: #14675e; color: white; border-color: transparent }
+.primary:hover { background: #0b5149 }
+:focus-visible { outline: 3px solid #cb8010; outline-offset: 3px }
+.row { flex-wrap: wrap; justify-content: center; margin-top: 16px }
+#listen { margin: -16px auto 24px; border: none }
+#hint, #status { font-size: .9rem; margin: 14px auto 0; max-width: 420px }
+#status:empty { display: none }
+details { border-top: 1px solid #e4e9e5; margin-top: 24px; padding-top: 20px }
+#answer { width: min(100%, 300px); font-weight: 400 }
+#result { border-top: 1px solid #e4e9e5; padding-top: 20px; overflow-wrap: anywhere }
+strong { display: block; font-size: 2rem; color: #14675e }
+audio { max-width: 100%; margin-top: 12px }
+@media (max-width: 520px) {
+  .settings { flex-direction: column; align-items: stretch }
+  h1 { margin-bottom: 14px }
+  .row button { flex: 1; padding: 10px 6px }
+  header { padding: 14px }
+}

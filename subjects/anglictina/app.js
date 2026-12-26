@@ -1,4 +1,4 @@
-import { practice } from "./lesson.js";
+import { catalog, practice } from "./lesson.js";
 import { createReview } from "./review.js";
 
 const review = createReview();
@@ -219,3 +219,75 @@ $("slow").onclick = () => replay(0.65);
 $("auto").onchange = () => { if (!$("auto").checked) stopAudio(); };
 synth?.getVoices();
 restart();
+
+function percent(known, total) {
+  return total ? Math.round(100 * known / total) + " %" : "–";
+}
+
+function showByte() {
+  const { key, offset, pageSize, stored, value, source } = review.inspect(card);
+  const hex = n => "0x" + n.toString(16).padStart(2, "0").toUpperCase();
+  $("storageKey").textContent = key;
+  $("storageInfo").textContent = `${source} · Base64 · offset ${offset} B v bloku ${pageSize} B`;
+  $("byteValue").textContent = `Použitá hodnota ${hex(value)} = ${value} · v localStorage ${stored === null ? "–" : hex(stored)}`;
+  const marker = value ? 7 - Math.floor(Math.log2(value)) : -1;
+  $("bits").replaceChildren(...Array.from(value.toString(2).padStart(8, "0"), (bit, i) => {
+    const cell = document.createElement("span");
+    cell.textContent = bit;
+    cell.className = marker < 0 || i < marker ? "unused" : i === marker ? "marker" : bit === "1" ? "hit" : "miss";
+    cell.title = `Bit ${7 - i}`;
+    return cell;
+  }));
+}
+
+$("openStats").onclick = event => {
+  event.preventDefault();
+  const totals = review.totals();
+  const { known, missed, retries, fixed } = review.session;
+  $("totalCount").textContent = totals ? totals.known + totals.missed : "–";
+  $("totalKnown").textContent = totals?.known ?? "–";
+  $("totalMissed").textContent = totals?.missed ?? "–";
+  $("sessionStats").textContent = `Od načtení stránky · ${known + missed} odpovědí · věděl ${percent(known, known + missed)} · úspěšné opravy ${fixed}/${retries}` +
+    (review.incomplete() ? " · Některá data se nepodařilo uložit." : "");
+
+  let seen = 0, total = 0;
+  let topicName;
+  $("topicStats").replaceChildren(...catalog().map(({ topic, cards }) => {
+    const name = $("topic").querySelector(`option[value="${topic}"]`).textContent.split(" · ")[0];
+    const row = document.createElement("tr");
+    if (cards.some(item => item.id === card.id)) {
+      topicName = name;
+      row.className = "current";
+    }
+    const histories = cards.map(review.grades).filter(grades => grades.length);
+    const answers = histories.flat();
+    total += cards.length;
+    seen += histories.length;
+    row.insertCell().textContent = name;
+    row.insertCell().textContent = `${histories.length}/${cards.length}`;
+    row.insertCell().textContent = percent(answers.filter(Boolean).length, answers.length);
+    return row;
+  }));
+  $("coverage").textContent = `${seen} z ${total} karet · ${total - seen} zbývá · ${percent(seen, total)}`;
+  $("coverageBar").max = total;
+  $("coverageBar").value = seen;
+
+  $("cardId").textContent = "#" + card.id;
+  const direction = card.base ? "" : card.reverse ? " · AJ → ČJ" : " · ČJ → AJ";
+  $("cardInfo").textContent = topicName + direction + (card.retry ? " · oprava" : " · běžný tah");
+  $("cardPrompt").textContent = card.forms ? card.base + " · " + card.cs : $("prompt").textContent;
+  const grades = review.grades(card);
+  $("grades").replaceChildren(...grades.map(known => {
+    const item = document.createElement("span");
+    item.className = known ? "hit" : "miss";
+    item.textContent = known ? "✓" : "✗";
+    item.title = known ? "Věděl" : "Nevěděl";
+    return item;
+  }));
+  const weight = review.weight(card).toLocaleString("cs", { maximumFractionDigits: 2 });
+  const result = grades.length ? `Věděl ${grades.filter(Boolean).length}/${grades.length} · nejnovější vpravo` : "Nová karta";
+  $("cardWeight").textContent = result + ` · váha při losování ${weight}×`;
+  showByte();
+  $("stats").showModal();
+  $("stats").scrollTop = 0;
+};

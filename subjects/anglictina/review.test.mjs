@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createReview } from "./review.js";
-import { practice } from "./lesson.js";
+import { catalog, practice } from "./lesson.js";
 
 function memory() {
   const values = new Map();
@@ -11,6 +11,29 @@ function memory() {
     setItem: (key, value) => values.set(key, value),
   };
 }
+
+test("stats distinguish stored bytes, session retries and lifetime counters", () => {
+  const store = memory();
+  const review = createReview("guest", store);
+  const card = { id: 261 };
+  assert.equal(review.inspect(card).stored, null);
+  review.record(card, "known");
+  review.record(card, "missed");
+  review.record({ ...card, retry: true }, "known");
+  assert.deepEqual(review.session, { known: 2, missed: 1, retries: 1, fixed: 1 });
+  const reload = createReview("guest", store);
+  assert.equal(reload.session.known, 0);
+  assert.deepEqual(reload.totals(), { known: 2, missed: 1 });
+  assert.equal(createReview("other", store).totals().known, 0);
+  const { key, offset, stored } = reload.inspect(card);
+  assert.equal(key, "knowledge-beam.english.v2:guest:2");
+  assert.equal(offset, 5);
+  assert.equal(stored, 13);
+  assert.deepEqual(reload.grades(card), [true, false, true]);
+  const cards = catalog().flatMap(group => group.cards);
+  assert.equal(cards.length, 732);
+  assert.equal(new Set(cards.map(item => item.id)).size, 732);
+});
 
 function take(topic, count, direction = "en") {
   const deck = practice(topic, direction, createReview("guest", memory()));
@@ -24,8 +47,9 @@ test("all permanent IDs are unique, including directions", () => {
   const store = memory();
   const review = createReview("guest", store);
   for (const card of cards) assert.ok(review.record(card, card.id % 2 ? "known" : "missed"));
-  assert.equal(store.values.size, 6);
-  assert.equal([...store.values.values()].join("").length, 1032);
+  const pages = [...store.values].filter(([key]) => !key.endsWith(":counts"));
+  assert.equal(pages.length, 6);
+  assert.equal(pages.map(([, value]) => value).join("").length, 1032);
   for (const card of cards) assert.equal(review.weight(card), card.id % 2 ? 0.5 : 2);
 });
 
@@ -49,7 +73,7 @@ test("guest inherits v1 once, keeps original totals", () => {
   assert.equal(createReview("other", store).weight(card), 1);
   review.record(card, "known");
   assert.ok(review.weight(card) < 1);
-  assert.equal(store.values.size, 2);
+  assert.equal(store.values.size, 3);
 });
 
 test("blocked storage keeps session feedback", () => {

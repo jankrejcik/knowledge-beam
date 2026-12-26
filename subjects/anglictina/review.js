@@ -27,6 +27,18 @@ export function createReview(profile = "guest", storage) {
   const prefix = "knowledge-beam.english.v2:" + encodeURIComponent(profile) + ":";
   const pending = new Map();
   const pages = new Map();
+  const session = { known: 0, missed: 0, retries: 0, fixed: 0 };
+  const counterKey = prefix + "counts";
+  let unsaved = false;
+
+  function totals() {
+    try {
+      const raw = (storage ?? globalThis.localStorage).getItem(counterKey);
+      const [known, missed] = raw === null ? [0, 0] : JSON.parse(raw);
+      if ([known, missed].every(n => Number.isSafeInteger(n) && n >= 0)) return { known, missed };
+    } catch { /* Session counts remain available. */ }
+    return null;
+  }
 
   function page(id) {
     const key = prefix + Math.floor(id / pageSize);
@@ -52,6 +64,19 @@ export function createReview(profile = "guest", storage) {
   }
 
   function record(card, grade) {
+    session[grade]++;
+    if (card.retry) {
+      session.retries++;
+      if (grade === "known") session.fixed++;
+    }
+    try {
+      const counts = totals();
+      if (!counts) throw new Error("Cannot read counts");
+      counts[grade]++;
+      (storage ?? globalThis.localStorage).setItem(counterKey, JSON.stringify([counts.known, counts.missed]));
+    } catch {
+      unsaved = true;
+    }
     const value = append(history(card), grade);
     try {
       const { key, bytes: source, store } = page(card.id);
@@ -59,11 +84,11 @@ export function createReview(profile = "guest", storage) {
       bytes[card.id % pageSize] = value;
       store.setItem(key, btoa(String.fromCharCode(...bytes)));
       pending.delete(card.id);
-      return true;
     } catch {
       pending.set(card.id, value);
       return false;
     }
+    return true;
   }
 
   function weight(card) {
@@ -78,5 +103,26 @@ export function createReview(profile = "guest", storage) {
     return 2 ** -score;
   }
 
-  return { record, weight };
+  function grades(card) {
+    const result = [];
+    for (let bits = history(card); bits > 1; bits >>= 1) result.unshift(Boolean(bits & 1));
+    return result;
+  }
+
+  function inspect(card) {
+    const offset = card.id % pageSize;
+    const value = history(card);
+    const key = prefix + Math.floor(card.id / pageSize);
+    let stored = null;
+    let source = "Úložiště nelze přečíst";
+    try {
+      const { bytes, raw } = page(card.id);
+      stored = raw === null ? null : bytes[offset];
+      source = stored ? "Uloženo ve v2" : value ? "Odhad z v1" : "Bez historie";
+    } catch { /* Show the effective value separately. */ }
+    if (pending.has(card.id)) source = "Změna jen v paměti";
+    return { key, offset, pageSize, stored, value, source };
+  }
+
+  return { record, weight, grades, inspect, session, totals, incomplete: () => unsaved || pending.size > 0 };
 }

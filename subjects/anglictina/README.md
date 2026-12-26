@@ -40,7 +40,17 @@ V `lesson.js` funkce `rounds` každé kartě vylosuje klíč `-ln(1-U) / váha`,
 | Větší rozdíl mezi slabými a silnými | Ve `weight` zvyš základ mocniny 2. Hodnota 1 vypne vážení. | Podíl nových karet v prvních 20 tazích a různorodost krátkých lekcí. |
 | Změna poměru směrů | V `lesson` uprav pole `directions`. | Úspěšnost a počet pokusů zvlášť pro každý směr. |
 
-Při srovnání variant měň jeden parametr a použij stejné výchozí historie. Pro test pořadí opakuj losování mnohokrát. Pro posouzení učení odděl opravy od běžných pokusů. Uvedené metriky jsou návrh pro experiment, aplikace nesbírá analytiku.
+Při srovnání variant měň jeden parametr a použij stejné výchozí historie. Pro test pořadí opakuj losování mnohokrát. Pro posouzení učení odděl opravy od běžných pokusů. Statistiky zůstávají v prohlížeči.
+
+## Dev stats
+
+Panel otevřeš vpravo nahoře. Zavření tě vrátí ke stejné otázce. Pro ladění rozlišuj tři rozsahy.
+
+- **Počítadlo profilu** ukládá dvojici `[věděl, nevěděl]` pod klíčem `knowledge-beam.english.v2:<profil>:counts`. Počítá každé hodnocení včetně oprav od zavedení této funkce. Starší odpovědi nelze přesně dopočítat. Počítadlo a bajt karty se zapisují samostatně, při chybě zápisu se mohou rozcházet.
+- **Od načtení stránky** zahrnuje i změny tématu. Úspěšné opravy jsou počet odpovědí „věděl“ při plánované opravě dělený počtem všech hodnocených oprav. Obnovení stránky tato čísla vynuluje.
+- **Pokrytí témat** zahrnuje každé ID s historií právě jednou. Procento ve sloupci „Věděl“ je podíl úspěchů mezi všemi uchovanými odpověďmi tématu včetně odhadů z v1. Karta se sedmi známkami tedy přispívá sedmkrát víc než karta s jednou.
+
+U aktuální karty najdeš také fyzické uložení. Pro ID 261 hledej blok 2, po dekódování Base64 čti bajt na offsetu 5 (šestý bajt). Šedé bity před žlutou zarážkou se ignorují. Zelená je úspěch, oranžová chyba. Použitá hodnota se může lišit od hodnoty v úložišti při převzetí v1 nebo neúspěšném zápisu. Pomlčka značí chybějící či nedostupný blok.
 
 ## Uložení v2
 

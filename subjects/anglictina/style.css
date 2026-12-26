@@ -95,3 +95,41 @@ button:hover { background: #eff7f3 }
   #status:not(:empty) { color: #ffba97 }
   #task strong { color: #eef7f4 }
 }
+
+header label { margin-left: auto }
+#openStats { white-space: nowrap; padding-left: 12px; border-left: 1px solid #819a9666 }
+@media (max-width: 390px) {
+  header { gap: 5px; font-size: .79rem; padding-inline: 8px }
+  #openStats { padding-left: 5px }
+}
+#stats { width: min(94vw, 540px); max-width: 96vw; max-height: 92svh; border: 0; border-radius: 22px; background: #fff; color: inherit; padding: 0 clamp(14px, 4vw, 26px) 24px; font-size: .92rem; font-variant-numeric: tabular-nums }
+#stats::backdrop { background: #0c2628a6 }
+#stats form { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: inherit; padding: 12px 0; border-bottom: 1px solid #819a9655 }
+#stats button { padding: 7px 12px; font-size: .9rem; background: transparent; cursor: pointer }
+#stats h2 { font-size: 1.65rem; margin: 0 }
+#stats h3 { margin: 18px 0 6px; font-size: 1.03rem }
+#stats p { margin: 5px 0 }
+.metrics, #bits, #grades { display: flex; gap: 5px; text-align: center }
+.metrics div { flex: 1; background: #729d941a; border-radius: 10px; padding: 8px 0; font-size: .78rem }
+.metrics b { display: block; font-size: 1.35rem }
+#cardPrompt { font-size: 1.1rem; font-weight: 600 }
+#stats details { background: #729d941a; padding: 10px; border-radius: 12px; margin-top: 12px }
+#stats summary { cursor: pointer; font-weight: 600 }
+#stats code { display: block; overflow-wrap: anywhere; margin-top: 8px }
+#bits, #grades { margin: 8px 0 }
+#bits span, #grades span { border-radius: 6px; font: bold 1.05rem/2 monospace }
+#bits span { flex: 1 }
+#grades span { width: 32px }
+.hit { background: #b7efbd; color: #174630 }
+.miss { background: #ffba83; color: #5a2300 }
+.marker { background: #ffe098; color: #382600 }
+.unused { opacity: .6; background: #819a9633 }
+#stats progress { width: 100%; accent-color: #198575 }
+#stats table { width: 100%; border-collapse: collapse; font-size: .85rem }
+#stats :is(th, td) { text-align: right; padding: 5px 3px; border-bottom: 1px solid #819a9644 }
+#stats :is(th, td):first-child { text-align: left }
+#stats .current { background: #729d942b; font-weight: 600 }
+#stats .note { font-size: .8rem; opacity: .85; margin-top: 10px }
+@media (prefers-color-scheme: dark) {
+  #stats { background: #1b2b2c }
+}

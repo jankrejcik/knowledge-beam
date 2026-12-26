@@ -145,10 +145,11 @@ function lesson(topic, direction) {
   }
   if (["be", "have", "present"].includes(topic)) return grammar(topic);
   const topics = topic === "all" ? ["verbs", "nouns", "adjectives"] : [topic];
-  const entries = shuffle(topics.flatMap(vocabulary));
+  const entries = topics.flatMap(vocabulary);
+  if (direction === "mix") shuffle(entries);
   let directions = [];
   return entries.map(entry => {
-    if (!directions.length) directions = shuffle(["en", "en", "en", "cs", "cs"]);
+    if (direction === "mix" && !directions.length) directions = shuffle(["en", "en", "en", "cs", "cs"]);
     const reverse = (direction === "mix" ? directions.pop() : direction) === "cs";
     return { ...entry, id: entry.id + Number(reverse), reverse, prompt: reverse ? entry.en : entry.cs,
       promptSpeech: reverse ? entry.en : null,
@@ -158,6 +159,14 @@ function lesson(topic, direction) {
 }
 
 const topics = ["verbs", "nouns", "adjectives", "be", "have", "present", "irregular"];
+
+export function catalog() {
+  return topics.map(topic => {
+    const cards = lesson(topic, "en");
+    if (cards[0].reverse !== undefined) cards.push(...lesson(topic, "cs"));
+    return { topic, cards };
+  });
+}
 
 function* rounds(topic, direction, review, retryGap) {
   const recent = [];
@@ -176,6 +185,7 @@ function* rounds(topic, direction, review, retryGap) {
     const card = retry ?? queue.splice(Math.max(0, index), 1)[0].card;
     recent.push(card.id);
     if (recent.length > retryGap) recent.shift();
+    card.retry = Boolean(retry);
     const grade = yield card;
     if (!retry && grade === "missed") retries.set(turn + retryGap + 1, card);
   }

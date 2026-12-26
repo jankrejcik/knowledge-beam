@@ -33,6 +33,9 @@ button:hover { background: #eff7f3 }
 #answer { margin-top: 12px; border-top: 1px solid #dfe4da }
 #answer[data-concealed] { visibility: hidden }
 #word { color: #14675e; margin-bottom: 0 }
+#prompt small { display: block; margin-top: 6px; background: none; font-size: 1.2rem }
+#word:has(em) { font-size: clamp(1.35rem, 5vw, 2.5rem); text-wrap: balance }
+#word em { white-space: nowrap }
 #example { font-size: clamp(1.2rem, 4vw, 1.65rem); color: #14675e; font-weight: 600 }
 #status:not(:empty) { margin-top: 10px; font-size: .9rem; color: #91440a }
 #hold { width: 100%; min-height: clamp(96px, 16dvh, 160px); font-size: 1.2rem; border-radius: 18px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }

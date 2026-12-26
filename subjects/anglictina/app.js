@@ -19,7 +19,7 @@ function sentence(text) {
 
 function play(rate = 0.9) {
   stopAudio();
-  const text = sentence(card.english || card.answer) + " " + sentence(card.en);
+  const text = card.speech || sentence(card.english || card.answer) + " " + sentence(card.en);
   let retries = 10;
   function start() {
     const voices = synth?.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) || [];
@@ -49,9 +49,12 @@ function ready() {
   stopAudio();
   heldBy = null;
   hold.removeAttribute("data-held");
-  const grammar = ["be", "have", "present"].includes($("topic").value);
-  $("directionLabel").hidden = grammar;
-  $("task").textContent = grammar ? "Doplňování sloves" : "Překlad";
+  const topic = $("topic").value;
+  const grammar = ["be", "have", "present"].includes(topic);
+  $("directionLabel").hidden = grammar || topic === "irregular";
+  $("task").lang = topic === "irregular" ? "en" : "cs";
+  $("task").textContent = topic === "irregular" ? "Past & Present Perfect"
+    : grammar ? "Doplňování sloves" : "Překlad";
   $("prompt").lang = "cs";
   $("prompt").textContent = "Podrž plochu dole.";
   $("answer").hidden = true;
@@ -66,6 +69,28 @@ function begin(source) {
   card = deck.shift();
   hold.setAttribute("data-held", "");
   $("action").textContent = "Pusť pro odpověď";
+  // Reserve the exact space for this answer, including any wrapped lines.
+  $("answer").setAttribute("data-concealed", "");
+  $("answer").hidden = false;
+  $("word").lang = $("example").lang = card.reverse ? "cs" : "en";
+  $("rule").textContent = card.rule || "";
+  if (card.forms) {
+    const verb = document.createElement("em");
+    verb.lang = "en";
+    verb.textContent = card.base;
+    const meaning = document.createElement("small");
+    meaning.textContent = card.cs;
+    $("prompt").replaceChildren(verb, meaning);
+    $("word").replaceChildren();
+    for (const form of card.forms) {
+      const item = document.createElement("em");
+      item.textContent = form;
+      if ($("word").childElementCount) $("word").append(" - ");
+      $("word").append(item);
+    }
+    $("example").textContent = "";
+    return;
+  }
   if (card.base) {
     const verb = document.createElement("strong");
     verb.lang = "en";
@@ -82,13 +107,8 @@ function begin(source) {
   mark.textContent = card.focus ? prompt.slice(index, index + target.length) : "___";
   $("prompt").replaceChildren(prompt.slice(0, index), mark, prompt.slice(index + target.length));
 
-  // Reserve the exact space for this answer, including any wrapped lines.
-  $("answer").setAttribute("data-concealed", "");
-  $("answer").hidden = false;
-  $("word").lang = $("example").lang = card.reverse ? "cs" : "en";
   $("word").textContent = sentence(card.answer).slice(0, -1);
   $("example").textContent = sentence(card.reverse ? card.cs : card.en);
-  $("rule").textContent = card.rule || "";
 }
 
 function finish(source) {

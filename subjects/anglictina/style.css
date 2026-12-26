@@ -18,13 +18,10 @@ section { background: #fff; padding: 16px; text-align: center; border: 1px solid
 p { margin: 0 }
 #task, #rule { color: #516967 }
 #task { font-weight: 600 }
-#task strong { font: 800 1.35em/1.2 "Segoe UI", sans-serif; color: #104f49; background: #fff1bd; padding: 0 .28em; border-radius: .25em }
+#task strong { font: 800 1.35em/1.2 "Segoe UI", sans-serif; padding: 0 .28em }
 h2 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.25; margin: 8px auto; overflow-wrap: anywhere }
-mark { background: linear-gradient(transparent 65%, #ffe098 65%); color: inherit }
-@media (prefers-color-scheme: dark) {
-  mark { background: #594211; color: #fff5cd }
-  #task strong { color: #fff5cd; background: #594211 }
-}
+mark, #task strong { color: #382600; background: #ffe192; border-radius: .18em; box-decoration-break: clone }
+#prompt mark[lang] { font-style: italic }
 button, select { cursor: pointer }
 button { justify-content: center; min-height: 48px; color: #14675e }
 button:hover { background: #eff7f3 }
@@ -34,16 +31,18 @@ button:hover { background: #eff7f3 }
 .row { flex-wrap: wrap; justify-content: center; margin-top: 16px }
 .display { display: flex; flex-direction: column; height: clamp(300px, calc(84svh - 350px), 440px); overflow-y: auto; padding: 14px 0 }
 .display > * { flex-shrink: 0 }
-.display:has(#answer[hidden]) { justify-content: center }
+section:not(:has([data-held])) .display:has(#answer[hidden]) { justify-content: center }
 #answer { margin-top: 12px; border-top: 1px solid #dfe4da }
-#answer[data-concealed] { visibility: hidden }
+.hint-anchor { position: relative }
+#hint { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 100%; padding: 10px 14px; border-radius: 14px; background: #ffe192; color: #382600; font-size: .95rem; box-shadow: 0 4px 14px #0002 }
+#hint::after { content: ""; position: absolute; top: 100%; left: calc(50% - 9px); border: 9px solid transparent; border-top-color: #ffe192 }
 #word { color: #14675e; margin-bottom: 0 }
 #prompt small { display: block; margin-top: 6px; background: none; font-size: 1.2rem }
 #word:has(em) { font-size: clamp(1.35rem, 5vw, 2.5rem); text-wrap: balance }
 #word em { white-space: nowrap }
 #example { font-size: clamp(1.2rem, 4vw, 1.65rem); color: #14675e; font-weight: 600 }
 #status:not(:empty) { margin-top: 10px; font-size: .9rem; color: #91440a }
-#hold { width: 100%; min-height: clamp(96px, 16dvh, 160px); font-size: 1.2rem; border-radius: 18px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+#hold { width: 100%; min-height: clamp(96px, 16dvh, 160px); font-size: 1.2rem; border-radius: 18px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent }
 #hold[data-held] { background: #ffe098; color: #183637 }
 #hold[data-held] circle:first-child { stroke-width: 4 }
 @media (max-width: 520px), (max-height: 850px) {
@@ -55,4 +54,28 @@ button:hover { background: #eff7f3 }
   .display { height: clamp(250px, calc(84svh - 225px), 410px) }
   .row button { padding: 10px }
   header { padding: 12px }
+}
+@media (max-width: 380px) {
+  select { font-size: .82rem }
+  #hold { font-size: 1.05rem }
+  .row { gap: 6px }
+  .row button { padding: 8px; font-size: .9rem }
+}
+@media (max-height: 650px) {
+  .display { padding: 6px 0 }
+  h2 { font-size: 1.55rem; margin: 4px auto }
+  #answer, .row { margin-top: 6px }
+  #example { font-size: 1rem }
+  #rule { font-size: .88rem }
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark }
+  body { background: #101b1c; color: #eef7f4 }
+  section, select, .row button { background: #1b2b2c; border-color: #506869 }
+  a, small, .row button, #word, #example { color: #96e5d1 }
+  small, .row button:hover { background: #294342 }
+  #task, #rule { color: #c4d6d3 }
+  #answer { border-top-color: #506869 }
+  #status:not(:empty) { color: #ffba97 }
+  mark, #task strong { color: #241900; background: #ffd376 }
 }

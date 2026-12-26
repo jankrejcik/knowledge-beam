@@ -5,6 +5,7 @@ const hold = $("hold");
 const synth = window.speechSynthesis;
 let deck = [], card, heldBy = null;
 let utterance, pending;
+let firstPress = true, startedAt;
 
 function stopAudio() {
   clearTimeout(pending);
@@ -47,6 +48,7 @@ function play(rate = 0.9) {
 
 function ready() {
   stopAudio();
+  $("hint").hidden = true;
   heldBy = null;
   hold.removeAttribute("data-held");
   const topic = $("topic").value;
@@ -63,6 +65,8 @@ function ready() {
 
 function begin(source) {
   if (heldBy !== null) return;
+  startedAt = performance.now();
+  $("hint").hidden = true;
   heldBy = source;
   stopAudio();
   if (!deck.length) deck = lesson($("topic").value, $("direction").value);
@@ -72,13 +76,12 @@ function begin(source) {
   $("display").scrollTop = 0;
   $("task").lang = card.forms ? "en" : "cs";
   $("prompt").lang = "cs";
-  $("answer").setAttribute("data-concealed", "");
-  $("answer").hidden = false;
+  $("answer").hidden = true;
   $("word").lang = $("example").lang = card.reverse ? "cs" : "en";
   $("rule").textContent = card.rule || "";
   if (card.forms) {
     $("task").textContent = "Past & Present Perfect";
-    const verb = document.createElement("em");
+    const verb = document.createElement("mark");
     verb.lang = "en";
     verb.textContent = card.base;
     const meaning = document.createElement("small");
@@ -116,9 +119,16 @@ function begin(source) {
 
 function finish(source) {
   if (source !== heldBy) return;
+  const quickTap = firstPress && performance.now() - startedAt < 450;
+  firstPress = false;
+  if (quickTap) {
+    interrupt();
+    $("hint").hidden = false;
+    return;
+  }
   heldBy = null;
   hold.removeAttribute("data-held");
-  $("answer").removeAttribute("data-concealed");
+  $("answer").hidden = false;
   $("action").textContent = "Podrž pro další otázku";
   if ($("auto").checked) play();
 }

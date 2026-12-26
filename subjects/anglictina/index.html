@@ -45,48 +45,23 @@
       </label>
     </div>
     <section>
-      <div aria-live="polite">
+      <div class="display" aria-live="polite">
         <p id="task"></p>
         <h2 id="prompt"></h2>
-      </div>
-      <button id="listen" hidden>Poslechnout zadání</button>
-      <div id="attempt">
-        <div class="row">
-          <button id="mic" class="primary">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 7v4m-4 0h8"/>
-            </svg>
-            <span id="micText"></span>
-          </button>
-          <button id="reveal">Ukázat řešení</button>
-        </div>
-        <p id="hint"></p>
-        <details id="typing">
-          <summary>Napsat odpověď</summary>
-          <form class="row">
-            <input id="answer" aria-label="Odpověď" autocomplete="off" spellcheck="false" required>
-            <button class="primary">Zkontrolovat</button>
-          </form>
-        </details>
-      </div>
-      <div id="result" hidden>
-        <div aria-live="polite">
-          <p id="feedback"></p>
-          <strong id="solution"></strong>
-          <p id="example" lang="en"></p>
-        </div>
-        <audio id="recording" controls hidden></audio>
-        <div class="row">
-          <button id="word">Slovíčko</button>
-          <button id="normal">Celé spojení</button>
+        <p id="example"></p>
+        <p id="translation"></p>
+        <div id="repeat" class="row" hidden>
+          <button id="normal">Přečíst znovu</button>
           <button id="slow">Pomalu</button>
         </div>
-        <div class="row">
-          <button id="retry">Zkusit znovu</button>
-          <button class="primary" id="next">Další →</button>
-        </div>
+        <p id="status"></p>
       </div>
-      <p role="status" id="status"></p>
+      <button id="hold" class="primary">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="13" cy="13" r="10"/><circle cx="13" cy="13" r="4" fill="currentColor"/>
+        </svg>
+        <span id="action">Podrž pro otázku</span>
+      </button>
     </section>
   </main>
 </body>

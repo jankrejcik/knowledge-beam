@@ -51,17 +51,3 @@ export function lesson(topic, direction) {
       answer: reverse ? entry.czech : entry.english };
   });
 }
-
-function normalize(text) {
-  return text.toLowerCase().replace(/[.,!?]/g, "").trim().replace(/\s+/g, " ");
-}
-
-export function matches(card, value) {
-  const accepted = [card.answer, card.reverse ? card.cs : card.en];
-  if (card.reverse) accepted.push(card.inflected);
-  if (card.base === "be") {
-    accepted.push(card.en.replace(/^I am /, "I'm ").replace(/^(He|She|It) is /, "$1's ")
-      .replace(/^(We|You|They) are /, "$1're "));
-  }
-  return accepted.some(text => normalize(text) === normalize(value));
-}

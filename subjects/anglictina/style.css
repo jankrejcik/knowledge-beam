@@ -18,6 +18,7 @@ section { background: #fff; padding: 16px; text-align: center; border: 1px solid
 p { margin: 0 }
 #task, #rule { color: #516967 }
 #task { font-weight: 600 }
+#task strong { font: 800 1.35em/1.2 "Segoe UI", sans-serif; color: #104f49; background: #fff1bd; padding: 0 .28em; border-radius: .25em }
 h2 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.25; margin: 8px auto; overflow-wrap: anywhere }
 mark { background: linear-gradient(transparent 65%, #ffe098 65%); color: inherit }
 button, select { cursor: pointer }

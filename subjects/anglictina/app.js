@@ -66,8 +66,14 @@ function begin(source) {
   card = deck.shift();
   hold.setAttribute("data-held", "");
   $("action").textContent = "Pusť pro odpověď";
-  $("task").textContent = card.base ? "Doplň tvar slovesa " + card.base
-    : card.reverse ? "Přelož do češtiny" : "Přelož do angličtiny";
+  if (card.base) {
+    const verb = document.createElement("strong");
+    verb.lang = "en";
+    verb.textContent = card.base;
+    $("task").replaceChildren("Doplň tvar slovesa ", verb);
+  } else {
+    $("task").textContent = card.reverse ? "Přelož do češtiny" : "Přelož do angličtiny";
+  }
   $("prompt").lang = card.base || card.reverse ? "en" : "cs";
   const target = card.focus || "_";
   const index = card.prompt.lastIndexOf(target);

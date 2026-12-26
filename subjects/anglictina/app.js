@@ -5,7 +5,8 @@ const hold = $("hold");
 const synth = window.speechSynthesis;
 let deck = [], card, heldBy = null;
 let utterance, pending;
-let firstPress = true, startedAt;
+const minHoldMs = 450;
+let startedAt;
 
 function stopAudio() {
   clearTimeout(pending);
@@ -119,9 +120,7 @@ function begin(source) {
 
 function finish(source) {
   if (source !== heldBy) return;
-  const quickTap = firstPress && performance.now() - startedAt < 450;
-  firstPress = false;
-  if (quickTap) {
+  if (performance.now() - startedAt < minHoldMs) {
     interrupt();
     $("hint").hidden = false;
     return;

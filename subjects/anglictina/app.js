@@ -126,16 +126,31 @@ function begin(source, x, y) {
   press = { source, x, y, start: performance.now() };
   showHint(false);
   reveal();
+  hold.removeAttribute("data-axis");
+  hold.style.removeProperty("--drag");
   hold.setAttribute("data-held", "");
   $("action").textContent = gestureLabel;
 }
 
-function direction(event) {
+function updateSwipe(event) {
   const right = event.clientX - press.x;
   const up = press.y - event.clientY;
-  if (right >= swipeDistance && right > Math.abs(up) * 1.2) return "known";
-  if (up >= swipeDistance && up > Math.abs(right) * 1.2) return "missed";
-  return null;
+  if (right > Math.abs(up) * 1.2) return showSwipe("known", right);
+  if (up > Math.abs(right) * 1.2) return showSwipe("missed", up);
+  return showSwipe("", 0);
+}
+
+function showSwipe(axis, distance) {
+  const progress = Math.min(1, distance / swipeDistance);
+  const grade = progress === 1 ? axis : "";
+  hold.dataset.axis = axis;
+  hold.style.setProperty("--drag", progress);
+  if (hold.dataset.grade !== grade) {
+    hold.dataset.grade = grade;
+    $("action").textContent = grade === "known" ? "✓ Věděl jsem" :
+      grade === "missed" ? "↻ Nevěděl jsem" : gestureLabel;
+  }
+  return grade;
 }
 
 function record(grade) {
@@ -176,14 +191,10 @@ hold.onpointerdown = event => {
   begin(event.pointerId, event.clientX, event.clientY);
 };
 hold.onpointermove = event => {
-  if (press?.source !== event.pointerId) return;
-  const grade = direction(event);
-  hold.dataset.grade = grade || "";
-  $("action").textContent = grade === "known" ? "✓ Věděl jsem" :
-    grade === "missed" ? "↻ Nevěděl jsem" : gestureLabel;
+  if (press?.source === event.pointerId) updateSwipe(event);
 };
 hold.onpointerup = event => {
-  if (press?.source === event.pointerId) finish(direction(event));
+  if (press?.source === event.pointerId) finish(updateSwipe(event));
 };
 hold.onpointercancel = hold.onlostpointercapture = event => {
   if (press?.source === event.pointerId) cancelPress();
@@ -197,7 +208,7 @@ hold.onkeydown = event => {
     event.preventDefault();
     if (event.repeat) return;
     begin(event.key);
-    hold.dataset.grade = event.key === "ArrowRight" ? "known" : "missed";
+    showSwipe(event.key === "ArrowRight" ? "known" : "missed", swipeDistance);
   }
 };
 hold.onkeyup = event => {

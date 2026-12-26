@@ -44,10 +44,20 @@ button:hover { background: #eff7f3 }
 #example { font-size: clamp(1.2rem, 4vw, 1.65rem); color: #14675e; font-weight: 600 }
 #status:not(:empty) { margin-top: 10px; font-size: .9rem; color: #91440a }
 #hold { width: 100%; min-height: clamp(96px, 16dvh, 160px); padding: 8px; font-size: clamp(.97rem, 4.7vw, 1.2rem); border-radius: 18px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent }
+#hold { position: relative; overflow: hidden; --progress: 0; transition: transform .32s cubic-bezier(.15,1.7,.45,1), background-color .18s, color .18s }
+#hold::before { content: ""; position: absolute; inset: 0; transform-origin: bottom left; transition: transform .32s ease-out }
+#hold[data-axis="known"] { transform: translateX(calc(10px * var(--progress))) }
+#hold[data-axis="missed"] { transform: translateY(calc(-10px * var(--progress))) }
+#hold[data-axis="known"]::before { background: #b7efbd; transform: scaleX(var(--progress)) }
+#hold[data-axis="missed"]::before { background: #ffba83; transform: scaleY(var(--progress)) }
+#hold[data-held] { --progress: var(--drag, 0) }
+#hold[data-held], #hold[data-held]::before { transition: none }
 #hold[data-held] { background: #ffe098; color: #183637 }
-#hold[data-grade="known"] { background: #b7efbd; color: #104825 }
-#hold[data-grade="missed"] { background: #ffba83; color: #5e2904 }
-#action { white-space: pre-wrap }
+#action { position: relative; white-space: pre-wrap; pointer-events: none }
+@media (prefers-reduced-motion: reduce) {
+  #hold[data-axis] { transform: none }
+  #hold:not([data-held])::before { --progress: var(--drag, 0); opacity: 0; transition: opacity .32s ease-out }
+}
 @media (max-width: 520px), (max-height: 850px) {
   main { margin-top: 0 }
   h1 { margin-bottom: 12px; font-size: 1.7rem }

@@ -33,7 +33,7 @@ const tray = document.querySelector(".answers");
 let answers = [];
 const cards = new Set();
 const scores = { correct: 0, wrong: 0, missed: 0 };
-let dictionary = [];
+let getPool;
 let queue = [];
 let playing = false;
 let lastFrame = 0;
@@ -44,7 +44,7 @@ let selected = null;
 export function setup(pool, size, compare, timing = {}) {
   fallMs = timing.fallMs ?? 8500;
   minSpawnMs = timing.minSpawnMs ?? 2450;
-  dictionary = pool;
+  getPool = typeof pool === "function" ? pool : () => pool;
   roundSize = size;
   compareAnswers = compare;
   start.disabled = false;
@@ -55,7 +55,7 @@ export function setup(pool, size, compare, timing = {}) {
 }
 
 function prepareRound() {
-  queue = [...dictionary];
+  queue = [...getPool()];
   for (let i = queue.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [queue[i], queue[j]] = [queue[j], queue[i]];
@@ -95,11 +95,13 @@ function spawn() {
   const element = document.createElement("button");
   element.className = "falling-word";
   element.type = "button";
-  const [before, after] = prompt.split(focus ?? "_");
+  const target = focus ?? "_";
+  // Only split once: the verb in "pack a backpack" also occurs inside the noun.
+  const index = prompt.indexOf(target);
   const part = document.createElement("span");
   part.className = focus ? "word-focus" : "word-blank";
-  part.textContent = focus ?? "_";
-  element.append(before, part, after);
+  part.textContent = target;
+  element.append(prompt.slice(0, index), part, prompt.slice(index + target.length));
   const card = { element, solution: solution ?? prompt.replace("_", answer), answer, age: 0, lane: Math.random() };
   element.addEventListener("click", () => {
     if (selected) resolve(card, selected);
@@ -249,7 +251,7 @@ function frame(now) {
 }
 
 function startRound() {
-  if (!dictionary.length) return;
+  if (!getPool) return;
   cancelDrag();
   selectAnswer(null);
   board.querySelectorAll(".falling-word").forEach(element => element.remove());

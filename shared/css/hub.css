@@ -118,10 +118,6 @@ h1 {
   background: #beb2ff;
 }
 
-.game-card--shapes .game-card__badge {
-  background: #eaa09c;
-}
-
 .game-card__content {
   display: grid;
   gap: 4px;

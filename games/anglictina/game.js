@@ -19,7 +19,7 @@ document.querySelector(".game-rule").textContent = grammar
 // Each configuration has its own URL and starts with a fresh tray.
 settings.addEventListener("change", () => settings.requestSubmit());
 const order = new Intl.Collator(direction.value === "cs-en" ? "en" : "cs");
-setup(questions(topic.value, direction.value), 5, order.compare, {
+setup(() => questions(topic.value, direction.value), 5, order.compare, {
   fallMs: 14000,
   minSpawnMs: 4500,
 });

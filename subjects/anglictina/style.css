@@ -31,10 +31,11 @@ button:hover { background: #eff7f3 }
 .row { flex-wrap: wrap; justify-content: center; margin-top: 16px }
 .display { display: flex; flex-direction: column; height: clamp(300px, calc(84svh - 350px), 440px); overflow-y: auto; padding: 14px 0 }
 .display > * { flex-shrink: 0 }
-section:not(:has([data-held])) .display:has(#answer[hidden]) { justify-content: center }
 #answer { margin-top: 12px; border-top: 1px solid #dfe4da }
-.hint-anchor { position: relative }
-#hint { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 100%; padding: 10px 14px; border-radius: 14px; background: #ffe192; color: #382600; font-size: .95rem; box-shadow: 0 4px 14px #0002 }
+.pad { position: relative }
+#hint { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-55%); width: max-content; max-width: 95%; padding: 8px 12px; border-radius: 14px; background: #ffe192; color: #382600; font-size: .94rem; box-shadow: 0 4px 14px #0002; pointer-events: none }
+#hint:not([hidden]) + #hold #action { opacity: 0 }
+#help { text-decoration: underline; border-color: transparent; font-size: .88rem }
 #hint::after { content: ""; position: absolute; top: 100%; left: calc(50% - 9px); border: 9px solid transparent; border-top-color: #ffe192 }
 #word { color: #14675e; margin-bottom: 0 }
 #prompt small { display: block; margin-top: 6px; background: none; font-size: 1.2rem }
@@ -42,9 +43,11 @@ section:not(:has([data-held])) .display:has(#answer[hidden]) { justify-content: 
 #word em { white-space: nowrap }
 #example { font-size: clamp(1.2rem, 4vw, 1.65rem); color: #14675e; font-weight: 600 }
 #status:not(:empty) { margin-top: 10px; font-size: .9rem; color: #91440a }
-#hold { width: 100%; min-height: clamp(96px, 16dvh, 160px); font-size: 1.2rem; border-radius: 18px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent }
+#hold { width: 100%; min-height: clamp(96px, 16dvh, 160px); padding: 8px; font-size: clamp(.97rem, 4.7vw, 1.2rem); border-radius: 18px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent }
 #hold[data-held] { background: #ffe098; color: #183637 }
-#hold[data-held] circle:first-child { stroke-width: 4 }
+#hold[data-grade="known"] { background: #b7efbd; color: #104825 }
+#hold[data-grade="missed"] { background: #ffba83; color: #5e2904 }
+#action { white-space: pre-wrap }
 @media (max-width: 520px), (max-height: 850px) {
   main { margin-top: 0 }
   h1 { margin-bottom: 12px; font-size: 1.7rem }
@@ -57,9 +60,9 @@ section:not(:has([data-held])) .display:has(#answer[hidden]) { justify-content: 
 }
 @media (max-width: 380px) {
   select { font-size: .82rem }
-  #hold { font-size: 1.05rem }
   .row { gap: 6px }
   .row button { padding: 8px; font-size: .9rem }
+  h1 { gap: 7px; font-size: 1.52rem }
 }
 @media (max-height: 650px) {
   .display { padding: 6px 0 }

@@ -80,6 +80,32 @@ test("guest inherits v1 once, keeps original totals", () => {
   assert.equal(review.learning.schedule(card.skill).stage, 1);
 });
 
+test("neutral phrases match both directions and retain the original v1 history", () => {
+  const store = memory();
+  const review = createReview("guest", store);
+  const translations = catalog().flatMap(g => g.cards).filter(c => !c.base);
+  const phrases = new Map([
+    ["dokončit domácí úkol", "finish the homework"],
+    ["uklidit pokoj", "clean the room"],
+    ["najít klíče", "find the keys"],
+    ["nabít telefon", "charge the phone"],
+    ["zapomenout deštník", "forget the umbrella"],
+  ]);
+  for (const [cs, en] of phrases) {
+    const cards = translations.filter(c => c.cs === cs);
+    assert.equal(cards.length, 4);
+    for (const card of cards) {
+      assert.equal(card.en, en);
+      assert.equal(card.prompt, card.reverse ? en : cs);
+      assert.equal(card.promptSpeech, card.reverse ? en : null);
+      const old = [card.reverse ? "cs" : "en", en.replace(" the ", " your "), card.english];
+      store.setItem("knowledge-beam.english.v1:" + JSON.stringify(old), JSON.stringify({ last: "missed", missed: 1, known: 0 }));
+      assert.deepEqual(review.grades(card), [false]);
+    }
+  }
+  assert.ok(translations.some(c => c.cs === "umýt si ruce" && c.en === "wash your hands"));
+});
+
 test("blocked storage keeps session feedback", () => {
   const review = createReview("guest", { getItem() { throw Error(); } });
   assert.equal(review.record({id: 0}, "missed"), false);

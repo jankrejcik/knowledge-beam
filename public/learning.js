@@ -7,7 +7,7 @@ export const starts = {
   daily:  [12, "Už se domluvím", "Běžné situace jako catch the bus nebo buy a ticket."],
   harder: [21, "Chci náročnější úlohy", "Zkusíme i přesnější výrazy jako avoid a collision a request permission."],
   bronze: [4, "Wow! Bronze · 3. třída", "Třeba draw a picture, open the window a jednoduché věty s am, is, are."],
-  silver: [8, "Wow! Silver · 4. třída", "Třeba finish your homework, ride a bike a tvary sloves v přítomném čase."],
+  silver: [8, "Wow! Silver · 4. třída", "Třeba finish the homework, ride a bike a tvary sloves v přítomném čase."],
   gold:   [12, "Wow! Gold · 5. třída", "Třeba borrow a pencil, catch the bus a věty s have a has."],
 };
 

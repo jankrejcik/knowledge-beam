@@ -15,10 +15,20 @@ function append(history, grade) {
   return bits > 255 ? 128 | (bits & 127) : bits;
 }
 
+// v1 identified translations by the entire phrase, including the possessive.
+const legacyPhrases = new Map([
+  ["finish the homework", "finish your homework"],
+  ["clean the room", "clean your room"],
+  ["find the keys", "find your keys"],
+  ["charge the phone", "charge your phone"],
+  ["forget the umbrella", "forget your umbrella"],
+]);
+
 function legacyHistory(storage, card) {
   const category = card.forms ? "irregular" : card.base ? "grammar" : card.reverse ? "cs" : "en";
-  const key = "knowledge-beam.english.v1:" + JSON.stringify([category, card.en || card.base, card.english]);
-  const stats = JSON.parse(storage.getItem(key));
+  const key = phrase => "knowledge-beam.english.v1:" + JSON.stringify([category, phrase, card.english]);
+  const previous = legacyPhrases.get(card.en);
+  const stats = JSON.parse(storage.getItem(key(card.en || card.base)) ?? (previous ? storage.getItem(key(previous)) : null));
   if (!stats || !["known", "missed"].includes(stats.last)) return 0;
   // v1 only recorded totals and the last grade. Approximate earlier
   // answers by their success rate, leaving the original totals intact.

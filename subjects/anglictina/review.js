@@ -27,6 +27,7 @@ export function createReview(profile = "guest", storage) {
   const prefix = "knowledge-beam.english.v2:" + encodeURIComponent(profile) + ":";
   const pending = new Map();
   const pages = new Map();
+  const activity = new Map();
   const session = { known: 0, missed: 0, retries: 0, fixed: 0 };
   const counterKey = prefix + "counts";
   let unsaved = false;
@@ -63,11 +64,25 @@ export function createReview(profile = "guest", storage) {
     }
   }
 
+  function lastPlayed(topic) {
+    try {
+      const saved = Number((storage ?? globalThis.localStorage).getItem(prefix + "last:" + topic));
+      return Math.max(saved || 0, activity.get(topic) || 0);
+    } catch { return activity.get(topic) || 0; }
+  }
+
   function record(card, grade) {
     session[grade]++;
     if (card.retry) {
       session.retries++;
       if (grade === "known") session.fixed++;
+    }
+    if (card.topic) {
+      const now = Date.now();
+      activity.set(card.topic, now);
+      try {
+        (storage ?? globalThis.localStorage).setItem(prefix + "last:" + card.topic, String(now));
+      } catch { unsaved = true; }
     }
     try {
       const counts = totals();
@@ -124,5 +139,5 @@ export function createReview(profile = "guest", storage) {
     return { key, offset, pageSize, stored, value, source };
   }
 
-  return { record, weight, grades, inspect, session, totals, incomplete: () => unsaved || pending.size > 0 };
+  return { record, weight, grades, inspect, session, totals, lastPlayed, incomplete: () => unsaved || pending.size > 0 };
 }

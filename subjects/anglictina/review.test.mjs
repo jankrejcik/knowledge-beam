@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createReview } from "./review.js";
 import { catalog, practice } from "./lesson.js";
+import { createPlayers } from "./players.js";
+import { progress, recommend } from "./progress.js";
 
 function memory() {
   const values = new Map();
@@ -48,7 +50,7 @@ test("all permanent IDs are unique, including directions", () => {
   const store = memory();
   const review = createReview("guest", store);
   for (const card of cards) assert.ok(review.record(card, card.id % 2 ? "known" : "missed"));
-  const pages = [...store.values].filter(([key]) => !key.endsWith(":counts"));
+  const pages = [...store.values].filter(([key]) => !key.endsWith(":counts") && !key.includes(":last:"));
   assert.ok(pages.every(([, value]) => value.length === 172));
   for (const card of cards) assert.equal(review.weight(card), card.id % 2 ? 0.5 : 2);
 });
@@ -73,7 +75,7 @@ test("guest inherits v1 once, keeps original totals", () => {
   assert.equal(createReview("other", store).weight(card), 1);
   review.record(card, "known");
   assert.ok(review.weight(card) < 1);
-  assert.equal(store.values.size, 3);
+  assert.equal(store.values.size, 4);
 });
 
 test("blocked storage keeps session feedback", () => {
@@ -138,4 +140,77 @@ test("nearby variants are deferred even if the weighted order clusters them", t 
   cards.forEach((card, i) => {
     assert.ok(!cards.slice(Math.max(0, i - 6), i).some(prev => prev.base === card.base));
   });
+});
+
+test("mastered have cards cannot collect at the end of the deck", t => {
+  t.mock.method(Math, "random", () => 0.5);
+  const deck = practice("present", "mix", { weight: card => card.base === "have" ? 0.18 : 5 });
+  const cards = Array.from({length: 368}, () => deck.next("known").value);
+  let last = -7;
+  for (const [i, card] of cards.entries()) {
+    if (card.base === "have") {
+      assert.ok(i - last >= 7);
+      last = i;
+    }
+  }
+});
+
+test("rename keeps guest, player settings, counts, session and activity survive switches", () => {
+  const store = memory();
+  const card = take("verbs", 1)[0];
+  createReview("guest", store).record(card, "missed");
+  const players = createPlayers(store);
+  players.namePlayer("Katka", false);
+  players.configure({ voice: "English", mode: "buttons" });
+  assert.equal(players.review().totals().missed, 1);
+  assert.ok(players.review().lastPlayed("verbs") > 0);
+  assert.ok(players.namePlayer(" katKa ", true));
+  assert.ok(players.namePlayer(" ", true));
+  players.namePlayer("Petr", true);
+  const other = players.current().id;
+  assert.equal(players.review().lastPlayed("verbs"), 0);
+  assert.equal(players.review().totals().missed, 0);
+  assert.equal(players.current().voice, undefined);
+  players.review().record(card, "known");
+  players.select("guest");
+  assert.deepEqual(players.review().grades(card), [false]);
+  const reload = createPlayers(store);
+  assert.equal(reload.current().name, "Katka");
+  assert.equal(reload.current().mode, "buttons");
+  reload.select(other);
+  assert.deepEqual(reload.review().grades(card), [true]);
+  players.select(other);
+  assert.equal(players.review().session.known, 1);
+});
+
+test("recommendation prefers untouched, stale and then most error-prone topics", () => {
+  const now = 1000000000;
+  const first = { seen: 1, attempts: 2, missed: 1, last: now };
+  const second = { seen: 0, attempts: 0, missed: 0, last: 0 };
+  const groups = [first, second];
+  assert.equal(recommend(groups, now).group, second);
+  Object.assign(second, { seen: 1, attempts: 1, last: 1 });
+  assert.equal(recommend(groups, now).group, second);
+  second.last = now - 1;
+  assert.equal(recommend(groups, now).group, first);
+  first.missed = 0;
+  assert.equal(recommend(groups, now).group, second);
+});
+
+test("focus starts with the worst direction, spaces a single target and ends after twelve", () => {
+  const review = createReview("guest", memory());
+  const cards = take("verbs", 2, "cs");
+  review.record(cards[1], "missed");
+  review.record(cards[1], "missed");
+  review.record(cards[0], "known");
+  const verbs = progress(review).find(group => group.topic === "verbs");
+  assert.deepEqual([verbs.seen, verbs.missed, verbs.attempts], [2, 2, 3]);
+  const deck = practice("verbs", "mix", review, verbs.mistakes);
+  const batch = Array.from({length: 12}, () => deck.next("known").value);
+  assert.ok(batch.every(c => c.focused && c.topic === "verbs"));
+  assert.deepEqual(batch.flatMap((c,i) => c.id === cards[1].id ? [i] : []), [0,4,8]);
+  assert.ok(!deck.next("known").value.focused);
+  review.record(cards[0], "missed");
+  const ranked = progress(review).find(g => g.topic === "verbs").mistakes;
+  assert.deepEqual(ranked.map(m => m.errors), [2,1]);
 });

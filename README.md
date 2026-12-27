@@ -18,7 +18,7 @@ Pro jiný port pouzijte napriklad `python start_server.py --port 8080`.
 
 Nové předmětové moduly mají vlastní složku v `subjects/`. [Angličtina 2.0](subjects/anglictina/) načítá slovník a věty se slovesem be z `games/anglictina/questions.js`. Server proto spouštěj z kořene repozitáře.
 
-V režimu střídání míří tři překlady z pěti do angličtiny. Podržením spodní plochy zobrazíš otázku. Po uvolnění se ukáže řešení a zazní anglické slovo a celé spojení. Na klávesnici podrž mezerník nebo Enter na tlačítku. Pro přehrávání je potřeba anglický hlas dostupný v prohlížeči.
+V režimu střídání míří tři překlady z pěti do angličtiny. Stiskem spodního tlačítka odkryješ odpověď. Tažením doprava označíš „Věděl jsem“, nahoru „Nevěděl jsem“. Na klávesnici použij mezerník nebo Enter a potom šipku. V nastavení můžeš zvolit dvě samostatná tlačítka, přepnout hráče, vybrat anglický hlas dostupný v prohlížeči nebo [procvičit chyby](subjects/anglictina/README.md).
 
 - `index.html` - rozcestnik her
 - `games/` - samostatne hry

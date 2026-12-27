@@ -29,8 +29,17 @@ button:hover { background: #eff7f3 }
 .primary:hover { background: #0b5149 }
 :focus-visible { outline: 3px solid #cb8010; outline-offset: 3px }
 .row { flex-wrap: wrap; justify-content: center; margin-top: 16px }
-.display { display: flex; flex-direction: column; height: clamp(300px, calc(84svh - 350px), 440px); padding: 14px 0 }
-#display { overflow-y: auto }
+.display { display: flex; flex-direction: column; height: clamp(270px, calc(84svh - 350px - var(--extra, 0px)), 440px); padding: 14px 0 }
+#training:not([hidden]) + section { --extra: 48px }
+#display { overflow-y: auto; overflow-wrap: anywhere }
+#display[data-fit] h2 { font-size: clamp(1.45rem, 4vw, 2rem); margin-block: 4px }
+#display[data-fit] #answer { margin-top: 6px }
+#display[data-fit] #rule, #display[data-fit] #task { font-size: .88rem }
+#display[data-fit] #example, #display[data-fit] #prompt small { font-size: 1.05rem }
+#display[data-fit="compact"] h2 { font-size: 1.25rem; margin-block: 2px }
+#display[data-fit="compact"] #rule, #display[data-fit="compact"] #task { font-size: .8rem; line-height: 1.3 }
+#display[data-fit="compact"] #example, #display[data-fit="compact"] #prompt small { font-size: .92rem }
+#display[data-fit="compact"] + .row { margin-top: 6px }
 .display > :not(#display) { flex-shrink: 0 }
 #answer { margin-top: 12px; border-top: 1px solid #dfe4da }
 #hint { position: relative; align-self: center; margin-top: auto; padding: 7px 14px; border-radius: 14px; background: #ffe192; color: #382600; font-size: .94rem; font-weight: 600; box-shadow: 0 4px 14px #0002 }
@@ -48,13 +57,42 @@ button:hover { background: #eff7f3 }
 #hold::before { content: ""; position: absolute; inset: 0; transform-origin: bottom left; transition: transform .32s ease-out }
 #hold[data-axis="known"] { transform: translateX(calc(10px * var(--progress))) }
 #hold[data-axis="missed"] { transform: translateY(calc(-10px * var(--progress))) }
-#hold[data-axis="known"]::before { background: #b7efbd; transform: scaleX(var(--progress)) }
-#hold[data-axis="missed"]::before { background: #ffba83; transform: scaleY(var(--progress)) }
+#hold[data-axis="known"]::before { background: #4be39c; transform: scaleX(var(--progress)) }
+#hold[data-axis="missed"]::before { background: #ff874e; transform: scaleY(var(--progress)) }
 #hold[data-held] { --progress: var(--drag, 0) }
 #hold[data-held], #hold[data-held]::before { transition: none }
-#hold[data-held] { background: #ffe098; color: #183637 }
+#hold[data-held] { background: #ffda64; color: #122e2d }
+#hold.snap, #hold.snap::before { transition: none }
+#choices { display: flex; gap: 10px; min-height: clamp(96px, 16dvh, 160px) }
+#choices button { flex: 1; padding: 8px; border: 0; border-radius: 18px; font-size: clamp(.95rem, 4vw, 1.2rem); touch-action: manipulation }
+#known { background: #4be39c; color: #0a3f30 }
+#missed { background: #ffab7b; color: #51230a }
+#choices button:active { filter: brightness(.91) }
+#training { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 0 6px 12px; font-size: .9rem; font-weight: 600 }
+#training button { padding: 5px 12px; min-height: 36px; font-size: .87rem }
+section { position: relative }
+#cheer { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 1 }
+#cheer[data-level] { --glow: #24cd8b70; --duration: .65s; animation: glow var(--duration) ease-out both }
+#cheer[data-level="2"] { --duration: 1s; --glow: #28c6b8bf }
+#cheer[data-level="3"] { --duration: 1.45s; --glow: #ffbe31 }
+#cheer b { display: inline-block; transform: translateY(-45%); background: #14675e; color: white; border-radius: 24px; padding: 3px 11px; font-size: .95rem }
+#cheer[data-level="3"] b { background: #ffda64; color: #523309 }
+#cheer i { position: absolute; top: 3px; width: 7px; height: 11px; border-radius: 3px; background: #10c699; animation: spark var(--duration) ease-out both }
+#cheer i:nth-child(3n) { background: #ffa860 }
+#cheer i:nth-child(4n) { background: #9785ff }
+#cheer i:nth-child(5n) { background: #ffcf2d }
+@keyframes glow {
+  0%, 40% { box-shadow: inset 0 0 20px var(--glow), 0 0 0 3px var(--glow) }
+  100% { opacity: 0 }
+}
+@keyframes spark {
+  from { opacity: 0; transform: translateY(3px) }
+  20% { opacity: 1 }
+  to { opacity: 0; transform: translate(var(--x),var(--y)) rotate(315deg) }
+}
 #action { position: relative; white-space: pre-wrap; pointer-events: none }
 @media (prefers-reduced-motion: reduce) {
+  #cheer i { display: none }
   #hold[data-axis] { transform: none }
   #hold:not([data-held])::before { --progress: var(--drag, 0); opacity: 0; transition: opacity .32s ease-out }
 }
@@ -64,7 +102,7 @@ button:hover { background: #eff7f3 }
   .settings { margin-bottom: 12px; gap: 6px }
   select { font-size: .94rem; padding: 10px 3px }
   section { padding: 10px }
-  .display { height: clamp(250px, calc(84svh - 225px), 410px) }
+  .display { height: clamp(190px, calc(84svh - 252px - var(--extra, 0px)), 410px) }
   .row button { padding: 10px }
   header { padding: 12px }
 }
@@ -73,8 +111,17 @@ button:hover { background: #eff7f3 }
   .row { gap: 6px }
   .row button { padding: 8px; font-size: .9rem }
   h1 { gap: 7px; font-size: 1.52rem }
+  #choices button { font-size: .89rem; padding: 4px }
+  #rule { font-size: .88rem }
+  #answer:not([hidden]) #example { font-size: 1.08rem }
 }
 @media (max-height: 650px) {
+  header { padding-block: 4px }
+  h1 svg { width: 36px; height: 36px }
+  h1 { margin-bottom: 5px }
+  .settings { margin-bottom: 7px }
+  .display { height: clamp(180px, calc(100svh - 313px - var(--extra, 0px)), 310px) }
+  .row button { min-height: 38px; padding-block: 4px }
   .display:has(#hint:not([hidden])) #prompt { font-size: 1.3rem }
   .display:has(#hint:not([hidden])) #word { font-size: 1.2rem }
   .display:has(#hint:not([hidden])) #rule { font-size: .79rem }
@@ -97,15 +144,18 @@ button:hover { background: #eff7f3 }
 }
 
 header label { margin-left: auto }
-#openStats { white-space: nowrap; padding-left: 12px; border-left: 1px solid #819a9666 }
+#openStats { flex-shrink: 0; padding: 0; width: 46px; border-color: transparent; background: transparent; color: inherit }
+#openStats:hover { background: #729d942b }
 @media (max-width: 390px) {
   header { gap: 5px; font-size: .79rem; padding-inline: 8px }
-  #openStats { padding-left: 5px }
 }
 #stats { width: min(94vw, 540px); max-width: 96vw; max-height: 92svh; border: 0; border-radius: 22px; background: #fff; color: inherit; padding: 0 clamp(14px, 4vw, 26px) 24px; font-size: .92rem; font-variant-numeric: tabular-nums }
 #stats::backdrop { background: #0c2628a6 }
-#stats form { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: inherit; padding: 12px 0; border-bottom: 1px solid #819a9655 }
-#stats button { padding: 7px 12px; font-size: .9rem; background: transparent; cursor: pointer }
+#stats form { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 2; background: inherit; padding: 12px 0; border-bottom: 1px solid #819a9655 }
+#stats button { padding: 7px 10px; font-size: .9rem }
+#stats button:not(.primary) { background: transparent; color: inherit }
+#stats button:not(.primary):hover { background: #729d942b }
+#stats button:disabled { opacity: .6; cursor: default }
 #stats h2 { font-size: 1.65rem; margin: 0 }
 #stats h3 { margin: 18px 0 6px; font-size: 1.03rem }
 #stats p { margin: 5px 0 }
@@ -125,11 +175,34 @@ header label { margin-left: auto }
 .marker { background: #ffe098; color: #382600 }
 .unused { opacity: .6; background: #819a9633 }
 #stats progress { width: 100%; accent-color: #198575 }
-#stats table { width: 100%; border-collapse: collapse; font-size: .85rem }
-#stats :is(th, td) { text-align: right; padding: 5px 3px; border-bottom: 1px solid #819a9644 }
-#stats :is(th, td):first-child { text-align: left }
-#stats .current { background: #729d942b; font-weight: 600 }
+.playerRow, .options { display: flex; align-items: center; flex-wrap: wrap; gap: 6px }
+.playerRow :is(input, select) { margin: 0; flex: 1 1 110px; min-width: 90px; width: 100%; height: 48px; font-size: .95rem }
+#playerName { border: 1px solid #819a96; padding: 8px; border-radius: 10px }
+#editPlayer { margin-top: 12px }
+#nameError { color: #d65b2b }
+.options { margin-top: 18px; font-weight: 600 }
+.options label { flex: 1 1 130px; min-width: 0 }
+.options label:last-child { flex-grow: 2 }
+#stats .primary { width: 100%; margin-top: 16px; font-size: 1rem }
+#stats hr { margin-top: 20px; border: 0; border-top: 1px solid #819a9666 }
+#stats .topicRow { display: grid; grid-template-columns: 1fr 23% 25% 12px; gap: 4px; align-items: center; width: 100%; padding: 8px 6px; border: 0; border-bottom: 1px solid #819a9638; border-radius: 7px; text-align: right }
+.topicRow span:first-child { text-align: left }
+#stats .topicRow progress { display: block; height: 6px; margin-top: 4px }
+#stats button.topicRow::after { content: "›"; font-size: 1.25rem }
+#stats button.topicRow.current { background: #729d942b }
+#mistakes { padding-left: 24px; overflow-wrap: anywhere }
+#mistakes li { border-top: 1px solid #819a9644; padding: 10px 0; font-weight: 600 }
+#mistakes small { display: block; background: transparent; padding: 3px 0; font-weight: 400 }
+#mistakes b { float: right; margin-left: 6px; font-size: .86rem; background: #ffab7b40; padding: 3px 8px; border-radius: 8px }
+@media (max-width: 425px) {
+  .playerRow :is(select,input) { flex-basis: 100% }
+  .playerRow button { flex: 1 }
+  #stats button.topicRow, #stats .topicRow.note { font-size: .77rem }
+  .metrics { display: grid; grid-template-columns: 1fr 1fr }
+  #stats h2 { font-size: 1.28rem }
+  #stats form button { padding-inline: 7px }
+}
 #stats .note { font-size: .8rem; opacity: .85; margin-top: 10px }
 @media (prefers-color-scheme: dark) {
-  #stats { background: #1b2b2c }
+  #stats, #training button { background: #1b2b2c; color: #eef7f4 }
 }

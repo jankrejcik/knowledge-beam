@@ -1,13 +1,17 @@
-import { catalog, practice } from "./lesson.js";
-import { createReview } from "./review.js";
+import { focusLength, practice } from "./lesson.js";
+import { createPlayers } from "./players.js";
+import { setupSettings } from "./settings.js";
 
-const review = createReview();
+const players = createPlayers();
+const buttons = () => players.current().mode === "buttons";
 
 const $ = id => document.getElementById(id);
 const hold = $("hold");
 const synth = window.speechSynthesis;
 let deck, card, press;
 let utterance, pending;
+let streak = 0, focusTurn = 0;
+const voices = () => synth?.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) || [];
 const hintThresholdMs = 450;
 const swipeDistance = 42;
 const gestureLabel = "→ Věděl jsem    ↑ Nevěděl jsem";
@@ -31,8 +35,9 @@ function speak(text, rate = 0.9) {
   stopAudio();
   let retries = 10;
   function start() {
-    const voices = synth?.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) || [];
-    const voice = voices.find(v => /^en[-_]GB$/i.test(v.lang)) || voices[0];
+    const available = voices();
+    const voice = available.find(v => v.voiceURI === players.current().voice)
+      || available.find(v => /^en[-_]GB$/i.test(v.lang)) || available[0];
     if (!voice) {
       if (synth && retries-- > 0) {
         pending = setTimeout(start, 150);
@@ -58,24 +63,48 @@ function showHint(visible) {
   $("hint").hidden = !visible;
 }
 
-function resetPress() {
+function resetPress(instant = false) {
   press = null;
+  if (instant) {
+    hold.removeAttribute("data-axis");
+    hold.style.removeProperty("--drag");
+    hold.classList.add("snap");
+  }
   hold.removeAttribute("data-held");
   hold.removeAttribute("data-grade");
+  if (instant) {
+    // Commit the neutral style before enabling transitions for the next press.
+    void hold.offsetWidth;
+    hold.classList.remove("snap");
+  }
+}
+
+function syncMode() {
+  showHint(false);
+  const revealed = !$("answer").hidden;
+  hold.hidden = buttons() && revealed;
+  $("choices").hidden = !hold.hidden;
+  $("action").textContent = buttons() ? "Ukázat odpověď" : revealed ? gestureLabel : "Podrž pro odpověď";
 }
 
 function nextCard(grade) {
-  resetPress();
-  showHint(false);
+  resetPress(true);
   card = deck.next(grade).value;
-  $("action").textContent = "Podrž pro odpověď";
+  if (card.focused) {
+    $("trainingText").textContent = `Procvičování chyb · ${++focusTurn}/${focusLength}`;
+  } else if (focusTurn) {
+    $("training").hidden = true;
+    focusTurn = 0;
+  }
   $("controls").hidden = !card.promptSpeech;
-  if ($("auto").checked && card.promptSpeech) speak(sentence(card.promptSpeech));
+  if (!$("stats").open && $("auto").checked && card.promptSpeech) speak(sentence(card.promptSpeech));
   else stopAudio();
   $("display").scrollTop = 0;
+  $("display").removeAttribute("data-fit");
   $("task").lang = card.forms ? "en" : "cs";
   $("prompt").lang = "cs";
   $("answer").hidden = true;
+  syncMode();
   $("word").lang = $("example").lang = card.reverse ? "cs" : "en";
   $("rule").textContent = card.rule || "";
   if (card.forms) {
@@ -116,10 +145,22 @@ function nextCard(grade) {
   $("example").textContent = sentence(card.reverse ? card.cs : card.en);
 }
 
+function fitAnswer() {
+  const display = $("display");
+  if ($("answer").hidden) return;
+  display.removeAttribute("data-fit");
+  for (const size of ["small", "compact"]) {
+    if (display.scrollHeight <= display.clientHeight) break;
+    display.dataset.fit = size;
+  }
+}
+window.addEventListener("resize", fitAnswer);
+
 function reveal() {
   if (!$("answer").hidden) return;
   $("answer").hidden = false;
   $("controls").hidden = false;
+  fitAnswer();
   if ($("auto").checked && !card.reverse) playAnswer();
 }
 
@@ -131,7 +172,7 @@ function begin(source, x, y) {
   hold.removeAttribute("data-axis");
   hold.style.removeProperty("--drag");
   hold.setAttribute("data-held", "");
-  $("action").textContent = gestureLabel;
+  $("action").textContent = buttons() ? "Jak to šlo?" : gestureLabel;
 }
 
 function updateSwipe(event) {
@@ -155,21 +196,65 @@ function showSwipe(axis, distance) {
   return grade;
 }
 
+function celebrate(grade) {
+  const cheer = $("cheer");
+  cheer.replaceChildren();
+  cheer.removeAttribute("data-level");
+  if (grade !== "known") {
+    streak = 0;
+    return;
+  }
+  streak++;
+  const level = streak % 10 === 0 ? 3 : streak === 3 ? 2 : 1;
+  const badge = document.createElement("b");
+  badge.textContent = level === 1 ? "✓" : `★ ${streak} v řadě!`;
+  cheer.append(badge);
+  for (let i = 0; i < [0, 6, 14, 28][level]; i++) {
+    const spark = document.createElement("i");
+    spark.ariaHidden = "true";
+    spark.style.left = (i % 2 ? 85 : 15) + Math.random() * 18 - 9 + "%";
+    spark.style.setProperty("--x", (Math.random() - .5) * 40 + "px");
+    spark.style.setProperty("--y", 24 + Math.random() * level * 37 + "px");
+    spark.style.animationDelay = Math.random() * .1 + "s";
+    cheer.append(spark);
+  }
+  void cheer.offsetWidth;
+  cheer.dataset.level = level;
+}
+
 function finish(grade) {
   if (grade) {
-    const saved = review.record(card, grade);
+    const saved = players.review().record(card, grade);
     nextCard(grade);
+    celebrate(grade);
     if (!saved) $("status").textContent = "Prohlížeč neuložil hodnocení.";
     return;
   }
+  if (buttons()) {
+    const keyboard = typeof press.source === "string";
+    resetPress(true);
+    syncMode();
+    if (keyboard) $("missed").focus({ preventScroll: true });
+    return;
+  }
   showHint(performance.now() - press.start < hintThresholdMs);
+  fitAnswer();
   cancelPress();
 }
 
 function cancelPress() {
   if (!press) return;
   resetPress();
-  $("action").textContent = gestureLabel;
+  if (buttons()) syncMode();
+  else $("action").textContent = gestureLabel;
+}
+
+for (const grade of ["missed", "known"]) {
+  $(grade).onclick = event => {
+    if ($("choices").hidden) return;
+    finish(grade);
+    if (!event.detail) hold.focus({ preventScroll: true });
+  };
 }
 
 hold.onpointerdown = event => {
@@ -178,10 +263,10 @@ hold.onpointerdown = event => {
   begin(event.pointerId, event.clientX, event.clientY);
 };
 hold.onpointermove = event => {
-  if (press?.source === event.pointerId) updateSwipe(event);
+  if (!buttons() && press?.source === event.pointerId) updateSwipe(event);
 };
 hold.onpointerup = event => {
-  if (press?.source === event.pointerId) finish(updateSwipe(event));
+  if (press?.source === event.pointerId) finish(buttons() ? "" : updateSwipe(event));
 };
 hold.onpointercancel = hold.onlostpointercapture = event => {
   if (press?.source === event.pointerId) cancelPress();
@@ -191,7 +276,7 @@ hold.onkeydown = event => {
   if ([" ", "Enter"].includes(event.key)) {
     event.preventDefault();
     if (!event.repeat) begin(event.key);
-  } else if (!press && !$("answer").hidden && ["ArrowRight", "ArrowUp"].includes(event.key)) {
+  } else if (!buttons() && !press && !$("answer").hidden && ["ArrowRight", "ArrowUp"].includes(event.key)) {
     event.preventDefault();
     if (event.repeat) return;
     begin(event.key);
@@ -204,90 +289,42 @@ hold.onkeyup = event => {
 hold.onblur = () => { if (typeof press?.source === "string") cancelPress(); };
 window.addEventListener("blur", cancelPress);
 window.addEventListener("pagehide", () => { cancelPress(); stopAudio(); });
-function restart() {
-  deck = practice($("topic").value, $("direction").value, review);
+function restart(mistakes = []) {
+  focusTurn = 0;
+  streak = 0;
+  $("cheer").replaceChildren();
+  $("cheer").removeAttribute("data-level");
+  $("training").hidden = true;
+  deck = practice($("topic").value, $("direction").value, players.review(), mistakes);
   $("directionLabel").hidden = ["be", "present", "irregular"].includes($("topic").value);
   nextCard();
 }
-$("topic").onchange = $("direction").onchange = restart;
+$("topic").onchange = $("direction").onchange = $("endTraining").onclick = () => restart();
 function replay(rate) {
   if ($("answer").hidden) speak(sentence(card.promptSpeech), rate);
   else playAnswer(rate);
 }
 $("normal").onclick = () => replay(0.9);
 $("slow").onclick = () => replay(0.65);
-$("auto").onchange = () => { if (!$("auto").checked) stopAudio(); };
-synth?.getVoices();
-restart();
-
-function percent(known, total) {
-  return total ? Math.round(100 * known / total) + " %" : "–";
-}
-
-function showByte() {
-  const { key, offset, pageSize, stored, value, source } = review.inspect(card);
-  const hex = n => "0x" + n.toString(16).padStart(2, "0").toUpperCase();
-  $("storageKey").textContent = key;
-  $("storageInfo").textContent = `${source} · Base64 · offset ${offset} B v bloku ${pageSize} B`;
-  $("byteValue").textContent = `Použitá hodnota ${hex(value)} = ${value} · v localStorage ${stored === null ? "–" : hex(stored)}`;
-  const marker = value ? 7 - Math.floor(Math.log2(value)) : -1;
-  $("bits").replaceChildren(...Array.from(value.toString(2).padStart(8, "0"), (bit, i) => {
-    const cell = document.createElement("span");
-    cell.textContent = bit;
-    cell.className = marker < 0 || i < marker ? "unused" : i === marker ? "marker" : bit === "1" ? "hit" : "miss";
-    cell.title = `Bit ${7 - i}`;
-    return cell;
-  }));
-}
-
-$("openStats").onclick = event => {
-  event.preventDefault();
-  const totals = review.totals();
-  const { known, missed, retries, fixed } = review.session;
-  $("totalCount").textContent = totals ? totals.known + totals.missed : "–";
-  $("totalKnown").textContent = totals?.known ?? "–";
-  $("totalMissed").textContent = totals?.missed ?? "–";
-  $("sessionStats").textContent = `Od načtení stránky · ${known + missed} odpovědí · věděl ${percent(known, known + missed)} · úspěšné opravy ${fixed}/${retries}` +
-    (review.incomplete() ? " · Některá data se nepodařilo uložit." : "");
-
-  let seen = 0, total = 0;
-  let topicName;
-  $("topicStats").replaceChildren(...catalog().map(({ topic, cards }) => {
-    const name = $("topic").querySelector(`option[value="${topic}"]`).textContent.split(" · ")[0];
-    const row = document.createElement("tr");
-    if (cards.some(item => item.id === card.id)) {
-      topicName = name;
-      row.className = "current";
-    }
-    const histories = cards.map(review.grades).filter(grades => grades.length);
-    const answers = histories.flat();
-    total += cards.length;
-    seen += histories.length;
-    row.insertCell().textContent = name;
-    row.insertCell().textContent = `${histories.length}/${cards.length}`;
-    row.insertCell().textContent = percent(answers.filter(Boolean).length, answers.length);
-    return row;
-  }));
-  $("coverage").textContent = `${seen} z ${total} karet · ${total - seen} zbývá · ${percent(seen, total)}`;
-  $("coverageBar").max = total;
-  $("coverageBar").value = seen;
-
-  $("cardId").textContent = "#" + card.id;
-  const direction = card.base ? "" : card.reverse ? " · AJ → ČJ" : " · ČJ → AJ";
-  $("cardInfo").textContent = topicName + direction + (card.retry ? " · oprava" : " · běžný tah");
-  $("cardPrompt").textContent = card.forms ? card.base + " · " + card.cs : $("prompt").textContent;
-  const grades = review.grades(card);
-  $("grades").replaceChildren(...grades.map(known => {
-    const item = document.createElement("span");
-    item.className = known ? "hit" : "miss";
-    item.textContent = known ? "✓" : "✗";
-    item.title = known ? "Věděl" : "Nevěděl";
-    return item;
-  }));
-  const weight = review.weight(card).toLocaleString("cs", { maximumFractionDigits: 2 });
-  const result = grades.length ? `Věděl ${grades.filter(Boolean).length}/${grades.length} · nejnovější vpravo` : "Nová karta";
-  $("cardWeight").textContent = result + ` · váha při losování ${weight}×`;
-  showByte();
-  $("stats").showModal();
-  $("stats").scrollTop = 0;
+$("auto").onchange = () => {
+  players.configure({ auto: $("auto").checked });
+  if (!$("auto").checked) stopAudio();
 };
+
+function switchPlayer() {
+  $("auto").checked = players.current().auto ?? true;
+  restart();
+}
+
+function train(topic, reason, mistakes) {
+  $("topic").value = topic;
+  $("direction").value = "mix";
+  restart(mistakes);
+  $("training").hidden = false;
+  if (!mistakes) $("trainingText").textContent = reason;
+  hold.focus({ preventScroll: true });
+}
+
+setupSettings({ players, getCard: () => card, switchPlayer, train, syncMode, voices, stopAudio });
+voices();
+switchPlayer();

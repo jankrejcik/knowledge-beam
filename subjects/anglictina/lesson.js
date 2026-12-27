@@ -206,6 +206,18 @@ function pick(queue, recent, topic) {
   const fresh = ({ card }) => !recent.some(prev => prev.id === card.id);
   const varied = ({ card }) => !recent.some(prev =>
     topic === "present" ? prev.base === card.base : prev.en && prev.en === card.en);
+  if (topic === "present") {
+    // Reserve room for common verbs even when the learner already knows them.
+    // Otherwise all 32 low-weight have/has cards could pile up at the end.
+    const remaining = new Map();
+    for (const { card } of queue) remaining.set(card.base, (remaining.get(card.base) || 0) + 1);
+    const urgent = [...remaining].filter(([base, count]) =>
+      count > 1 && count * 8 >= queue.length && !recent.some(prev => prev.base === base));
+    if (urgent.length) {
+      const [base] = urgent.sort((a, b) => b[1] - a[1])[0];
+      return queue.findIndex(item => item.card.base === base);
+    }
+  }
   const best = queue.findIndex(item => fresh(item) && varied(item) &&
     (!item.card.subject || item.card.subject !== recent.at(-1)?.subject));
   if (best >= 0) return best;
@@ -237,7 +249,30 @@ function* rounds(topic, direction, review, retryGap) {
   }
 }
 
-export function* practice(topic, direction, review) {
+export const focusLength = 12;
+
+// Exact card IDs preserve the direction in which a word was missed.
+function* focusRound(topic, mistakes) {
+  const targets = mistakes.slice(0, 10).map(item => item.card);
+  const others = lesson(topic, "mix").filter(card => !targets.some(t => (t.en && t.en === card.en) || t.id === card.id));
+  const recent = [];
+  shuffle(others);
+  for (let turn = 0; turn < focusLength; turn++) {
+    const available = c => !recent.some(prev => prev.id === c.id || (prev.en && prev.en === c.en));
+    const varied = card => available(card) && (topic !== "present" || !recent.some(prev => prev.base === card.base));
+    const target = targets.find(varied) || targets.find(available);
+    const filler = others.find(varied) || others.find(available);
+    const card = (turn % 4 === 3 && filler) || target || filler || targets[0];
+    const pool = card === filler ? others : targets;
+    pool.push(...pool.splice(pool.indexOf(card), 1));
+    recent.push(card);
+    if (recent.length > 3) recent.shift();
+    yield { ...card, topic, focused: true };
+  }
+}
+
+export function* practice(topic, direction, review, mistakes = []) {
+  if (mistakes.length) yield* focusRound(topic, mistakes);
   if (topic !== "random") {
     yield* rounds(topic, direction, review, 4);
     return;

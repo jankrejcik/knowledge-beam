@@ -1,5 +1,5 @@
-// Permanent IDs. Each translation reserves both directions and two grammar
-// slots at +1000. Keep Czech dictionary answers separate from phrase wording.
+// Permanent IDs. Each translation reserves both directions, verbs also reserve
+// two grammar slots at +1000. Keep dictionary answers separate from phrase wording.
 const verbs = [
   [732, "be on time", "být", "včas"],
   [734, "become famous", "stát se", "slavným"],

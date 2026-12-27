@@ -1,5 +1,4 @@
-import { vocabulary, questions } from "../../games/anglictina/questions.js";
-import { moreBe, translations, variants } from "./content.js";
+import { beSentences, words, variants } from "./content.js";
 
 // ID, base form, past simple, past participle, Czech meaning (British English).
 // Permanent first card ID per row (1 slot). Never renumber or reuse.
@@ -106,7 +105,6 @@ const patterns = [
 // Offsets are part of saved IDs.
 const subjects = [[0, "I"], [1, "You"], [2, "We"], [3, "They"], [4, "He"], [5, "She"], [6, "Tom"], [7, "My sister"]];
 
-const words = topic => translations(topic, vocabulary(topic));
 const people = [
   ["She", "They"], ["My brother", "We"], ["Leo", "You"], ["He", "I"],
   ["Anna", "My friends"], ["My sister", "Tom and Mia"], ["Dad", "The children"],
@@ -127,8 +125,7 @@ const beRule = "I am · he / she / it is · you / we / they are";
 
 function grammar(topic) {
   if (topic === "be") {
-    const extra = moreBe.map(([id, prompt, answer]) => ({ id, prompt, answer }));
-    return questions("be").concat(extra).map(({ id, prompt, answer }) => ({ id,
+    return beSentences.map(([id, prompt, answer]) => ({ id,
       prompt, answer, base: "be", en: prompt.replace("_", answer), rule: beRule,
     }));
   }

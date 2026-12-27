@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { celebrationLevel, createReview } from "./review.js";
-import { catalog, practice } from "./lesson.js";
-import { createPlayers } from "./players.js";
-import { progress, recommend } from "./progress.js";
+import { celebrationLevel, createReview } from "../public/review.js";
+import { catalog, practice } from "../public/lesson.js";
+import { createPlayers } from "../public/players.js";
+import { progress, recommend } from "../public/progress.js";
 
 function memory() {
   const values = new Map();

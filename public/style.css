@@ -3,8 +3,7 @@
 body { margin: 0; color: #183637; background: #f5f5ee; font: 17px/1.5 "Segoe UI", sans-serif }
 header, h1, .row, button, .settings { display: flex; align-items: center; gap: 12px }
 header { justify-content: space-between; max-width: 1080px; padding: 22px 18px; margin: auto; font-size: .92rem }
-a, small { color: #14675e }
-a { text-decoration: none; font-weight: 600 }
+small { color: #14675e }
 input { accent-color: #14675e }
 main { width: min(680px, 94%); margin: clamp(8px, 5vh, 60px) auto 48px }
 h1, h2, strong { font-family: Georgia, serif }
@@ -135,7 +134,7 @@ section { position: relative }
   :root { color-scheme: dark; --highlight: #956911 }
   body { background: #101b1c; color: #eef7f4 }
   section, select, .row button { background: #1b2b2c; border-color: #506869 }
-  a, small, .row button, #word, #example { color: #96e5d1 }
+  small, .row button, #word, #example { color: #96e5d1 }
   small, .row button:hover { background: #294342 }
   #task, #rule { color: #c4d6d3 }
   #answer { border-top-color: #506869 }

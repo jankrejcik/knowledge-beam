@@ -148,14 +148,14 @@ header label { margin-left: auto }
 @media (max-width: 390px) {
   header { gap: 5px; font-size: .79rem; padding-inline: 8px }
 }
-#stats { width: min(94vw, 540px); max-width: 96vw; max-height: 92svh; border: 0; border-radius: 22px; background: #fff; color: inherit; padding: 0 clamp(14px, 4vw, 26px) 24px; font-size: .92rem; font-variant-numeric: tabular-nums }
-#stats::backdrop { background: #0c2628a6 }
-#stats form { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 2; background: inherit; padding: 12px 0; border-bottom: 1px solid #819a9655 }
-#stats button { padding: 7px 10px; font-size: .9rem }
-#stats button:not(.primary) { background: transparent; color: inherit }
-#stats button:not(.primary):hover { background: #729d942b }
+dialog { width: min(94vw, 540px); max-width: 96vw; max-height: 92svh; border: 0; border-radius: 22px; background: #fff; color: inherit; padding: 0 clamp(14px, 4vw, 26px) 24px; font-size: .92rem; font-variant-numeric: tabular-nums }
+dialog::backdrop { background: #0c2628a6 }
+#stats form, .voiceHeader { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 2; background: inherit; padding: 12px 0; border-bottom: 1px solid #819a9655 }
+dialog button { padding: 7px 10px; font-size: .9rem }
+dialog button:not(.primary) { background: transparent; color: inherit }
+dialog button:not(.primary):hover { background: #729d942b }
 #stats button:disabled { opacity: .6; cursor: default }
-#stats h2 { font-size: 1.65rem; margin: 0 }
+dialog h2 { font-size: 1.65rem; margin: 0 }
 #stats h3 { margin: 18px 0 6px; font-size: 1.03rem }
 #stats p { margin: 5px 0 }
 .metrics, #bits, #grades { display: flex; gap: 5px; text-align: center }
@@ -187,6 +187,14 @@ header label { margin-left: auto }
 .options { margin-top: 18px; font-weight: 600 }
 .options label { flex: 1 1 130px; min-width: 0 }
 .options label:last-child { flex-grow: 2 }
+#stats #voice { margin-top: 6px; justify-content: space-between; gap: 6px; width: 100%; font-weight: 400 }
+#voiceName { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#voicePicker { padding: 0; width: min(92vw, 440px) }
+#voicePicker form { background: inherit; padding: 0 16px 16px }
+#voiceList { display: grid; gap: 6px; margin-top: 10px }
+#voiceList button { justify-content: space-between; text-align: left; overflow-wrap: anywhere; scroll-margin-top: 84px }
+#voiceList [aria-pressed="true"] { background: #19857522; border-color: #198575 }
+#voiceList [aria-pressed="true"]::after { content: "✓"; margin-left: 8px }
 #stats .primary { width: 100%; margin-top: 16px; font-size: 1rem }
 #stats hr { margin-top: 20px; border: 0; border-top: 1px solid #819a9666 }
 #stats .topicRow { display: grid; grid-template-columns: 1fr 23% 25% 12px; gap: 4px; align-items: center; width: 100%; padding: 8px 6px; border: 0; border-bottom: 1px solid #819a9638; border-radius: 7px; text-align: right }
@@ -203,10 +211,10 @@ header label { margin-left: auto }
   .playerRow button { flex: 1 }
   #stats button.topicRow, #stats .topicRow.note { font-size: .77rem }
   .metrics { display: grid; grid-template-columns: 1fr 1fr }
-  #stats h2 { font-size: 1.28rem }
+  dialog h2 { font-size: 1.28rem }
   #stats form button { padding-inline: 7px }
 }
 #stats .note { font-size: .8rem; opacity: .85; margin-top: 10px }
 @media (prefers-color-scheme: dark) {
-  #stats, #training button { background: #1b2b2c; color: #eef7f4 }
+  dialog, #training button { background: #1b2b2c; color: #eef7f4 }
 }

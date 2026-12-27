@@ -8,6 +8,10 @@ Z kořene projektu spusť `python start_server.py` a otevři [Angličtinu](http:
 - Ve složce `public/` jsou všechny soubory aplikace. Nevyžadují sestavení.
 - Betu nasadíš příkazem `wrangler deploy --name english-beta --assets ./public --compatibility-date 2026-01-01`.
 
+## Hlas čtení
+
+V nastavení otevři „Hlas čtení“. Po výběru hlasu nebo zavření nabídky bez změny uslyšíš jednou „English is cool“. Ukázka funguje i s vypnutým automatickým čtením. Volba „Automaticky“ upřednostní britskou angličtinu, potom první dostupný anglický hlas. Každý hráč má vlastní volbu.
+
 ## Co zažije hráč
 
 Hráč se hodnotí sám. Doprava znamená „věděl jsem“, nahoru „nevěděl jsem“. Stejně fungují šipky po odkrytí odpovědi. V nastavení může místo gesta zvolit dvě tlačítka. Stisk ukáže odpověď, po uvolnění se nabídnou obě známky. Samotné odkrytí, přehrání nebo zrušení gesta historii nemění.

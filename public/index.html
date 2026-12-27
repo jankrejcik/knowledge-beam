@@ -106,7 +106,11 @@
             <option value="buttons">Dvě tlačítka</option>
           </select>
         </label>
-        <label>Hlas čtení<select id="voice"></select></label>
+        <label>Hlas čtení
+          <button type="button" id="voice" aria-haspopup="dialog" aria-controls="voicePicker" disabled>
+            <span id="voiceName">Načítám hlasy…</span><span aria-hidden="true">▾</span>
+          </button>
+        </label>
       </div>
       <button id="recommend" class="primary">Spustit doporučený trénink</button>
       <h3>Moje statistiky</h3>
@@ -157,6 +161,15 @@
       <p class="note">Počet chyb z posledních až 7 pokusů na kartu.</p>
       <ol id="mistakes"></ol>
     </div>
+  </dialog>
+  <dialog id="voicePicker" aria-labelledby="voiceTitle">
+    <form method="dialog">
+      <div class="voiceHeader">
+        <h2 id="voiceTitle">Hlas čtení</h2>
+        <button>Zavřít</button>
+      </div>
+      <div id="voiceList"></div>
+    </form>
   </dialog>
 </body>
 </html>

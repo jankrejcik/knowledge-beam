@@ -334,6 +334,8 @@ function train(topic, reason, mistakes) {
   hold.focus({ preventScroll: true });
 }
 
-setupSettings({ players, getCard: () => card, switchPlayer, train, syncMode, voices, stopAudio });
+setupSettings({ players, getCard: () => card, switchPlayer, train, syncMode, voices, stopAudio,
+  previewVoice: () => speak("English is cool"),
+});
 voices();
 switchPlayer();

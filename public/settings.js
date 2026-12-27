@@ -88,7 +88,7 @@ function showMistakes(group) {
   }));
 }
 
-export function setupSettings({ players, getCard, switchPlayer, train, syncMode, voices, stopAudio }) {
+export function setupSettings({ players, getCard, switchPlayer, train, syncMode, voices, stopAudio, previewVoice }) {
   const dialog = $("stats");
   let groups, adding, scroll, selected;
 
@@ -98,16 +98,40 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
       : "Některé změny zůstávají jen v paměti. Zkontroluj úložiště prohlížeče.";
   }
 
+  const picker = $("voicePicker");
+  const voiceLabel = voice => voice ? `${voice.name} (${voice.lang})` : "Automaticky";
+  const selectedVoice = available => available.find(v => v.voiceURI === players.current().voice);
+
   function updateVoices() {
     const available = voices();
-    const auto = available.length ? "Automaticky" : "Anglický hlas není dostupný";
-    $("voice").replaceChildren(new Option(auto, ""),
-      ...available.map(v => new Option(`${v.name} (${v.lang})`, v.voiceURI)));
+    $("voiceName").textContent = available.length ? voiceLabel(selectedVoice(available)) : "Anglický hlas není dostupný";
     $("voice").disabled = !available.length;
-    $("voice").value = players.current().voice || "";
-    if ($("voice").selectedIndex < 0) $("voice").selectedIndex = 0;
   }
   window.speechSynthesis?.addEventListener("voiceschanged", updateVoices);
+
+  $("voice").onclick = () => {
+    const available = voices();
+    const current = selectedVoice(available);
+    $("voiceList").replaceChildren(...[undefined, ...available].map(voice => {
+      const button = document.createElement("button");
+      button.type = "submit";
+      button.textContent = voiceLabel(voice);
+      button.setAttribute("aria-pressed", String(voice === current));
+      button.onclick = () => {
+        players.configure({ voice: voice?.voiceURI ?? "" });
+        updateVoices();
+        notice();
+      };
+      return button;
+    }));
+    picker.showModal();
+    $("voiceList").querySelector('[aria-pressed="true"]').focus();
+  };
+  // Native select has no reliable close event when the choice stays the same.
+  picker.onclose = previewVoice;
+  picker.onclick = event => {
+    if (event.target === picker) picker.close();
+  };
 
   function overview() {
     $("back").hidden = $("detail").hidden = $("editPlayer").hidden = true;
@@ -207,10 +231,6 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
     players.select($("player").value);
     switchPlayer();
     overview();
-  };
-  $("voice").onchange = () => {
-    players.configure({ voice: $("voice").value });
-    notice();
   };
   $("mode").onchange = () => {
     players.configure({ mode: $("mode").value });

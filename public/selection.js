@@ -34,7 +34,11 @@ export function activePool(cards, review, limit, day = today()) {
   // Reserve space for overdue skills, new challenges and older material.
   // Never require completion of an entire band before progressing.
   const pool = [];
-  const shares = { due: .25, current: .45, higher: .15, lower: .1, probe: .05 };
+  // Reduce the supply of new questions when reviews are piling up.
+  const pressure = Math.min(1, (buckets.due?.count ?? 0) / (limit * .4));
+  const fresh = 1 - .75 * pressure;
+  const shares = { due: 1 - .75 * fresh, current: .45 * fresh, higher: .15 * fresh,
+    lower: .1 * fresh, probe: .05 * fresh };
   function add(name, count) {
     const items = buckets[name]?.items;
     while (items?.length && count-- > 0 && pool.length < limit) pool.push(items.pop());
@@ -43,7 +47,7 @@ export function activePool(cards, review, limit, day = today()) {
     const rank = card => {
       const plan = learning.schedule(card.skill);
       const distance = Math.abs(card.level - learning.level(card.track));
-      const priority = name === "due" ? Math.min(60, day - plan.due) + (plan.stage ? 0 : 4)
+      const priority = name === "due" ? Math.min(60, day - plan.due) + (plan.stage ? 0 : 2) - distance * .25
         : name === "later" ? -Math.min(90, plan.due - day) : -distance;
       return priority + Math.random() * 5;
     };
@@ -51,7 +55,7 @@ export function activePool(cards, review, limit, day = today()) {
       .sort((a,b) => a.score - b.score).map(item => item.card);
   }
   for (const [name, share] of Object.entries(shares)) add(name, Math.round(share * limit));
-  for (const name of ["current", "higher", "lower", "due", "probe", "later"]) add(name, limit);
+  for (const name of ["due", "current", "higher", "lower", "later", "probe"]) add(name, limit);
   return pool.map(card => ({ card, weight: review.weight(card) }));
 }
 
@@ -87,9 +91,11 @@ export function adaptivePicker(cards, review, limit) {
       const similar = recent.some(c => c.en === card.en || (card.topic === "present" && c.base === card.base));
       // Log weights plus random noise implement a weighted draw without sorting.
       let score = Math.log(weight) - Math.log(-Math.log(1 - Math.max(1e-9, Math.random())));
-      score -= Math.abs(distance - targets[target]) * (ready ? .14 : .65);
-      if (ready) score += (target === "due" ? 9 : 1) + overdue * .3 + (missed ? 2 : 0);
-      else if (last) score -= 5 + Math.min(6, due - day);
+      score -= Math.abs(distance - targets[target]) * (ready ? .32 : .65);
+      if (ready) score += (target === "due" ? 9 : 1.5) + overdue * .5 + (missed ? 2 : 0);
+      else if (last) score -= 3 + Math.min(5, due - day);
+      // Even overdue questions can be too advanced for the learner right now.
+      if (distance > 4 && target !== "probe") score -= (distance - 4) * .85;
       if (linked) score += .5;
       if (repeat) score -= 150;
       if (similar) score -= 60;

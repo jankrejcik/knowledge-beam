@@ -2,7 +2,7 @@ import { clampLevel } from "./curriculum.js";
 
 // Starting points within this catalogue. These are not proficiency certificates.
 export const starts = {
-  auto:   [7, "Odhadnout podle odpovědí", "Prvních 12 různých úloh pomůže odhadnout obtížnost. Pak ji dál ladíme pro každou oblast."],
+  auto:   [7, "Odhadnout podle odpovědí", "Prvních 12 samostatných odpovědí pomůže odhadnout obtížnost. Pak ji ladíme pro každou oblast zvlášť."],
   basic:  [2, "Začínám", "Začneme krátkými spojeními jako read a book a drink some water."],
   daily:  [12, "Už se domluvím", "Běžné situace jako catch the bus nebo buy a ticket."],
   harder: [21, "Chci náročnější úlohy", "Zkusíme i přesnější výrazy jako avoid a collision a request permission."],
@@ -95,9 +95,9 @@ export function createLearning(prefix, storage) {
     const prior = schedule(card.skill);
     const correct = grade === "known";
     // A quick correction cannot advance an interval or raise the estimated level.
-    const independent = !card.retry && prior.day !== day;
+    const independent = !card.retry && prior.day !== day && (!correct || prior.due <= day);
     if (independent && !card.focused) adjust(card, correct);
-    if (correct && (!independent || prior.due > day)) return saved;
+    if (correct && !independent) return saved;
     const stage = correct ? Math.min(prior.stage + 1, intervals.length - 1) : 0;
     const block = page(card.skill);
     const i = card.skill % blockSize * 3;

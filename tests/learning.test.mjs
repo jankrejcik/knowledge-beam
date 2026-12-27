@@ -4,6 +4,7 @@ import { catalog, practice } from "../public/lesson.js";
 import { activeLimit, activePool } from "../public/selection.js";
 import { createReview } from "../public/review.js";
 import { today } from "../public/learning.js";
+import { progress, recommend } from "../public/progress.js";
 
 const cards = catalog().flatMap(g => g.cards);
 const byId = id => cards.find(c => c.id === id);
@@ -145,4 +146,40 @@ test("good and poor results move independent skills in opposite directions", t =
   }
   assert.ok(train("known") > 16);
   assert.ok(train("missed") < 7);
+});
+
+test("due dates take priority, equivalent sentences count once and a quick answer cannot inflate levels", t => {
+  const date = new Date(2026, 11, 27, 12);
+  t.mock.method(Date, "now", () => date.getTime());
+  const review = createReview("guest", memory());
+  const present = () => progress(review).find(g => g.topic === "present");
+  review.learning.setStart("daily");
+  review.record(byId(640), "known");
+  date.setDate(date.getDate()+1);
+  assert.equal(recommend(progress(review)).group.topic, "present");
+  review.record(byId(649), "known");
+  const level = review.learning.level("present");
+  date.setDate(date.getDate()+1);
+  review.record(byId(640), "known");
+  review.record(byId(649), "known");
+  assert.equal(review.learning.level("present"),level);
+  assert.equal(present().studying,1);
+  assert.equal(present().seen,2);
+  date.setDate(date.getDate()+2);
+  review.record(byId(640), "known");
+  assert.equal(present().mastered,1);
+  assert.equal(present().recent,1);
+  date.setDate(date.getDate()+7);
+  assert.equal(present().due,1);
+  assert.equal(present().recent,0);
+});
+
+test("large backlogs slow the arrival of new cards without locking the next level", t => {
+  seed(t);
+  const review = createReview("guest", memory());
+  const verbs = cards.filter(c=>c.track==="verbs:en");
+  for (const card of verbs.slice(0,100)) review.record(card,"known");
+  const pool = activePool(verbs,review,60,today()+1);
+  const due = pool.filter(({card})=>review.learning.schedule(card.skill).day).length;
+  assert.ok(due>=45 && due<60, String(due));
 });

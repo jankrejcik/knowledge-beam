@@ -1,3 +1,5 @@
+import { createLearning } from "./learning.js";
+
 const pageSize = 128;
 
 export function celebrationLevel(count) {
@@ -31,6 +33,7 @@ function legacyHistory(storage, card) {
 
 export function createReview(profile = "guest", storage) {
   const prefix = "knowledge-beam.english.v2:" + encodeURIComponent(profile) + ":";
+  const learning = createLearning(prefix, storage);
   const pending = new Map();
   const pages = new Map();
   const activity = new Map();
@@ -116,6 +119,7 @@ export function createReview(profile = "guest", storage) {
   }
 
   function record(card, grade) {
+    const planned = learning.record(card, grade);
     updateStreaks(card.topic, grade);
     session[grade]++;
     if (card.retry) {
@@ -148,7 +152,7 @@ export function createReview(profile = "guest", storage) {
       pending.set(card.id, value);
       return false;
     }
-    return true;
+    return planned;
   }
 
   function weight(card) {
@@ -184,6 +188,6 @@ export function createReview(profile = "guest", storage) {
     return { key, offset, pageSize, stored, value, source };
   }
 
-  return { record, weight, grades, inspect, session, totals, lastPlayed, streak,
-    incomplete: () => unsaved || pendingStreaks || pending.size > 0 };
+  return { record, weight, grades, inspect, session, totals, lastPlayed, streak, learning,
+    incomplete: () => unsaved || pendingStreaks || pending.size > 0 || learning.incomplete() };
 }

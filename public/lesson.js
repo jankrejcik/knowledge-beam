@@ -1,4 +1,5 @@
 import { beSentences, words, variants } from "./content.js";
+import { describe } from "./curriculum.js";
 
 // ID, base form, past simple, past participle, Czech meaning (British English).
 // Permanent first card ID per row (1 slot). Never renumber or reuse.
@@ -189,11 +190,15 @@ function lesson(topic, direction) {
 
 const topics = ["verbs", "nouns", "adjectives", "be", "present", "irregular"];
 
+let library;
 export function catalog() {
-  return topics.map(topic => {
+  return library ??= topics.map(topic => {
     const cards = lesson(topic, "en");
     if (cards[0].reverse !== undefined) cards.push(...lesson(topic, "cs"));
-    for (const card of cards) card.topic = topic;
+    for (const card of cards) {
+      card.topic = topic;
+      Object.assign(card, describe(card));
+    }
     return { topic, cards };
   });
 }

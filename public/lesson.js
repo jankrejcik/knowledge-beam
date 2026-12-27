@@ -1,5 +1,6 @@
 import { beSentences, words, variants } from "./content.js";
 import { describe } from "./curriculum.js";
+import { activeLimit, adaptivePicker } from "./selection.js";
 
 // ID, base form, past simple, past participle, Czech meaning (British English).
 // Permanent first card ID per row (1 slot). Never renumber or reuse.
@@ -227,22 +228,43 @@ function pick(queue, recent, topic) {
   return alternative >= 0 ? alternative : Math.max(0, queue.findIndex(fresh));
 }
 
-function* rounds(topic, direction, review, retryGap) {
-  const recent = [];
-  const retries = new Map();
+function fullPicker(topic, direction, review) {
   let queue = [];
-  for (let turn = 0; ; turn++) {
-    const retry = retries.get(turn);
-    retries.delete(turn);
-    // Weighted shuffle without replacement. Even mastered cards get a turn.
-    if (!retry && !queue.length) {
+  return recent => {
+    if (!queue.length) {
       queue = lesson(topic, direction)
         .map(card => ({ card, order: -Math.log(1 - Math.random()) / review.weight(card) }))
         .sort((a, b) => a.order - b.order);
     }
-    const index = retry ? -1 : pick(queue, recent, topic);
-    const card = retry ?? queue.splice(Math.max(0, index), 1)[0].card;
+    const card = queue.splice(pick(queue, recent, topic), 1)[0].card;
     card.topic ??= topic;
+    return Object.assign(card, describe(card));
+  };
+}
+
+function picker(topic, direction, review, limit) {
+  const cards = catalog().filter(g => topic === "all" ? g.cards[0].reverse !== undefined : g.topic === topic)
+    .flatMap(g => g.cards);
+  if (cards[0].reverse === undefined) return adaptivePicker(cards, review, limit);
+  const select = reverse => adaptivePicker(cards.filter(c => c.reverse === reverse), review,
+    direction === "mix" ? limit / 2 : limit);
+  if (direction !== "mix") return select(direction === "cs");
+  const en = select(false), cs = select(true);
+  let choices = [];
+  return recent => {
+    if (!choices.length) choices = shuffle([en, en, en, cs, cs]);
+    return choices.pop()(recent);
+  };
+}
+
+function* rounds(topic, direction, review, retryGap, limit) {
+  const recent = [];
+  const retries = new Map();
+  const draw = limit ? picker(topic, direction, review, limit) : fullPicker(topic, direction, review);
+  for (let turn = 0; ; turn++) {
+    const retry = retries.get(turn);
+    retries.delete(turn);
+    const card = retry ?? draw(recent);
     recent.push(card);
     if (recent.length > (topic === "present" ? 6 : 4)) recent.shift();
     card.retry = Boolean(retry);
@@ -269,17 +291,19 @@ function* focusRound(topic, mistakes) {
     pool.push(...pool.splice(pool.indexOf(card), 1));
     recent.push(card);
     if (recent.length > 3) recent.shift();
-    yield { ...card, topic, focused: true };
+    const question = { ...card, topic, focused: true };
+    yield Object.assign(question, describe(question));
   }
 }
 
-export function* practice(topic, direction, review, mistakes = []) {
+export function* practice(topic, direction, review, mistakes = [], adaptive = Boolean(review.learning)) {
   if (mistakes.length) yield* focusRound(topic, mistakes);
+  const limit = adaptive ? activeLimit : 0;
   if (topic !== "random") {
-    yield* rounds(topic, direction, review, 4);
+    yield* rounds(topic, direction, review, 4, limit);
     return;
   }
-  const decks = topics.map(name => ({ cards: rounds(name, direction, review, 1) }));
+  const decks = topics.map(name => ({ cards: rounds(name, direction, review, 1, limit / topics.length) }));
   while (true) {
     for (const deck of shuffle(decks)) {
       deck.grade = yield deck.cards.next(deck.grade).value;

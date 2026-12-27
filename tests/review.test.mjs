@@ -38,7 +38,7 @@ test("stats distinguish stored bytes, session retries and lifetime counters", ()
 });
 
 function take(topic, count, direction = "en") {
-  const deck = practice(topic, direction, createReview("guest", memory()));
+  const deck = practice(topic, direction, createReview("guest", memory()), [], false);
   return Array.from({ length: count }, () => deck.next("known").value);
 }
 
@@ -76,7 +76,8 @@ test("guest inherits v1 once, keeps original totals", () => {
   assert.equal(createReview("other", store).weight(card), 1);
   review.record(card, "known");
   assert.ok(review.weight(card) < 1);
-  assert.equal(store.values.size, 5);
+  assert.equal(store.values.get(key), JSON.stringify({ known: 1, missed: 1, last: "missed" }));
+  assert.equal(review.learning.schedule(card.skill).stage, 1);
 });
 
 test("blocked storage keeps session feedback", () => {

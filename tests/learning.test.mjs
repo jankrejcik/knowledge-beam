@@ -1,11 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { catalog } from "../public/lesson.js";
+import { catalog, practice } from "../public/lesson.js";
+import { activeLimit, activePool } from "../public/selection.js";
 import { createReview } from "../public/review.js";
 import { today } from "../public/learning.js";
 
 const cards = catalog().flatMap(g => g.cards);
 const byId = id => cards.find(c => c.id === id);
+function seed(t) {
+  let state = 910;
+  t.mock.method(Math, "random", () => (state = state * 16807 % 2147483647) / 2147483647);
+}
 function memory() {
   const values = new Map();
   return { values, getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
@@ -79,4 +84,65 @@ test("placement, per-track learning and a change of starting point preserve exis
   assert.deepEqual(restored.grades(byId(184)), [false]);
   assert.equal(restored.learning.schedule(184).day, today());
   assert.equal(restored.totals().known, 12);
+});
+
+test("the active pool is bounded, placement affects selection without locking the learner", t => {
+  seed(t);
+  const review = createReview("guest", memory());
+  const large = Array.from({length: 50000}, (_,i) => ({...cards[i % 290], id:i, skill:i}));
+  const pool = activePool(large, review, activeLimit);
+  assert.equal(pool.length, 120);
+  assert.ok(pool.some(entry => entry.card.id > 40000));
+  function average(start) {
+    review.learning.setStart(start);
+    const deck = practice("all", "mix", review);
+    const draws = Array.from({ length: 100 }, () => deck.next("known").value);
+    assert.equal(draws.filter(c => c.reverse).length, 40);
+    assert.ok(draws.some(c => c.level > review.learning.level(c.track)));
+    assert.ok(draws.some(c => c.level < review.learning.level(c.track)));
+    return draws.reduce((sum,c) => sum + c.level, 0) / draws.length;
+  }
+  const values = ["basic","bronze","silver","gold","harder"].map(average);
+  for (let i=1;i<values.length;i++) assert.ok(values[i] > values[i-1], String(values));
+});
+
+test("adaptive mode respects filters, retries the precise card and keeps the catalogue immutable", t => {
+  seed(t);
+  const review = createReview("guest", memory());
+  const deck = practice("nouns", "cs", review);
+  const first = deck.next().value;
+  review.record(first, "missed");
+  for (let i=0;i<4;i++) {
+    const c = deck.next(i ? "known" : "missed").value;
+    assert.equal(c.topic, "nouns");
+    assert.equal(c.reverse, true);
+    assert.notEqual(c.id, first.id);
+  }
+  const retry = deck.next("known").value;
+  assert.equal(retry.id, first.id);
+  assert.equal(retry.retry, true);
+  assert.equal(byId(first.id).retry, undefined);
+  const mixed = practice("random","mix",review);
+  for(let i=0;i<10;i++) {
+    const batch = Array.from({length: 6}, () => mixed.next("known").value);
+    assert.equal(new Set(batch.map(c=>c.topic)).size, 6);
+  }
+});
+
+test("good and poor results move independent skills in opposite directions", t => {
+  seed(t);
+  function train(grade) {
+    const review = createReview("guest", memory());
+    review.learning.setStart("daily");
+    const deck = practice("verbs", "en", review);
+    let card = deck.next().value;
+    for (let i=0;i<60;i++) {
+      review.record(card,grade);
+      card = deck.next(grade).value;
+    }
+    assert.equal(review.learning.level("verbs:cs"),12);
+    return review.learning.level("verbs:en");
+  }
+  assert.ok(train("known") > 16);
+  assert.ok(train("missed") < 7);
 });

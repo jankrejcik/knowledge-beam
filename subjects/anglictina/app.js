@@ -206,7 +206,7 @@ window.addEventListener("blur", cancelPress);
 window.addEventListener("pagehide", () => { cancelPress(); stopAudio(); });
 function restart() {
   deck = practice($("topic").value, $("direction").value, review);
-  $("directionLabel").hidden = ["be", "have", "present", "irregular"].includes($("topic").value);
+  $("directionLabel").hidden = ["be", "present", "irregular"].includes($("topic").value);
   nextCard();
 }
 $("topic").onchange = $("direction").onchange = restart;

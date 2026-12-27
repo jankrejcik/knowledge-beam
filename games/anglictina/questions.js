@@ -153,7 +153,7 @@ const nouns = [
   [510, "find a shortcut", "najít zkratku", "zkratka", "zkratku"],
   [512, "cross the bridge", "přejít most", "most", "most"],
   [514, "catch a butterfly", "chytit motýla", "motýl", "motýla"],
-  [516, "wear a costume", "obléct si kostým", "kostým", "kostým"],
+  [516, "wear a costume", "mít na sobě kostým", "kostým", "kostým"],
   [518, "choose a nickname", "vybrat si přezdívku", "přezdívka", "přezdívku"],
   [520, "unlock a chest", "odemknout truhlu", "truhla", "truhlu"],
   [522, "build a shelter", "postavit přístřešek", "přístřešek", "přístřešek"],
@@ -173,11 +173,20 @@ const sentences = [
   [546, "They _ lost.", "are"], [547, "He _ in orbit.", "is"], [548, "I _ out of fuel.", "am"],
 ];
 
+// The verb on its own can have a different Czech equivalent from the idiom.
+const meanings = {
+  ask: "zeptat se", keep: "udržet, uchovat", make: "udělat, vyrobit",
+  take: "vzít", catch: "chytit, stihnout", ride: "jet na kole či na koni",
+  wear: "mít na sobě", score: "skórovat", light: "zapálit",
+  spot: "všimnout si", mute: "vypnout zvuk", share: "sdílet, rozdělit si",
+};
+
 export function vocabulary(topic) {
   const entries = [];
   for (const [id, en, verb, object, noun, nounFocus = object] of verbs) {
     const cs = verb + " " + object;
-    if (topic === "verbs") entries.push({ id, en, cs, english: en.split(" ")[0], czech: verb, inflected: verb });
+    const english = en.split(" ")[0];
+    if (topic === "verbs") entries.push({ id, en, cs, english, czech: meanings[english] ?? verb, inflected: verb });
     if (topic === "nouns") entries.push({ id: id + 2, en, cs, english: en.split(" ").at(-1), czech: noun, inflected: nounFocus });
   }
   for (const [id, en, adjective, cs] of adjectives) {
@@ -199,7 +208,7 @@ const contextRequired = new Set([
   "power", "ask", "keep", "make", "take", "catch", "follow", "save", "ride",
   "score", "ticket", "character", "reach", "watch", "tell", "charge", "join",
   "date", "present", "light", "record", "guide", "chest", "prize", "tip",
-  "spot", "train", "sausage", "water", "draw", "fold", "mute",
+  "spot", "train", "sausage", "water", "draw", "fold", "mute", "wear", "share",
 ]);
 
 export function questions(topic, direction) {

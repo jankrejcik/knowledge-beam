@@ -1,4 +1,5 @@
 import { vocabulary, questions } from "../../games/anglictina/questions.js";
+import { moreBe, translations, variants } from "./content.js";
 
 // ID, base form, past simple, past participle, Czech meaning (British English).
 // Permanent first card ID per row (1 slot). Never renumber or reuse.
@@ -105,22 +106,53 @@ const patterns = [
 // Offsets are part of saved IDs.
 const subjects = [[0, "I"], [1, "You"], [2, "We"], [3, "They"], [4, "He"], [5, "She"], [6, "Tom"], [7, "My sister"]];
 
+const words = topic => translations(topic, vocabulary(topic));
+const people = [
+  ["She", "They"], ["My brother", "We"], ["Leo", "You"], ["He", "I"],
+  ["Anna", "My friends"], ["My sister", "Tom and Mia"], ["Dad", "The children"],
+];
+const specialSubjects = {
+  be: ["He", "They"], cost: ["The ticket", "The tickets"], freeze: ["The lake", "The lakes"],
+  mean: ["This gift", "These gifts"], rise: ["The balloon", "The balloons"],
+  shine: ["The sun", "The stars"], grow: ["The plant", "The plants"],
+};
+
+function thirdPerson(base) {
+  if (base === "be") return "is";
+  if (/[^aeiou]y$/.test(base)) return base.slice(0, -1) + "ies";
+  return base + (/(s|sh|ch|x|z|o)$/.test(base) ? "es" : "s");
+}
+
+const beRule = "I am · he / she / it is · you / we / they are";
+
 function grammar(topic) {
   if (topic === "be") {
-    return questions("be").map(({ id, prompt, answer }) => ({ id,
-      prompt, answer, base: "be", en: prompt.replace("_", answer),
-      rule: "I am · he / she / it is · you / we / they are",
+    const extra = moreBe.map(([id, prompt, answer]) => ({ id, prompt, answer }));
+    return questions("be").concat(extra).map(({ id, prompt, answer }) => ({ id,
+      prompt, answer, base: "be", en: prompt.replace("_", answer), rule: beRule,
     }));
   }
   const cards = [];
   for (const [id, base, third, rest] of patterns) {
-    if ((topic === "have") !== (base === "have")) continue;
     for (const [offset, subject] of subjects) {
       const single = ["He", "She", "Tom", "My sister"].includes(subject);
       const answer = single ? third : base;
       const prompt = subject + " _ " + rest + ".";
-      cards.push({ id: id + offset, prompt, answer, base, en: prompt.replace("_", answer),
+      cards.push({ id: id + offset, prompt, answer, base, subject, en: prompt.replace("_", answer),
         rule: `He / she / it → ${third} · I / you / we / they → ${base}` });
+    }
+  }
+  const existing = new Set(patterns.map(row => row[1]));
+  for (const { id, english: base, en } of words("verbs")) {
+    if (existing.has(base)) continue;
+    const pair = specialSubjects[base] ?? people[(id / 2) % people.length];
+    const third = thirdPerson(base);
+    for (const [offset, subject] of pair.entries()) {
+      const answer = offset === 0 ? third : base === "be" ? "are" : base;
+      const rest = en.slice(base.length + 1).replace(/^your /, "the ");
+      const prompt = subject + " _ " + rest + ".";
+      cards.push({ id: 1000 + id + offset, base, subject, answer, prompt, en: prompt.replace("_", answer),
+        rule: base === "be" ? beRule : `He / she / it → ${third} · I / you / we / they → ${base}` });
     }
   }
   return cards;
@@ -137,15 +169,15 @@ function shuffle(items) {
 function lesson(topic, direction) {
   if (topic === "irregular") {
     return irregular.map(([id, base, past, participle, cs]) => ({
-      id, base, cs, forms: [base, past, participle],
+      id, base, cs, forms: [base, past, participle], rule: variants[base],
       // Isolated "read" needs a pronunciation hint for speech synthesis.
       promptSpeech: base === "Read" ? "Reed" : base,
       speech: base === "Read" ? "Reed. Red. Red." : `${base}. ${past.replace(" / ", ", ")}. ${participle}.`,
     }));
   }
-  if (["be", "have", "present"].includes(topic)) return grammar(topic);
-  const topics = topic === "all" ? ["verbs", "nouns", "adjectives"] : [topic];
-  const entries = topics.flatMap(vocabulary);
+  if (["be", "present"].includes(topic)) return grammar(topic);
+  const names = topic === "all" ? ["verbs", "nouns", "adjectives"] : [topic];
+  const entries = names.flatMap(name => words(name).map(entry => ({ ...entry, topic: name })));
   if (direction === "mix") shuffle(entries);
   let directions = [];
   return entries.map(entry => {
@@ -158,14 +190,27 @@ function lesson(topic, direction) {
   });
 }
 
-const topics = ["verbs", "nouns", "adjectives", "be", "have", "present", "irregular"];
+const topics = ["verbs", "nouns", "adjectives", "be", "present", "irregular"];
 
 export function catalog() {
   return topics.map(topic => {
     const cards = lesson(topic, "en");
     if (cards[0].reverse !== undefined) cards.push(...lesson(topic, "cs"));
+    for (const card of cards) card.topic = topic;
     return { topic, cards };
   });
+}
+
+function pick(queue, recent, topic) {
+  // Don't pull a second copy from the next deck just before a scheduled retry.
+  const fresh = ({ card }) => !recent.some(prev => prev.id === card.id);
+  const varied = ({ card }) => !recent.some(prev =>
+    topic === "present" ? prev.base === card.base : prev.en && prev.en === card.en);
+  const best = queue.findIndex(item => fresh(item) && varied(item) &&
+    (!item.card.subject || item.card.subject !== recent.at(-1)?.subject));
+  if (best >= 0) return best;
+  const alternative = queue.findIndex(item => fresh(item) && varied(item));
+  return alternative >= 0 ? alternative : Math.max(0, queue.findIndex(fresh));
 }
 
 function* rounds(topic, direction, review, retryGap) {
@@ -181,10 +226,11 @@ function* rounds(topic, direction, review, retryGap) {
         .map(card => ({ card, order: -Math.log(1 - Math.random()) / review.weight(card) }))
         .sort((a, b) => a.order - b.order);
     }
-    const index = retry ? -1 : queue.findIndex(item => !recent.includes(item.card.id));
+    const index = retry ? -1 : pick(queue, recent, topic);
     const card = retry ?? queue.splice(Math.max(0, index), 1)[0].card;
-    recent.push(card.id);
-    if (recent.length > retryGap) recent.shift();
+    card.topic ??= topic;
+    recent.push(card);
+    if (recent.length > (topic === "present" ? 6 : 4)) recent.shift();
     card.retry = Boolean(retry);
     const grade = yield card;
     if (!retry && grade === "missed") retries.set(turn + retryGap + 1, card);

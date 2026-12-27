@@ -1,8 +1,30 @@
 import { progress, recommend } from "./progress.js";
 import { focusLength } from "./lesson.js";
+import { starts, today } from "./learning.js";
 
 const $ = id => document.getElementById(id);
 const topicName = topic => $("topic").querySelector(`option[value="${topic}"]`).textContent.split(" · ")[0];
+
+function offerStarts(select, hint) {
+  for (const [label, ids] of [["Podle zkušeností", ["auto", "basic", "daily", "harder"]],
+    ["Podle učebnice · orientačně", ["bronze", "silver", "gold"]]]) {
+    const group = document.createElement("optgroup");
+    group.label = label;
+    for (const id of ids) group.append(new Option(starts[id][1], id));
+    select.append(group);
+  }
+  const describe = () => {
+    const book = ["bronze", "silver", "gold"].includes(select.value);
+    hint.textContent = starts[select.value][2] + (book ? " Učebnice jen napoví, kde začít. Můžeš procvičovat cokoli." : "");
+  };
+  select.addEventListener("change", describe);
+  return describe;
+}
+
+function levelText(track, learning) {
+  const direction = track.endsWith(":en") ? "do AJ" : track.endsWith(":cs") ? "do ČJ" : "";
+  return [direction, Math.round(learning.level(track)) + "/30"].filter(Boolean).join(" ");
+}
 
 function percent(count, total) {
   if (!total) return "–";
@@ -29,6 +51,10 @@ function showByte(review, card) {
 }
 
 function showStats(review, card, groups) {
+  const sum = key => groups.reduce((s,g) => s + g[key], 0);
+  for (const key of ["mastered", "studying", "due"]) $(key).textContent = sum(key);
+  $("learningNote").textContent = "Dovednost zvládneš po třech úspěších s odstupem. K opakování se vracejí i zvládnuté dovednosti." +
+    (sum("recent") ? " Za posledních 7 dní jsi zvládl " + sum("recent") + "." : "");
   const totals = review.totals();
   const { current, best } = review.streak();
   $("currentStreak").textContent = current;
@@ -50,6 +76,10 @@ function showStats(review, card, groups) {
   $("cardId").textContent = "#" + card.id;
   const direction = card.base ? "" : card.reverse ? " · AJ → ČJ" : " · ČJ → AJ";
   $("cardInfo").textContent = topicName(card.topic) + direction + (card.focused ? " · trénink chyb" : card.retry ? " · oprava" : " · běžný tah");
+  const plan = review.learning.schedule(card.skill);
+  const days = plan.due - today();
+  const when = !plan.day ? "Zatím bez termínu" : days <= 0 ? "K opakování" : days === 1 ? "Zítra" : "Za " + days + (days < 5 ? " dny" : " dní");
+  $("skillInfo").textContent = `Pojem #${card.concept} · dovednost #${card.skill} · obtížnost ${card.level}/30 · ${when}`;
   $("cardPrompt").textContent = card.forms ? card.base + " · " + card.cs : $("prompt").textContent;
   const grades = review.grades(card);
   $("grades").replaceChildren(...grades.map(known => {
@@ -88,9 +118,62 @@ function showMistakes(group) {
   }));
 }
 
-export function setupSettings({ players, getCard, switchPlayer, train, syncMode, voices, stopAudio, previewVoice }) {
+export function setupSettings({ players, getCard, switchPlayer, train, syncMode, voices, stopAudio, previewVoice, restart }) {
   const dialog = $("stats");
+  const intro = $("intro");
+  const firstHint = offerStarts($("firstLevel"), $("firstHint"));
+  const startHint = offerStarts($("startLevel"), $("startHint"));
   let groups, adding, scroll, selected;
+
+  function showIntro(first) {
+    $("introStart").hidden = !first;
+    $("skipIntro").hidden = !first;
+    $("beginPractice").textContent = first ? "Začít procvičovat →" : "Zpět do nastavení";
+    $("firstLevel").value = players.review().learning.start();
+    firstHint();
+    $("introGesture").textContent = players.current().mode === "buttons"
+      ? "Po puštění vyber „Věděl jsem“ nebo „Nevěděl jsem“."
+      : "Po zobrazení šipek táhni doprava (věděl jsem) nebo nahoru (nevěděl jsem).";
+    intro.showModal();
+    intro.scrollTop = 0;
+  }
+  function finishIntro(accept) {
+    intro.close();
+    if ($("introStart").hidden) return;
+    if (accept) players.review().learning.setStart($("firstLevel").value);
+    players.configure({ introSeen: true });
+    restart();
+  }
+  $("skipIntro").onclick = () => finishIntro(false);
+  $("beginPractice").onclick = () => finishIntro(true);
+  intro.oncancel = event => {
+    event.preventDefault();
+    finishIntro(false);
+  };
+  $("help").onclick = () => showIntro(false);
+
+  function showLevel() {
+    const learning = players.review().learning;
+    const card = getCard();
+    $("pace").value = players.current().pace ?? "adaptive";
+    $("adaptiveOptions").hidden = $("pace").value === "full";
+    $("fullHint").hidden = !$("adaptiveOptions").hidden;
+    $("startLevel").value = learning.start();
+    startHint();
+    $("levelStatus").textContent = learning.placing()
+      ? `Úvodní odhad · ${12 - learning.remaining()} z 12 odpovědí`
+      : `${topicName(card.topic)} · odhad ${levelText(card.track, learning)}`;
+  }
+  $("pace").onchange = () => {
+    players.configure({ pace: $("pace").value });
+    restart();
+    overview();
+  };
+  $("startLevel").onchange = () => {
+    players.review().learning.setStart($("startLevel").value);
+    restart();
+    overview();
+  };
 
   function notice() {
     $("localNotice").textContent = players.saved() && !players.review().incomplete()
@@ -142,6 +225,7 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
     $("player").value = current.id;
     $("player").disabled = players.list.length === 1;
     $("mode").value = current.mode || "swipe";
+    showLevel();
     updateVoices();
     notice();
     groups = progress(players.review());
@@ -172,6 +256,8 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
         $("back").hidden = $("detail").hidden = false;
         $("statsTitle").textContent = "Výsledky";
         showMistakes(group);
+        const learning = players.review().learning;
+        $("topicLevels").textContent = "Odhad obtížnosti · " + [...group.tracks].map(t => levelText(t, learning)).join(" · ");
         $("focus").onclick = () => start(group, "Procvičování chyb", group.mistakes);
         dialog.scrollTop = 0;
         $("back").focus();
@@ -224,17 +310,36 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
       $("nameError").textContent = error;
       return;
     }
-    if (adding) switchPlayer();
+    if (adding) {
+      dialog.close();
+      switchPlayer();
+      return;
+    }
     overview();
   };
   $("player").onchange = () => {
     players.select($("player").value);
     switchPlayer();
+    if (intro.open) {
+      dialog.close();
+      return;
+    }
     overview();
   };
   $("mode").onchange = () => {
     players.configure({ mode: $("mode").value });
     syncMode();
     notice();
+  };
+
+  return function welcome() {
+    if (players.current().introSeen) return false;
+    const totals = players.review().totals();
+    if (totals?.known || totals?.missed) {
+      players.configure({ introSeen: true });
+      return false;
+    }
+    showIntro(true);
+    return true;
   };
 }

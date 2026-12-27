@@ -81,6 +81,29 @@
       </div>
     </section>
   </main>
+  <dialog id="intro" aria-labelledby="introTitle">
+    <div class="introHead">
+      <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="15" fill="#14675e"/>
+        <path d="M10 23v3m7-10v16m7-23v30m7-19v8m7-5v3" stroke="#fff1b7" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <strong>Angličtina 2.0</strong>
+      <button id="skipIntro">Přeskočit</button>
+    </div>
+    <h2 id="introTitle">Jak na to</h2>
+    <ol>
+      <li><b>Řekni si odpověď.</b> Přelož slovo nebo doplň větu. Zkus to nahlas nebo šeptem.</li>
+      <li><b>Stiskni spodní tlačítko.</b> Poslechni si výslovnost a porovnej řešení.</li>
+      <li><b>Jak to šlo?</b> <span id="introGesture"></span> Obtížnost se ti přizpůsobí a chyby si brzy zopakuješ.</li>
+    </ol>
+    <p class="guide">Nahoře zvol oblast nebo mix všeho. Vpravo v nastavení najdeš jméno, hlas a výsledky.</p>
+    <div id="introStart">
+      <label for="firstLevel">Kde začneme?</label>
+      <select id="firstLevel" aria-describedby="firstHint"></select>
+      <p class="levelHint" id="firstHint"></p>
+    </div>
+    <div class="introFoot"><button id="beginPractice" class="primary">Začít procvičovat →</button></div>
+  </dialog>
   <dialog id="stats" aria-labelledby="statsTitle">
     <form method="dialog"><button id="back" type="button" hidden>← Zpět</button><h2 id="statsTitle">Nastavení</h2><button autofocus>Zavřít</button></form>
     <div id="preferences">
@@ -112,7 +135,31 @@
           </button>
         </label>
       </div>
+      <div class="learnHead">
+        <h3>Výběr úloh</h3>
+        <button id="help" aria-haspopup="dialog">Jak na to</button>
+      </div>
+      <label for="pace">Způsob procvičování</label>
+      <select id="pace">
+        <option value="adaptive">Přizpůsobovat obtížnost</option>
+        <option value="full">Projít celý balíček</option>
+      </select>
+      <div id="adaptiveOptions">
+        <label for="startLevel">Výchozí obtížnost</label>
+        <select id="startLevel" aria-describedby="startHint"></select>
+        <p id="startHint" class="levelHint"></p>
+        <p class="note">Změnou nastavíš nový odhad pro všechny oblasti. Historie a termíny opakování zůstanou.</p>
+        <p id="levelStatus"></p>
+      </div>
+      <p id="fullHint" class="note" hidden>V rámci vybrané oblasti projdeš postupně všechny položky. Chyby se vrátí i během průchodu.</p>
       <button id="recommend" class="primary">Spustit doporučený trénink</button>
+      <h3>Co už umím</h3>
+      <div class="learningStats">
+        <span><b id="mastered"></b>Zvládnuto</span>
+        <span><b id="studying"></b>Učím se</span>
+        <span><b id="due"></b>Zopakovat</span>
+      </div>
+      <p class="note" id="learningNote"></p>
       <h3>Moje statistiky</h3>
     <div class="metrics">
       <div><b id="totalCount"></b>Odpovědí</div>
@@ -124,23 +171,24 @@
       <span>Aktuální řada <b id="currentStreak"></b></span>
       <span>Nejdelší řada <b id="bestStreak"></b></span>
     </div>
-    <h3>Pokrytí témat</h3>
-    <p id="coverage"></p>
-    <progress id="coverageBar" aria-label="Podíl procvičených karet"></progress>
-    <div class="topicRow note"><span>Téma</span><span>Probráno</span><span>Chybovost</span></div>
+    <h3>Výsledky podle oblasti</h3>
+    <div class="topicRow note"><span>Oblast</span><span>Probráno</span><span>Chybovost</span></div>
     <div id="topicStats"></div>
-    <p class="note">Vyber téma pro přehled chyb. Každý směr počítáme zvlášť. U témat hodnotíme až 7 posledních pokusů na kartu. Celkové počty zahrnují odpovědi od zavedení počítadla.</p>
+    <p class="note">Vyber oblast pro přehled chyb. Počítáme každý směr zvlášť a nejvýše 7 posledních odpovědí na kartu.</p>
     <hr>
     <details id="dev">
     <summary>Dev stats</summary>
+    <p id="coverage"></p>
+    <progress id="coverageBar" aria-label="Podíl procvičených karet"></progress>
     <p id="sessionStats"></p>
     <h3>Aktuální karta <span id="cardId"></span></h3>
     <p id="cardInfo"></p>
+    <p id="skillInfo"></p>
     <p id="cardPrompt"></p>
     <div id="grades"></div>
     <p id="cardWeight"></p>
     <details>
-      <summary>Uložení karty · 1 bajt</summary>
+      <summary>Historie karty · 1 bajt</summary>
       <code id="storageKey"></code>
       <p id="storageInfo"></p>
       <div id="bits"></div>
@@ -153,6 +201,7 @@
     <div id="detail" hidden>
       <h3 id="category"></h3>
       <p id="categoryStats"></p>
+      <p id="topicLevels"></p>
       <p>Nejdelší řada v tématu <b id="categoryBest"></b></p>
       <p id="lastPlayed"></p>
       <button id="focus" class="primary">Procvičit moje chyby</button>

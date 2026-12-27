@@ -326,11 +326,15 @@ function restart(mistakes = []) {
   $("cheer").replaceChildren();
   $("cheer").removeAttribute("data-level");
   $("training").hidden = true;
-  deck = practice($("topic").value, $("direction").value, players.review(), mistakes);
+  deck = practice($("topic").value, $("direction").value, players.review(), mistakes, players.current().pace !== "full");
   $("directionLabel").hidden = ["be", "present", "irregular"].includes($("topic").value);
   nextCard();
 }
-$("topic").onchange = $("direction").onchange = $("endTraining").onclick = () => restart();
+$("topic").onchange = $("direction").onchange = () => {
+  players.configure({ topic: $("topic").value, direction: $("direction").value });
+  restart();
+};
+$("endTraining").onclick = () => restart();
 function replay(rate) {
   if ($("answer").hidden) speak(sentence(card.promptSpeech), rate);
   else playAnswer(rate);
@@ -343,8 +347,13 @@ $("auto").onchange = () => {
 };
 
 function switchPlayer() {
-  $("auto").checked = players.current().auto ?? true;
-  restart();
+  const current = players.current();
+  $("auto").checked = current.auto ?? true;
+  for (const id of ["topic", "direction"]) {
+    $(id).value = current[id] ?? "";
+    if ($(id).selectedIndex < 0) $(id).selectedIndex = 0;
+  }
+  if (!welcome()) restart();
 }
 
 function train(topic, reason, mistakes) {
@@ -356,7 +365,7 @@ function train(topic, reason, mistakes) {
   hold.focus({ preventScroll: true });
 }
 
-setupSettings({ players, getCard: () => card, switchPlayer, train, syncMode, voices, stopAudio,
+const welcome = setupSettings({ players, getCard: () => card, switchPlayer, train, syncMode, voices, stopAudio, restart,
   previewVoice: () => speak("English is cool"),
 });
 voices();

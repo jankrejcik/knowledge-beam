@@ -8,6 +8,15 @@ Z kořene projektu spusť `python start_server.py` a otevři [Angličtinu](http:
 - Ve složce `public/` jsou všechny soubory aplikace. Nevyžadují sestavení.
 - Betu nasadíš příkazem `wrangler deploy --name english-beta --assets ./public --compatibility-date 2026-01-01`.
 
+## Výchozí obtížnost
+
+Při prvním spuštění si vyber, kde chceš začít. Úvod lze přeskočit a znovu otevřít v nastavení přes „Jak na to“. Profil s uloženým počítadlem odpovědí rovnou pokračuje v procvičování. Volba oblasti a směru překladu se pamatuje pro každého hráče zvlášť.
+
+- „Odhadnout podle odpovědí“ upravuje společný výchozí odhad podle prvních 12 samostatných hodnocení. Krátká oprava, trénink chyb ani opakovaný úspěch před termínem odhad nenavyšují. Pak se odděleně ladí devět oblastí včetně obou směrů u každého slovního druhu.
+- Začínám, Už se domluvím a Chci náročnější úlohy nastaví výchozí hodnotu 2, 12 nebo 21 na interní škále 1–30.
+- Orientační volby podle učebnic vycházejí ze zařazení vydavatele pro [Bronze](https://www.wowenglish.com/wow-metodika/bronze-book/), [Silver](https://www.wowenglish.com/clanky/detail-rada-wow-new-edition-pokracuje-52/) a [Gold](https://www.wowenglish.com/clanky/detail-rada-wow-new-edition-pro-3-5-tridy-je-kompletni-59/). Start 4, 8 nebo 12 a příklady ze zdejšího slovníku jsou vlastní odhady. Nezaručují shodu s obsahem konkrétních lekcí. Žádná volba nezamkne obsah.
+- Změna výchozí obtížnosti nastaví odhady znovu a ponechá známky, řady a termíny. „Projít celý balíček“ vypne adaptivní řazení, přitom dál zaznamenává výsledky.
+
 ## Hlas čtení
 
 V nastavení otevři „Hlas čtení“. Po výběru hlasu nebo zavření nabídky bez změny uslyšíš jednou „English is cool“. Ukázka funguje i s vypnutým automatickým čtením. Volba „Automaticky“ upřednostní britskou angličtinu, potom první dostupný anglický hlas. Každý hráč má vlastní volbu.
@@ -24,7 +33,7 @@ Hráč se hodnotí sám. Doprava znamená „věděl jsem“, nahoru „nevědě
 | Chyba v běžném režimu | Stejná karta včetně směru se vrátí po čtyřech dalších kartách, i přes konec balíčku. |
 | Chyba v „Náhodně · vše“ | Každá šestice obsahuje po jedné kartě z každého tématu. Chyba z šestice 1 se vrátí v šestici 3. Mezitím přijde jedna jiná karta téhož tématu. |
 | Chyba při opravném pokusu | Započítá se do historie. Další okamžitý opravný pokus nevytvoří, aby hráč postupoval i při sérii chyb. |
-| Další průchod | Slabší karty mají vyšší šanci přijít dříve. Každá karta přijde v základním průchodu jednou, opravné pokusy jsou navíc. |
+| Celý balíček | Slabší karty mají vyšší šanci přijít dříve. V základním průchodu přijde každá položka jednou, opravy jsou navíc. |
 | Změna tématu, směru nebo obnovení stránky | Zahodí rozpracované pořadí a čekající opravy. Nové pořadí vychází z uložené historie. |
 
 Slovíčka mají samostatnou historii pro každý směr i pro různé cíle ve stejné frázi. „Všechna slovíčka“ a „Náhodně“ sdílejí výsledky s jednotlivými tématy. Ve střídavém režimu dostane každá položka před losováním jeden směr, ve skupinách po pěti se přidělují tři překlady do AJ a dva do ČJ. Po seřazení a opravách může být poměr v krátké sérii jiný. Gramatika a nepravidelná slovesa směr nemají.
@@ -44,13 +53,28 @@ Klíč `knowledge-beam.english.v2:<profil>:streaks` uchovává aktuální délku
 ## Výběr tréninku
 
 - Ve 3. osobě se střídá 145 sloves včetně have/has. Běžné losování přeskočí slovesa z šesti posledních tahů, pokud má jinou možnost. Časté vzory dostanou místo průběžně i při malé váze. Plánované opravy mají přednost.
-- Doporučení v nastavení upřednostní dosud nezkoušené téma, pak téma bez data nebo s pauzou aspoň týden a pak nejvyšší chybovost. Při nulové chybovosti rozhoduje nejstarší trénink.
+- Doporučení v nastavení upřednostní oblast s nejvíce dovednostmi k opakování, pak dosud nezkoušené téma, pak téma bez data nebo s pauzou aspoň týden a pak nejvyšší chybovost. Při nulové chybovosti rozhoduje nejstarší trénink.
 - Detail tématu řadí karty podle počtu chyb v uchované historii. Při shodě rozhoduje vyšší podíl chyb. Cílené kolo vybírá z prvních deseti položek v původním směru. Mezi stejnými otázkami jsou tři další tahy. Každý čtvrtý tah doplňuje jiná karta tématu. Po dvanácti hodnoceních pokračuje běžný režim.
 - U sloves get, learn a shine se po odkrytí ukáže poznámka k variantám. Podklady uvádí [Cambridge Grammar](https://dictionary.cambridge.org/grammar/british-grammar/british-english) a [heslo shine](https://dictionary.cambridge.org/dictionary/english/shine).
 
 ## Jak ladit výběr
 
-Váha ovlivňuje pořadí uvnitř balíčku. Počty jednotlivých témat v náhodném režimu zůstávají vyrovnané. Hra zatím neplánuje opakování podle kalendáře.
+V adaptivním režimu vybírá `selection.js` do 120 karet v rámci zvolené oblasti. Při střídání směrů se kapacita dělí na poloviny, v náhodném režimu dostane každá oblast šestinu. Výběr se doplňuje nejpozději po 20 běžných tazích daného směru nebo při změně dne. Limit platí pro aktivní výběr, celý katalog zůstává načtený. Při doplnění projdeme kandidáty jednou a z každé skupiny seřadíme nejvýše tolik karet, kolik se vejde do výběru.
+
+Losování míří ve 45 % na aktuální obtížnost, ve 20 % o tři stupně výš, ve 20 % na opakování, v 10 % o čtyři stupně níž a v 5 % na náročnější průzkum. Jde o cíle, výsledný poměr ovlivní dostupné úlohy, váha, mezera od poslední otázky i termíny. S rostoucím počtem čekajících opakování ubývá prostoru pro nové položky. Po chybě má přednost rychlá oprava.
+
+Odhad úrovně v `learning.js` se posouvá podle rozdílu mezi výsledkem a očekávanou pravděpodobností úspěchu. Při shodné obtížnosti je odhad 83 %. Pro úvodní rozřazení má odpověď větší vliv než později. Tato čísla slouží k ladění a nemají význam standardizované zkoušky.
+
+### Pojmy, dovednosti a termíny
+
+`curriculum.js` propojuje položky třemi čísly. ID karty určuje přesnou otázku, pojem spojuje například sloveso catch s jeho tvary a ID dovednosti určuje společný termín pro stejnou znalost. Překlady do češtiny a angličtiny mají různé dovednosti. Věty trénující stejné sloveso ve stejném tvaru sdílejí termín, ale zachovávají zvláštní historii chyb.
+
+- V rámci prefixu v2 používá `levels` malý objekt odhadů a `plan:<blok>` kalendář pro 128 dovedností. Tři bajty na dovednost tvoří den od 1. 1. 1970 v místním kalendáři (16 bitů, nižší bajt první) a stupeň opakování. Blok má 384 bajtů před převodem na 512 znaků Base64. Do úložiště se zapíše až při první odpovědi v bloku.
+- Úspěšná vybavení po termínu posouvají další kontrolu o 1, 3, 7, 14, 30 a 90 dní. Po třetím úspěchu s odstupem se dovednost počítá jako zvládnutá. Chyba ji vrací do učení s kontrolou následující den. Úspěch při okamžité opravě zůstane v historii, interval neprodlouží.
+- Historie z dřívějších verzí dál ovlivňuje výběr. Staré pokusy nemají ověřené datum a počítají se do rozpracovaných dovedností do nového ověření. Počet k opakování zahrnuje i zvládnuté dovednosti.
+- Zvládnutí za poslední týden počítá dovednosti, které jsou na třetím stupni a dosáhly ho v posledních sedmi kalendářních dnech. Po další chybě se z přehledu odečtou.
+
+### Váha historie
 
 V `review.js` funkce `weight` čte nejvýše sedm odpovědí od nejnovější. Správná přičte 1, chyba odečte 1. Příspěvek každé starší odpovědi se násobí další mocninou 0,6. Váha je `2 ** (-skóre)`.
 
@@ -64,14 +88,14 @@ V `review.js` funkce `weight` čte nejvýše sedm odpovědí od nejnovější. S
 | 7× ✓ | 2,43 | 0,19 |
 | 7× ✗ | −2,43 | 5,39 |
 
-V `lesson.js` funkce `rounds` každé kartě vylosuje klíč `-ln(1-U) / váha`, kde U je rovnoměrné náhodné číslo z [0, 1). Nejmenší klíč vyhrává. Ze dvou karet s vahami 2 a 0,5 přijde první před druhou v 80 % losování. Přednost mají naplánované opravy. Při běžném výběru se přeskočí nedávno zobrazená ID, pokud zbývá jiná možnost. Pořadí se přepočítá až při sestavení dalšího balíčku daného tématu.
+V režimu „Projít celý balíček“ funkce `fullPicker` v `lesson.js` každé kartě vylosuje klíč `-ln(1-U) / váha`, kde U je rovnoměrné náhodné číslo z [0, 1). Nejmenší klíč vyhrává. Ze dvou karet s vahami 2 a 0,5 přijde první před druhou v 80 % losování. Přednost mají naplánované opravy. Při běžném výběru se přeskočí nedávno zobrazená ID, pokud zbývá jiná možnost. Pořadí se přepočítá až při sestavení dalšího balíčku daného tématu.
 
 | Co chceme změnit | Kde a jak | Co sledovat |
 |---|---|---|
 | Rychlejší návrat po chybě | V `practice` sniž `retryGap` ze 4, u náhodného režimu z 1. Jednotkou je tah daného balíčku. | Úspěch při opravě a při příštím běžném výskytu téže karty. Příliš krátká mezera může měřit jen krátkodobou paměť. |
 | Větší vliv poslední odpovědi oproti starším | Ve `weight` sniž 0,6. | Jak rychle se po sérii chyb karta vrací k běžné prioritě. |
 | Větší rozdíl mezi slabými a silnými | Ve `weight` zvyš základ mocniny 2. Hodnota 1 vypne vážení. | Podíl nových karet v prvních 20 tazích a různorodost krátkých lekcí. |
-| Změna poměru směrů | V `lesson` uprav pole `directions`. | Úspěšnost a počet pokusů zvlášť pro každý směr. |
+| Změna poměru směrů | Uprav pole `choices` v `picker` a `directions` v `lesson` pro celý balíček. | Úspěšnost a počet pokusů zvlášť pro každý směr. |
 
 Při srovnání variant měň jeden parametr a použij stejné výchozí historie. Pro test pořadí opakuj losování mnohokrát. Pro posouzení učení odděl opravy od běžných pokusů. Statistiky zůstávají v prohlížeči.
 
@@ -100,7 +124,7 @@ U hosta bez bajtu v2 hledá `legacyHistory` původní JSON podle kategorie, angl
 
 ### Rozšíření obsahu a formátu
 
-První číslo řádku je trvalé počáteční ID. Pořadí ani pravopis na v2 nemají vliv. Při změně významu přiděl nové ID. Vyřazená ID nikdy znovu nepoužívej. Pro další položky použij **1860** a vyšší ID. Rozsah 1000–1859 je rezervován pro věty odvozené od původních sloves. Při přidání posuň tento údaj a aktualizuj testy.
+První číslo řádku je trvalé počáteční ID. Pořadí ani pravopis na v2 nemají vliv. Při změně významu přiděl nové ID. Vyřazená ID nikdy znovu nepoužívej. Pro další položky použij **3000** a vyšší ID. U nových sloves rezervuj vedle ID karty také místa pro generované věty a dovednosti. Dovednosti 2000–2859 a 2900–2902 už mají vyhrazený význam. Doplň obtížnost v `curriculum.js` a ověř unikátnost ID i sdílení termínů v testech. Rozsah 1000–1859 je rezervován pro věty odvozené od původních sloves. Při přidání posuň tento údaj a aktualizuj testy.
 
 | Zdroj | Rezervace na řádek |
 |---|---|

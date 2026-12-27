@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { celebrationLevel, createReview } from "../public/review.js";
-import { catalog, practice } from "../public/lesson.js";
+import { catalog, focusRound, practice } from "../public/lesson.js";
 import { createPlayers } from "../public/players.js";
 import { progress, recommend } from "../public/progress.js";
 
@@ -38,7 +38,7 @@ test("stats distinguish stored bytes, session retries and lifetime counters", ()
 });
 
 function take(topic, count, direction = "en") {
-  const deck = practice(topic, direction, createReview("guest", memory()), [], false);
+  const deck = practice(topic, direction, createReview("guest", memory()), false);
   return Array.from({ length: count }, () => deck.next("known").value);
 }
 
@@ -271,11 +271,11 @@ test("focus starts with the worst direction, spaces a single target and ends aft
   review.record(cards[0], "known");
   const verbs = progress(review).find(group => group.topic === "verbs");
   assert.deepEqual([verbs.seen, verbs.missed, verbs.attempts], [2, 2, 3]);
-  const deck = practice("verbs", "mix", review, verbs.mistakes);
+  const deck = focusRound("verbs", verbs.mistakes);
   const batch = Array.from({length: 12}, () => deck.next("known").value);
   assert.ok(batch.every(c => c.focused && c.topic === "verbs"));
   assert.deepEqual(batch.flatMap((c,i) => c.id === cards[1].id ? [i] : []), [0,4,8]);
-  assert.ok(!deck.next("known").value.focused);
+  assert.equal(deck.next("known").done, true);
   review.record(cards[0], "missed");
   const ranked = progress(review).find(g => g.topic === "verbs").mistakes;
   assert.deepEqual(ranked.map(m => m.errors), [2,1]);

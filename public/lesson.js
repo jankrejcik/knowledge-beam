@@ -321,7 +321,7 @@ function* rounds(topic, direction, review, retryGap, limit, nextDirection) {
 export const focusLength = 12;
 
 // Exact card IDs preserve the direction in which a word was missed.
-function* focusRound(topic, mistakes) {
+export function* focusRound(topic, mistakes) {
   const targets = mistakes.slice(0, 10).map(item => item.card);
   const others = lesson(topic, "mix").filter(card => !targets.some(t => (t.en && t.en === card.en) || t.id === card.id));
   const recent = [];
@@ -341,8 +341,7 @@ function* focusRound(topic, mistakes) {
   }
 }
 
-export function* practice(topic, direction, review, mistakes = [], adaptive = Boolean(review.learning)) {
-  if (mistakes.length) yield* focusRound(topic, mistakes);
+export function* practice(topic, direction, review, adaptive = Boolean(review.learning)) {
   const limit = adaptive ? activeLimit : 0;
   const nextDirection = mixedDirections();
   const selected = selectedTopics(topic);

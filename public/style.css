@@ -9,13 +9,38 @@ main { width: min(680px, 94%); margin: clamp(8px, 5vh, 60px) auto 48px }
 h1, h2, strong { font-family: Georgia, serif }
 h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 0 0 24px }
 small { font: bold .95rem "Segoe UI", sans-serif; background: #dcece3; border-radius: 12px; padding: 3px 9px }
-.settings { margin-bottom: 20px; font-size: .88rem; font-weight: 600 }
+.settings { margin-bottom: 20px; font-size: .88rem; font-weight: 600; align-items: flex-end }
 .settings label { flex: 1; min-width: 0 }
+#topic { margin-top: 6px; justify-content: space-between; width: 100%; gap: 5px; font-weight: 400; color: inherit; padding: 11px 9px; min-height: 0 }
+#topicText { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#topicPicker { width: min(94vw, 430px); padding: 16px 20px; max-height: 94dvh }
+#topicPicker[open] { display: flex; flex-direction: column }
+.topicHead { display: flex; align-items: center; justify-content: space-between; gap: 6px }
+.topicHead h2 { font-size: 1.48rem }
+#topicPicker #toggleAll { border: 0; font-size: .83rem; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; padding: 4px; min-height: 38px }
+#topicPicker p { font-size: .86rem; line-height: 1.4; margin-top: 5px }
+#topicList { overflow-y: auto; overscroll-behavior: contain; padding: 4px; margin-inline: -4px }
+#topicList fieldset { margin: 12px 0 0; padding: 0; border: 0; min-width: 0 }
+#topicList legend { padding: 0; font-size: .85rem; font-weight: 650 }
+#topicList label { display: flex; align-items: center; gap: 9px; min-height: 46px; margin-top: 5px; padding: 8px 10px; border-radius: 11px; border: 1px solid #819a9666; cursor: pointer }
+#topicList label:has(:checked) { background: #37c59514; border-color: #198575ab }
+#topicList input { width: 19px; height: 19px; flex-shrink: 0; margin: 0 }
+#topicList em { margin-left: auto; font-size: .82rem; opacity: .8 }
+#topicNotice { text-align: center; font-weight: 600 }
+#applyTopics { flex: 1 }
+#applyTopics:disabled { opacity: .55; cursor: default }
+@media (max-width: 420px), (max-height: 660px) {
+  #topicPicker { padding: 10px 14px }
+  #topicPicker .topicHead h2 { font-size: 1.24rem }
+  #topicList label { min-height: 41px; margin-top: 4px; font-size: .87rem; padding-block: 6px }
+  #topicList fieldset { margin-top: 5px }
+  #topicList em { display: none }
+}
 #directionLabel { flex: 0 0 clamp(98px, 30vw, 190px) }
 @media (max-width: 425px) {
   #directionLabel span { display: none }
   #directionLabel { flex-basis: 30% }
-  .settings select { font-size: clamp(.8rem, 3.88vw, .94rem); padding-inline: 3px }
+  .settings select, #topic { font-size: clamp(.8rem, 3.88vw, .94rem); padding-inline: 4px }
 }
 select, button { background: white; border: 1px solid #bdceca; color: inherit; border-radius: 12px; padding: 12px 18px; font: 600 1rem "Segoe UI", sans-serif }
 select { display: block; width: 100%; margin-top: 6px; padding: 11px 8px; font-weight: 400 }
@@ -34,8 +59,7 @@ button:hover { background: #eff7f3 }
 .primary:hover { background: #0b5149 }
 :focus-visible { outline: 3px solid #cb8010; outline-offset: 3px }
 .row { flex-wrap: wrap; justify-content: center; margin-top: 16px }
-.display { display: flex; flex-direction: column; height: clamp(270px, calc(84svh - 350px - var(--extra, 0px)), 440px); padding: 14px 0 }
-#training:not([hidden]) + section { --extra: 48px }
+.display { display: flex; flex-direction: column; height: clamp(270px, calc(84svh - 350px), 440px); padding: 14px 0 }
 #display { overflow-y: auto; overflow-wrap: anywhere }
 #display[data-fit] h2 { font-size: clamp(1.45rem, 4vw, 2rem); margin-block: 4px }
 #display[data-fit] #answer { margin-top: 6px }
@@ -74,7 +98,8 @@ button:hover { background: #eff7f3 }
 #missed { background: #ffab7b; color: #51230a }
 #choices button:active { filter: brightness(.91) }
 #training { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 0 6px 12px; font-size: .9rem; font-weight: 600 }
-#training button { padding: 5px 12px; min-height: 36px; font-size: .87rem }
+#training button { padding: 6px 10px; min-height: 42px; font-size: .87rem; flex-shrink: 0 }
+#trainingText { text-wrap: balance }
 section { position: relative }
 #cheer { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 1 }
 #cheer[data-level] { --glow: #24cd8b70; --duration: .65s; animation: glow var(--duration) ease-out both }
@@ -107,7 +132,7 @@ section { position: relative }
   .settings { margin-bottom: 12px; gap: 6px }
   select { font-size: .94rem; padding: 10px 3px }
   section { padding: 10px }
-  .display { height: clamp(190px, calc(84svh - 252px - var(--extra, 0px)), 410px) }
+  .display { height: clamp(190px, calc(84svh - 252px), 410px) }
   .row button { padding: 10px }
   header { padding: 12px }
 }
@@ -125,7 +150,7 @@ section { position: relative }
   h1 svg { width: 36px; height: 36px }
   h1 { margin-bottom: 5px }
   .settings { margin-bottom: 7px }
-  .display { height: clamp(180px, calc(100svh - 313px - var(--extra, 0px)), 310px) }
+  .display { height: clamp(180px, calc(100svh - 313px), 310px) }
   .row button { min-height: 38px; padding-block: 4px }
   .display:has(#hint:not([hidden])) #prompt { font-size: 1.3rem }
   .display:has(#hint:not([hidden])) #word { font-size: 1.2rem }
@@ -139,7 +164,7 @@ section { position: relative }
 @media (prefers-color-scheme: dark) {
   :root { color-scheme: dark; --highlight: #956911 }
   body { background: #101b1c; color: #eef7f4 }
-  section, select, .row button { background: #1b2b2c; border-color: #506869 }
+  section, select, #topic, .row button { background: #1b2b2c; border-color: #506869 }
   small, .row button, #word, #example { color: #96e5d1 }
   small, .row button:hover { background: #294342 }
   #task, #rule { color: #c4d6d3 }
@@ -231,11 +256,9 @@ dialog h2 { font-size: 1.65rem; margin: 0 }
 .introBody { overflow-y: auto; overscroll-behavior: contain; padding: 0 5px 5px; margin-inline: -5px }
 #introTitle:focus { outline: none }
 #stepCount { margin-left: auto; color: inherit; background: #729d941f; padding: 4px 10px; font-size: .82rem; border-radius: 20px; font-weight: 600 }
-#intro #closeHelp { padding: 0; width: 34px; min-height: 34px; font-size: 1.25rem; border: 0 }
 #introGuide > p + p { margin: 12px 0 }
-.introHead, .learnHead { display: flex; gap: 10px; align-items: center }
+.introHead { display: flex; gap: 10px; align-items: center }
 .introHead strong { font: 700 1.08rem Georgia, serif }
-#stats #help { margin-left: auto; font-size: .86rem; padding: 6px; border: 0; min-height: 40px; text-decoration: underline; text-underline-offset: .2em }
 #intro h2 { font-size: 2rem; margin: 18px 0 12px }
 #intro ol { counter-reset: step; list-style: none; padding: 0; margin: 0 }
 #intro li { position: relative; padding-left: 38px; margin-bottom: 13px }
@@ -251,7 +274,7 @@ dialog h2 { font-size: 1.65rem; margin: 0 }
 #areas label:has(:checked) { background: #37c59514; border-color: #198575ab }
 #areas input { width: 19px; height: 19px; margin: 0; flex-shrink: 0 }
 #areas small { display: block; padding: 0; margin-top: 1px; background: transparent; color: inherit; font: 400 .82rem/1.35 "Segoe UI", sans-serif; opacity: .84 }
-#areaError, #resetNote, #levelChange { border-left: 4px solid #d99027; padding: 5px 9px; margin-block: 9px; background: #ffbf301c; font-size: .85rem }
+#areaError, #levelChange { border-left: 4px solid #d99027; padding: 5px 9px; margin-block: 9px; background: #ffbf301c; font-size: .85rem }
 #stats #levelChange p { margin-top: 0 }
 #firstTip { position: relative; margin: auto auto 0; max-width: 440px; border-radius: 14px; padding: 10px 14px; background: #ffedba; color: #382600; font-size: .9rem; line-height: 1.35; text-align: left; box-shadow: 0 4px 12px #0001 }
 #firstTip::after { content: ""; position: absolute; top: 100%; left: calc(50% - 9px); border: 9px solid transparent; border-top-color: #ffedba }
@@ -263,10 +286,10 @@ dialog h2 { font-size: 1.65rem; margin: 0 }
 .display:has(#firstTip:not([hidden])) #prompt { font-size: clamp(1.4rem, 5vw, 2.4rem); margin-block: 3px }
 .display:has(#firstTip:not([hidden])) .row { margin-top: 0 }
 #stats .levelHint, .levelHint { font-size: .85rem; margin: 6px 0 0; line-height: 1.4 }
-.learnHead { margin: 15px 0 4px; padding-top: 8px; border-top: 1px solid #819a9655 }
-#stats .learnHead h3 { margin: 0 }
-#adaptiveOptions { margin-top: 12px }
-#stats #levelStatus { background: #729d941a; font-weight: 600; padding: 8px 10px; margin-top: 10px; border-radius: 10px }
+#stats #adaptiveOptions label, #stats #help p { margin-top: 10px }
+#stats #levelStatus { background: #729d941a; padding: 10px 12px; margin-top: 10px; border-radius: 10px }
+#placement progress { display: block; margin: 6px 0; height: 10px }
+#stats #placement p { font-size: .84rem; margin-bottom: 0 }
 .learningStats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; text-align: center; font-size: .8rem }
 .learningStats span { padding: 9px 0; background: #729d941a; border-radius: 10px }
 .learningStats span:first-child { background: #37c5952b }

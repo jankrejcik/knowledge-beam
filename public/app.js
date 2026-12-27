@@ -1,7 +1,7 @@
-import { focusLength, practice, selectedTopics } from "./lesson.js";
+import { focusLength, focusRound, practice } from "./lesson.js";
 import { createPlayers } from "./players.js";
 import { celebrationLevel } from "./review.js";
-import { setupSettings } from "./settings.js";
+import { setupSettings, setupTopics, topicName } from "./settings.js";
 
 const players = createPlayers();
 const buttons = () => players.current().mode === "buttons";
@@ -12,7 +12,7 @@ const synth = window.speechSynthesis;
 let deck, card, press, pressedChoice;
 let swipeTimer;
 let utterance, pending;
-let focusTurn = 0;
+let paused;
 const voices = () => synth?.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) || [];
 const hintThresholdMs = 450;
 const swipeDelayMs = 1000;
@@ -122,17 +122,20 @@ function syncMode() {
 }
 
 function nextCard(grade) {
+  const next = deck.next(grade);
+  if (next.done) return returnToPractice();
+  card = next.value;
+  if (paused) {
+    $("trainingText").textContent = `Chyby · ${topicName(card.topic)} · ${++paused.turn}/${focusLength}`;
+  }
+  displayCard();
+}
+
+function displayCard() {
   $("firstTip").parentElement.style.removeProperty("min-height");
   clearTimeout(swipeTimer);
   swipeTimer = null;
   resetPress(true);
-  card = deck.next(grade).value;
-  if (card.focused) {
-    $("trainingText").textContent = `Procvičování chyb · ${++focusTurn}/${focusLength}`;
-  } else if (focusTurn) {
-    $("training").hidden = true;
-    focusTurn = 0;
-  }
   $("controls").hidden = !card.promptSpeech;
   if (!$("stats").open && $("auto").checked && card.promptSpeech) speak(sentence(card.promptSpeech));
   else stopAudio();
@@ -352,20 +355,24 @@ hold.onkeyup = event => {
 hold.onblur = () => { if (typeof press?.source === "string") cancelPress(); };
 window.addEventListener("blur", cancelPress);
 window.addEventListener("pagehide", () => { cancelPress(); stopAudio(); });
-function restart(mistakes = []) {
-  focusTurn = 0;
+function showPracticeOptions() {
+  paused = null;
+  $("practiceOptions").hidden = false;
+  $("training").hidden = true;
+}
+
+function restart() {
+  showPracticeOptions();
   $("cheer").replaceChildren();
   $("cheer").removeAttribute("data-level");
-  $("training").hidden = true;
-  deck = practice($("topic").value, $("direction").value, players.review(), mistakes, players.current().pace !== "full");
-  $("directionLabel").hidden = !selectedTopics($("topic").value).some(t => ["verbs","nouns","adjectives"].includes(t));
+  deck = practice($("topic").value, $("direction").value, players.review(), players.current().pace !== "full");
   nextCard();
 }
-$("topic").onchange = $("direction").onchange = () => {
-  players.configure({ topic: $("topic").value, direction: $("direction").value });
+$("direction").onchange = () => {
+  players.configure({ direction: $("direction").value });
   restart();
 };
-$("endTraining").onclick = switchPlayer;
+$("endTraining").onclick = returnToPractice;
 function replay(rate) {
   if ($("answer").hidden) speak(sentence(card.promptSpeech), rate);
   else playAnswer(rate);
@@ -380,22 +387,32 @@ $("auto").onchange = () => {
 function switchPlayer() {
   const current = players.current();
   $("auto").checked = current.auto ?? true;
-  for (const id of ["topic", "direction"]) {
-    $(id).value = current[id] ?? "";
-    if ($(id).selectedIndex < 0) $(id).value = id === "topic" ? "all" : "mix";
-  }
+  syncTopics();
+  $("direction").value = current.direction ?? "mix";
+  if ($("direction").selectedIndex < 0) $("direction").value = "mix";
   if (!welcome()) restart();
 }
 
-function train(topic, reason, mistakes) {
-  $("topic").value = topic;
-  $("direction").value = "mix";
-  restart(mistakes);
+function train(topic, mistakes) {
+  // Keep the original question, pending retries and direction sequence intact.
+  paused ??= { deck, card };
+  paused.turn = 0;
+  deck = focusRound(topic, mistakes);
+  $("practiceOptions").hidden = true;
   $("training").hidden = false;
-  if (!mistakes) $("trainingText").textContent = reason;
+  nextCard();
   hold.focus({ preventScroll: true });
 }
 
+function returnToPractice() {
+  if (!paused) return;
+  ({ deck, card } = paused);
+  showPracticeOptions();
+  displayCard();
+  hold.focus({ preventScroll: true });
+}
+
+const syncTopics = setupTopics(players, restart, stopAudio);
 const welcome = setupSettings({ players, getCard: () => card, switchPlayer, train, syncMode, voices, stopAudio, restart,
   previewVoice: () => speak("English is cool"),
 });

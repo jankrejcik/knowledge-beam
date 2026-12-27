@@ -18,7 +18,7 @@ test("all seven area choices honour both the selection and translation direction
       ...(mask & 2 ? ["be","present"] : []), ...(mask & 4 ? ["irregular"] : [])];
     assert.deepEqual(selectedTopics(topic), expected);
     for (const adaptive of [true,false]) {
-      const deck = practice(topic,"cs",review,[],adaptive);
+      const deck = practice(topic,"cs",review,adaptive);
       const drawn = Array.from({length: 36}, () => deck.next("known").value);
       assert.ok(drawn.every(c => expected.includes(c.topic) && c.reverse !== false));
       if (topic !== "all") assert.equal(new Set(drawn.map(c => c.topic)).size, expected.length);
@@ -45,7 +45,7 @@ test("3:1 applies across topics, ignoring grammar and keeping the direction of r
   for (const adaptive of [true, false]) {
     const review = createReview("guest", memory());
     for (const key of ["all", "adjectives", "verbs,nouns,be", "random"]) {
-      const deck = practice(key, "mix", review, [], adaptive);
+      const deck = practice(key, "mix", review, adaptive);
       let grade, batch = [];
       for (let i=0; i<130; i++) {
         const c = deck.next(grade).value;

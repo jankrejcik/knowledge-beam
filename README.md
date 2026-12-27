@@ -10,9 +10,9 @@ Z kořene projektu spusť `python start_server.py` a otevři [Angličtinu](http:
 
 ## Výchozí obtížnost
 
-Úvod má dvě obrazovky. První vysvětluje ovládání, na druhé si vybereš obtížnost a jednu nebo více oblastí. Průvodce znovu otevřeš v nastavení přes „Jak na to“. Profil s uloženým počítadlem odpovědí rovnou pokračuje v procvičování. Volba oblastí a směru překladu se pamatuje pro každého uživatele zvlášť.
+Úvod má dvě obrazovky. První vysvětluje ovládání, na druhé si vybereš obtížnost a jednu nebo více oblastí. „Jak na to“ v nastavení rozbalí stručnou nápovědu. Průběh úvodního odhadu vidíš nad volbou „Změnit obtížnost“. Profil s uloženým počítadlem odpovědí rovnou pokračuje v procvičování. Volba oblastí a směru překladu se pamatuje pro každého uživatele zvlášť.
 
-Slovní zásoba zahrnuje tři slovní druhy. Přítomný čas procvičuje sloveso be i tvary ostatních sloves. Nepravidelná slovesa jsou samostatná volba. Všech sedm kombinací najdeš také v nabídce „Co procvičíme?“. Při automatickém odhadu a u lehčích variant jsou předem zaškrtnuté slovíčka a přítomný čas. Výslovnou volbu nepravidelných sloves průvodce zachová i při změně učebnice.
+Slovní zásoba zahrnuje tři slovní druhy. Přítomný čas procvičuje sloveso be i tvary ostatních sloves. Nepravidelná slovesa jsou samostatná volba. V nabídce „Co procvičíme?“ můžeš libovolně kombinovat všech šest dílčích oblastí. Při automatickém odhadu a u lehčích variant jsou předem zaškrtnuté slovíčka a přítomný čas. Výslovnou volbu nepravidelných sloves průvodce zachová i při změně učebnice.
 
 - „Odhadnout podle prvních odpovědí“ upravuje společný výchozí odhad podle prvních 12 samostatných hodnocení. Krátká oprava, trénink chyb ani opakovaný úspěch před termínem odhad nenavyšují. Pak se odděleně ladí devět oblastí včetně obou směrů u každého slovního druhu.
 - Začínám, Už se domluvím a Chci náročnější úlohy nastaví výchozí hodnotu 2, 12 nebo 21 na interní škále 1–30.
@@ -41,7 +41,7 @@ Hráč se hodnotí sám. Doprava znamená „věděl jsem“, nahoru „nevědě
 | Celý balíček | Slabší karty mají vyšší šanci přijít dříve. V základním průchodu přijde každá položka jednou, opravy jsou navíc. |
 | Změna tématu, směru nebo obnovení stránky | Zahodí rozpracované pořadí a čekající opravy. Nové pořadí vychází z uložené historie. |
 
-Slovíčka mají samostatnou historii pro každý směr i pro různé cíle ve stejné frázi. Kombinace sdílejí výsledky s jednotlivými kategoriemi. „Střídat 3:2“ přiděluje ve skupinách po pěti tři překlady do AJ a dva do ČJ. Po seřazení a opravách může být poměr v krátké sérii jiný. Gramatika a nepravidelná slovesa směr nemají.
+Slovíčka mají samostatnou historii pro každý směr i pro různé cíle ve stejné frázi. Kombinace sdílejí výsledky s jednotlivými kategoriemi. „Střídat 3:1“ přiděluje napříč vybranými slovními druhy ze čtyř běžných překladů tři do AJ a jeden do ČJ. Opravy zachovají původní směr a do poměru se nepočítají. Gramatika a nepravidelná slovesa směr nemají.
 
 ### Kontrola dvou tlačítek na dotykovém displeji
 
@@ -58,13 +58,12 @@ Klíč `knowledge-beam.english.v2:<profil>:streaks` uchovává aktuální délku
 ## Výběr tréninku
 
 - Ve 3. osobě se střídá 145 sloves včetně have/has. Běžné losování přeskočí slovesa z šesti posledních tahů, pokud má jinou možnost. Časté vzory dostanou místo průběžně i při malé váze. Plánované opravy mají přednost.
-- Doporučení v nastavení vybírá mezi právě zvolenými kategoriemi. Upřednostní kategorii s nejvíce dovednostmi k opakování, pak dosud nezkoušenou, pak kategorii bez data nebo s pauzou aspoň týden a pak nejvyšší chybovost. Při nulové chybovosti rozhoduje nejstarší trénink. Tlačítko „Zpět k procvičování“ obnoví uloženou oblast a směr.
-- Detail tématu řadí karty podle počtu chyb v uchované historii. Při shodě rozhoduje vyšší podíl chyb. Cílené kolo vybírá z prvních deseti položek v původním směru. Mezi stejnými otázkami jsou tři další tahy. Každý čtvrtý tah doplňuje jiná karta tématu. Po dvanácti hodnoceních pokračuje běžný režim.
+- Detail tématu řadí karty podle počtu chyb v uchované historii. Při shodě rozhoduje vyšší podíl chyb. Cílené kolo vybírá z prvních deseti položek v původním směru. Mezi stejnými otázkami jsou tři další tahy. Každý čtvrtý tah doplňuje jiná karta tématu. „Procvičit moje chyby“ se týká jen otevřené oblasti ve statistikách. Hodnocení se uloží. Po dvanácti odpovědích nebo volbou „Zpět k otázce“ se vrátíš k rozdělané otázce s původním výběrem oblastí a směru.
 - U sloves get, learn a shine se po odkrytí ukáže poznámka k variantám. Podklady uvádí [Cambridge Grammar](https://dictionary.cambridge.org/grammar/british-grammar/british-english) a [heslo shine](https://dictionary.cambridge.org/dictionary/english/shine).
 
 ## Jak ladit výběr
 
-V adaptivním režimu vybírá `selection.js` do 120 karet v rámci zvolené oblasti. Při střídání směrů se kapacita dělí na poloviny, v náhodném režimu dostane každá oblast šestinu. Výběr se doplňuje nejpozději po 20 běžných tazích daného směru nebo při změně dne. Limit platí pro aktivní výběr, celý katalog zůstává načtený. Při doplnění projdeme kandidáty jednou a z každé skupiny seřadíme nejvýše tolik karet, kolik se vejde do výběru.
+V adaptivním režimu vybírá `selection.js` do 120 karet v rámci zvolené oblasti. Při střídání směrů se kapacita dělí na poloviny, v náhodném režimu se rovnoměrně dělí mezi vybrané oblasti. Výběr se doplňuje nejpozději po 20 běžných tazích daného směru nebo při změně dne. Limit platí pro aktivní výběr, celý katalog zůstává načtený. Při doplnění projdeme kandidáty jednou a z každé skupiny seřadíme nejvýše tolik karet, kolik se vejde do výběru.
 
 Losování míří ve 45 % na aktuální obtížnost, ve 20 % o tři stupně výš, ve 20 % na opakování, v 10 % o čtyři stupně níž a v 5 % na náročnější průzkum. Jde o cíle, výsledný poměr ovlivní dostupné úlohy, váha, mezera od poslední otázky i termíny. S rostoucím počtem čekajících opakování ubývá prostoru pro nové položky. Po chybě má přednost rychlá oprava.
 
@@ -100,7 +99,7 @@ V režimu „Projít celý balíček“ funkce `fullPicker` v `lesson.js` každ�
 | Rychlejší návrat po chybě | V `practice` sniž `retryGap` ze 4, u náhodného režimu z 1. Jednotkou je tah daného balíčku. | Úspěch při opravě a při příštím běžném výskytu téže karty. Příliš krátká mezera může měřit jen krátkodobou paměť. |
 | Větší vliv poslední odpovědi oproti starším | Ve `weight` sniž 0,6. | Jak rychle se po sérii chyb karta vrací k běžné prioritě. |
 | Větší rozdíl mezi slabými a silnými | Ve `weight` zvyš základ mocniny 2. Hodnota 1 vypne vážení. | Podíl nových karet v prvních 20 tazích a různorodost krátkých lekcí. |
-| Změna poměru směrů | Uprav pole `choices` v `picker` a `directions` v `lesson` pro celý balíček. | Úspěšnost a počet pokusů zvlášť pro každý směr. |
+| Změna poměru směrů | Uprav `mixedDirections` v `lesson.js`. | Úspěšnost a počet pokusů zvlášť pro každý směr. |
 
 Při srovnání variant měň jeden parametr a použij stejné výchozí historie. Pro test pořadí opakuj losování mnohokrát. Pro posouzení učení odděl opravy od běžných pokusů. Statistiky zůstávají v prohlížeči.
 

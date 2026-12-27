@@ -1,3 +1,5 @@
+import { flyers } from "./flyers.js";
+
 // ID, English phrase, Czech verb, object, dictionary form, optional focus without preposition.
 // Permanent first card ID per row (4 slots). Never renumber or reuse.
 const verbs = [
@@ -304,6 +306,9 @@ export function words(topic) {
     for (const [id, en, czech, cs] of extraAdjectives) {
       entries.push({ id, en, czech, cs, english: en.split(" ")[1], inflected: cs.split(" ")[0] });
     }
+  }
+  for (const [id, , english, czech, en, cs, inflected = czech] of flyers[topic] ?? []) {
+    entries.push({ id, english, czech, en, cs, inflected });
   }
   return entries;
 }

@@ -55,9 +55,15 @@ Mobilní prohlížeč může po `pointerup` nad původním tlačítkem poslat `c
 
 Klíč `knowledge-beam.english.v2:<profil>:streaks` uchovává aktuální délku a rekord celkově i za každé téma. Při změně tématu nebo návratu do aplikace řada pokračuje. Z dřívějších souhrnů chybí pořadí odpovědí, takže se rekordy počítají až od přidání této funkce.
 
+## Slovní zásoba A2
+
+Rozšíření vychází z oddílu A2 Flyers na stranách 12–15 v [seznamu Cambridge 2025](https://www.cambridgeenglish.org/Images/739104-starters-movers-flyers-word-list-2025.pdf#page=12). Porovnání zahrnuje podstatná jména, slovesa a přídavná jména včetně víceslovných hesel, bez osobních jmen. Seznamy Pre A1 a A1 se doplní zvlášť. Příklady, překlady i obtížnosti na škále aplikace jsou vlastní.
+
+Přibylo 262 podstatných jmen, 67 slovesných položek (včetně významu „trvat“ u take) a 63 přídavných jmen. Celkem je tu 738 položek ve dvou směrech, 492 vět pro přítomný čas, 30 vět pro be a 87 nepravidelných sloves. To je 2 085 karet a 1 980 samostatně plánovaných dovedností.
+
 ## Výběr tréninku
 
-- Ve 3. osobě se střídá 145 sloves včetně have/has. Běžné losování přeskočí slovesa z šesti posledních tahů, pokud má jinou možnost. Časté vzory dostanou místo průběžně i při malé váze. Plánované opravy mají přednost.
+- Ve 3. osobě se střídá 206 různých sloves a slovesných spojení včetně have/has. U víceslovných spojení se mění jen první slovo. Modální slovesa could, may, might, should a will se procvičují pouze v překladech. Běžné losování přeskočí slovesa z šesti posledních tahů, pokud má jinou možnost. Časté vzory dostanou místo průběžně i při malé váze. Plánované opravy mají přednost.
 - Detail tématu řadí karty podle počtu chyb v uchované historii. Při shodě rozhoduje vyšší podíl chyb. Cílené kolo vybírá z prvních deseti položek v původním směru. Mezi stejnými otázkami jsou tři další tahy. Každý čtvrtý tah doplňuje jiná karta tématu. „Procvičit moje chyby“ se týká jen otevřené oblasti ve statistikách. Hodnocení se uloží. Po dvanácti odpovědích nebo volbou „Zpět k otázce“ se vrátíš k rozdělané otázce s původním výběrem oblastí a směru.
 - U sloves get, learn a shine se po odkrytí ukáže poznámka k variantám. Podklady uvádí [Cambridge Grammar](https://dictionary.cambridge.org/grammar/british-grammar/british-english) a [heslo shine](https://dictionary.cambridge.org/dictionary/english/shine).
 
@@ -128,10 +134,11 @@ U hosta bez bajtu v2 hledá `legacyHistory` původní JSON podle kategorie, angl
 
 ### Rozšíření obsahu a formátu
 
-První číslo řádku je trvalé počáteční ID. Pořadí ani pravopis na v2 nemají vliv. Při změně významu přiděl nové ID. Vyřazená ID nikdy znovu nepoužívej. Pro další položky použij **3000** a vyšší ID. U nových sloves rezervuj vedle ID karty také místa pro generované věty a dovednosti. Dovednosti 2000–2859 a 2900–2902 už mají vyhrazený význam. Doplň obtížnost v `curriculum.js` a ověř unikátnost ID i sdílení termínů v testech. Rozsah 1000–1859 je rezervován pro věty odvozené od původních sloves. Při přidání posuň tento údaj a aktualizuj testy.
+První číslo řádku je trvalé počáteční ID. Pořadí ani pravopis na v2 nemají vliv. Při změně významu přiděl nové ID. Vyřazená ID nikdy znovu nepoužívej. Pro další blok použij **6000** a vyšší ID. Původní věty mají rezervováno 1000–1859 a dovednosti 2000–2859 a 2900–2902. A2 má vyhrazeno 3000–3999 pro překlady, 4000–4999 pro věty a 5000–5999 pro jejich dovednosti. Při přidání aktualizuj počty a ověř unikátnost ID i sdílení termínů v testech.
 
 | Zdroj | Rezervace na řádek |
 |---|---|
+| `flyers.js` | 2 ID pro oba směry. Druhé číslo je základní obtížnost. U sloves rezervuj také oba tvary vět na +1000 a +1001 a jejich dovednosti na +2000 a +2001. |
 | `content.js` – verbs, adjectives | 4 ID. +0 a +1 pro hlavní slovo, +2 a +3 pro podstatné jméno. V každé dvojici je první směr do AJ. |
 | `content.js` – extraVerbs, extraAdjectives | 2 ID pro oba směry. Sloveso bez staršího vzoru má navíc dvě věty s ID +1000 a +1001. Stejná rezervace pro věty platí i u sloves se čtyřmi ID. |
 | nouns | 2 ID pro oba směry |

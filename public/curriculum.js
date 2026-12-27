@@ -1,4 +1,5 @@
 import { words } from "./content.js";
+import { flyers } from "./flyers.js";
 
 // Estimated difficulty for the target in its phrase. Keys are permanent vocabulary
 // IDs, independent of spelling, display order and the learner's choice of book.
@@ -33,7 +34,15 @@ band(24, 2, 16, 40, 44, 48, 358, 374, 328, 348);
 band(26, 18, 324, 356);
 band(28, 352, 360);
 
-const verbs = new Map(words("verbs").map(({ english, id }) => [english, id]));
+for (const entries of Object.values(flyers)) {
+  for (const [id, level] of entries) band(level, id);
+}
+
+// Keep irregular forms and older patterns tied to the first meaning of a verb.
+const verbs = new Map();
+for (const { english, id } of words("verbs")) {
+  if (!verbs.has(english)) verbs.set(english, id);
+}
 const beLevels = new Map([
   [534, 1], [535, 6], [536, 3], [537, 15], [538, 10], [539, 8], [540, 9], [541, 4],
   [542, 13], [543, 8], [544, 5], [545, 7], [546, 10], [547, 16], [548, 17],
@@ -45,7 +54,7 @@ export const clampLevel = n => Math.max(1, Math.min(30, n));
 
 export function describe(card) {
   const { topic, base, reverse, id } = card;
-  const concept = base ? verbs.get(base.toLowerCase()) : id - Number(reverse);
+  const concept = card.concept ?? (base ? verbs.get(base.toLowerCase()) : id - Number(reverse));
   const difficulty = levels.get(concept);
   let skill = id;
   let level = difficulty;

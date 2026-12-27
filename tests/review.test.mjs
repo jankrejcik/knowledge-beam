@@ -33,7 +33,7 @@ test("stats distinguish stored bytes, session retries and lifetime counters", ()
   assert.equal(stored, 13);
   assert.deepEqual(reload.grades(card), [true, false, true]);
   const cards = catalog().flatMap(group => group.cards);
-  assert.equal(cards.length, 1177);
+  assert.equal(cards.length, 2085);
   assert.equal(new Set(cards.map(item => item.id)).size, cards.length);
 });
 
@@ -43,8 +43,8 @@ function take(topic, count, direction = "en") {
 }
 
 test("all permanent IDs are unique, including directions", () => {
-  const cards = [...take("all", 346), ...take("all", 346, "cs"), ...take("be", 30),
-    ...take("present", 368), ...take("irregular", 87)];
+  const cards = [...take("all", 738), ...take("all", 738, "cs"), ...take("be", 30),
+    ...take("present", 492), ...take("irregular", 87)];
   assert.deepEqual(cards.map(c => c.id).sort((a,b) => a-b), catalog().flatMap(g => g.cards.map(c => c.id)).sort((a,b) => a-b));
   assert.deepEqual(cards.map(c => c.id).filter(id => id < 732).sort((a,b) => a-b), Array.from({length:732}, (_,i) => i));
   const store = memory();
@@ -211,7 +211,7 @@ test("nearby variants are deferred even if the weighted order clusters them", t 
 test("mastered have cards cannot collect at the end of the deck", t => {
   t.mock.method(Math, "random", () => 0.5);
   const deck = practice("present", "mix", { weight: card => card.base === "have" ? 0.18 : 5 });
-  const cards = Array.from({length: 368}, () => deck.next("known").value);
+  const cards = Array.from({length: 492}, () => deck.next("known").value);
   let last = -7;
   for (const [i, card] of cards.entries()) {
     if (card.base === "have") {

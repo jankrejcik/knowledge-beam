@@ -75,6 +75,39 @@ function memory() {
   return { values, getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
 }
 
+test("Flyers keeps both directions, including whole phrases and Czech inflections", () => {
+  const added = cards.filter(c => !c.base && !c.reverse && c.id >= 3000);
+  for (const [topic, count] of Object.entries({ nouns: 262, verbs: 67, adjectives: 63 })) {
+    assert.equal(added.filter(c => c.topic === topic).length, count);
+  }
+  for (const card of added) {
+    const reverse = byId(card.id + 1);
+    assert.equal(reverse.concept, card.id);
+    assert.equal(reverse.level, card.level - 2);
+    assert.equal(reverse.focus, card.answer);
+    assert.equal(reverse.answer, card.czech);
+    assert.equal(card.prompt, card.cs);
+    assert.equal(reverse.prompt, card.en);
+  }
+  assert.equal(added.find(c => c.english === "fire station").answer, "fire station");
+  assert.equal(added.find(c => c.english === "ambulance").focus, "sanitku");
+});
+
+test("Flyers inflects multiword verbs, skips modals and separates meanings of take", () => {
+  const present = cards.filter(c => c.topic === "present");
+  for (const modal of ["may", "might", "could", "should", "will"]) {
+    assert.ok(!present.some(c => c.base === modal));
+  }
+  for (const answer of ["goes out", "looks after", "makes sure", "skis", "tidies"]) {
+    assert.ok(present.some(c => c.answer === answer && c.en.includes(answer)), answer);
+  }
+  const duration = present.find(c => c.en === "The walk takes ten minutes.");
+  assert.equal(byId(duration.concept).czech, "trvat");
+  assert.equal(byId(1152).concept, 152);
+  assert.equal(byId(625).concept, 152);
+  assert.notEqual(duration.skill, byId(1152).skill);
+});
+
 test("all concepts have levels and permanent skills, forms share dates but not errors", () => {
   const skills = new Map();
   for (const card of cards) {
@@ -84,7 +117,7 @@ test("all concepts have levels and permanent skills, forms share dates but not e
     if (skills.has(card.skill)) assert.equal(skills.get(card.skill), key);
     skills.set(card.skill, key);
   }
-  assert.equal(skills.size, 1072);
+  assert.equal(skills.size, 1980);
   assert.equal(byId(184).concept, byId(559).concept);
   assert.equal(byId(184).concept, byId(1184).concept);
   assert.equal(new Set([184,185,186,187,559,1184,1185].map(id=>byId(id).skill)).size, 7);

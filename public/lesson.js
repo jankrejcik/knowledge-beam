@@ -115,9 +115,17 @@ const specialSubjects = {
   be: ["He", "They"], cost: ["The ticket", "The tickets"], freeze: ["The lake", "The lakes"],
   mean: ["This gift", "These gifts"], rise: ["The balloon", "The balloons"],
   shine: ["The sun", "The stars"], grow: ["The plant", "The plants"],
+  happen: ["It", "These things"], fetch: ["The dog", "The dogs"],
+  sound: ["The noise", "The voices"], land: ["The spaceship", "The astronauts"],
+  "take ten minutes": ["The walk", "The lessons"],
 };
 
+const modals = new Set(["could", "may", "might", "should", "will"]);
+
 function thirdPerson(base) {
+  // Only the verb changes in expressions such as "go out" and "look after".
+  const space = base.indexOf(" ");
+  if (space !== -1) return thirdPerson(base.slice(0, space)) + base.slice(space);
   if (base === "be") return "is";
   if (/[^aeiou]y$/.test(base)) return base.slice(0, -1) + "ies";
   return base + (/(s|sh|ch|x|z|o)$/.test(base) ? "es" : "s");
@@ -143,14 +151,14 @@ function grammar(topic) {
   }
   const existing = new Set(patterns.map(row => row[1]));
   for (const { id, english: base, en } of words("verbs")) {
-    if (existing.has(base)) continue;
-    const pair = specialSubjects[base] ?? people[(id / 2) % people.length];
+    if (existing.has(base) || modals.has(base)) continue;
+    const pair = specialSubjects[en] ?? specialSubjects[base] ?? people[(id / 2) % people.length];
     const third = thirdPerson(base);
     for (const [offset, subject] of pair.entries()) {
       const answer = offset === 0 ? third : base === "be" ? "are" : base;
       const rest = en.slice(base.length + 1).replace(/^your /, "the ");
       const prompt = subject + " _ " + rest + ".";
-      cards.push({ id: 1000 + id + offset, base, subject, answer, prompt, en: prompt.replace("_", answer),
+      cards.push({ id: 1000 + id + offset, concept: id, base, subject, answer, prompt, en: prompt.replace("_", answer),
         rule: base === "be" ? beRule : `He / she / it → ${third} · I / you / we / they → ${base}` });
     }
   }

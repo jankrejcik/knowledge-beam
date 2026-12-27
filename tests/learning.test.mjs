@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { areaChoice, catalog, practice, selectedTopics } from "../public/lesson.js";
+import { areaChoice, catalog, practice, selectedTopics, topicKey } from "../public/lesson.js";
 import { activeLimit, activePool } from "../public/selection.js";
 import { createReview } from "../public/review.js";
 import { starts, startGroups, suggestIrregular, today } from "../public/learning.js";
@@ -22,6 +22,41 @@ test("all seven area choices honour both the selection and translation direction
       const drawn = Array.from({length: 36}, () => deck.next("known").value);
       assert.ok(drawn.every(c => expected.includes(c.topic) && c.reverse !== false));
       if (topic !== "all") assert.equal(new Set(drawn.map(c => c.topic)).size, expected.length);
+    }
+  }
+});
+
+test("all 63 non-empty topic selections round trip and only draw checked topics", () => {
+  const review = createReview("guest", memory());
+  const all = catalog().map(g => g.topic);
+  assert.equal(topicKey([]), null);
+  for (let mask = 1; mask < 64; mask++) {
+    const expected = all.filter((_, i) => mask & (1 << i));
+    const key = topicKey([...expected].reverse());
+    assert.deepEqual(selectedTopics(key), expected);
+    const deck = practice(key, "mix", review);
+    const draw = expected.map(() => deck.next("known").value.topic);
+    assert.ok(draw.every(t => expected.includes(t)));
+    if (key !== "all") assert.equal(new Set(draw).size, expected.length);
+  }
+});
+
+test("3:1 applies across topics, ignoring grammar and keeping the direction of retries", () => {
+  for (const adaptive of [true, false]) {
+    const review = createReview("guest", memory());
+    for (const key of ["all", "adjectives", "verbs,nouns,be", "random"]) {
+      const deck = practice(key, "mix", review, [], adaptive);
+      let grade, batch = [];
+      for (let i=0; i<130; i++) {
+        const c = deck.next(grade).value;
+        grade = i % 11 === 0 ? "missed" : "known";
+        if (c.base || c.retry) continue;
+        batch.push(c.reverse);
+        if (batch.length === 4) {
+          assert.equal(batch.filter(Boolean).length, 1);
+          batch = [];
+        }
+      }
     }
   }
 });
@@ -121,7 +156,7 @@ test("the active pool is bounded, placement affects selection without locking th
     review.learning.setStart(start);
     const deck = practice("all", "mix", review);
     const draws = Array.from({ length: 100 }, () => deck.next("known").value);
-    assert.equal(draws.filter(c => c.reverse).length, 40);
+    assert.equal(draws.filter(c => c.reverse).length, 25);
     assert.ok(draws.some(c => c.level > review.learning.level(c.track)));
     assert.ok(draws.some(c => c.level < review.learning.level(c.track)));
     return draws.reduce((sum,c) => sum + c.level, 0) / draws.length;

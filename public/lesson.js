@@ -165,6 +165,16 @@ function shuffle(items) {
   return items;
 }
 
+// One shared stream for all vocabulary topics. Grammar and retries do not
+// consume a slot in the next four translations.
+function mixedDirections() {
+  let batch = [];
+  return () => {
+    if (!batch.length) batch = shuffle(["en", "en", "en", "cs"]);
+    return batch.pop();
+  };
+}
+
 function lesson(topic, direction) {
   if (topic === "irregular") {
     return irregular.map(([id, base, past, participle, cs]) => ({
@@ -178,10 +188,9 @@ function lesson(topic, direction) {
   const names = topic === "all" ? ["verbs", "nouns", "adjectives"] : [topic];
   const entries = names.flatMap(name => words(name).map(entry => ({ ...entry, topic: name })));
   if (direction === "mix") shuffle(entries);
-  let directions = [];
+  const nextDirection = mixedDirections();
   return entries.map(entry => {
-    if (direction === "mix" && !directions.length) directions = shuffle(["en", "en", "en", "cs", "cs"]);
-    const reverse = (direction === "mix" ? directions.pop() : direction) === "cs";
+    const reverse = (direction === "mix" ? nextDirection() : direction) === "cs";
     return { ...entry, id: entry.id + Number(reverse), reverse, prompt: reverse ? entry.en : entry.cs,
       promptSpeech: reverse ? entry.en : null,
       focus: reverse ? entry.english : entry.inflected,
@@ -189,12 +198,11 @@ function lesson(topic, direction) {
   });
 }
 
-const vocabulary = ["verbs", "nouns", "adjectives"];
+export const vocabulary = ["verbs", "nouns", "adjectives"];
 const present = ["be", "present"];
 const topics = [...vocabulary, ...present, "irregular"];
 
-// Each combination has one persistent menu value. Older single-topic preferences
-// and the original "random" mode keep their meaning.
+// Keep existing profile values. Other combinations use comma-separated topic IDs.
 const combinations = {
   tense: present,
   wordsTense: [...vocabulary, ...present],
@@ -204,7 +212,19 @@ const combinations = {
 };
 
 export function selectedTopics(topic) {
-  return topic === "all" ? vocabulary : combinations[topic] ?? [topic];
+  if (topic === "all") return vocabulary;
+  if (Object.hasOwn(combinations, topic)) return combinations[topic];
+  const ids = String(topic).split(",");
+  const selected = topics.filter(name => ids.includes(name));
+  return selected.length ? selected : vocabulary;
+}
+
+export function topicKey(selection) {
+  const ids = topics.filter(name => selection.includes(name));
+  if (!ids.length) return null;
+  const key = ids.join(",");
+  if (key === vocabulary.join(",")) return "all";
+  return Object.keys(combinations).find(name => combinations[name].join(",") === key) ?? key;
 }
 
 export function areaChoice(words, tense, irregular) {
@@ -251,21 +271,27 @@ function pick(queue, recent, topic) {
   return alternative >= 0 ? alternative : Math.max(0, queue.findIndex(fresh));
 }
 
-function fullPicker(topic, direction, review) {
+function fullPicker(topic, direction, review, nextDirection) {
   let queue = [];
+  const mix = direction === "mix" && (topic === "all" || vocabulary.includes(topic));
   return recent => {
     if (!queue.length) {
-      queue = lesson(topic, direction)
-        .map(card => ({ card, order: -Math.log(1 - Math.random()) / review.weight(card) }))
+      const reverse = mix ? lesson(topic, "cs") : [];
+      queue = lesson(topic, mix ? "en" : direction)
+        .map((card, i) => {
+          const weight = mix ? (3 * review.weight(card) + review.weight(reverse[i])) / 4 : review.weight(card);
+          return { card, reverse: reverse[i], order: -Math.log(1 - Math.random()) / weight };
+        })
         .sort((a, b) => a.order - b.order);
     }
-    const card = queue.splice(pick(queue, recent, topic), 1)[0].card;
+    const item = queue.splice(pick(queue, recent, topic), 1)[0];
+    const card = mix && nextDirection() === "cs" ? item.reverse : item.card;
     card.topic ??= topic;
     return Object.assign(card, describe(card));
   };
 }
 
-function picker(topic, direction, review, limit) {
+function picker(topic, direction, review, limit, nextDirection) {
   const cards = catalog().filter(g => topic === "all" ? g.cards[0].reverse !== undefined : g.topic === topic)
     .flatMap(g => g.cards);
   if (cards[0].reverse === undefined) return adaptivePicker(cards, review, limit);
@@ -273,17 +299,13 @@ function picker(topic, direction, review, limit) {
     direction === "mix" ? limit / 2 : limit);
   if (direction !== "mix") return select(direction === "cs");
   const en = select(false), cs = select(true);
-  let choices = [];
-  return recent => {
-    if (!choices.length) choices = shuffle([en, en, en, cs, cs]);
-    return choices.pop()(recent);
-  };
+  return recent => nextDirection() === "cs" ? cs(recent) : en(recent);
 }
 
-function* rounds(topic, direction, review, retryGap, limit) {
+function* rounds(topic, direction, review, retryGap, limit, nextDirection) {
   const recent = [];
   const retries = new Map();
-  const draw = limit ? picker(topic, direction, review, limit) : fullPicker(topic, direction, review);
+  const draw = limit ? picker(topic, direction, review, limit, nextDirection) : fullPicker(topic, direction, review, nextDirection);
   for (let turn = 0; ; turn++) {
     const retry = retries.get(turn);
     retries.delete(turn);
@@ -322,12 +344,13 @@ function* focusRound(topic, mistakes) {
 export function* practice(topic, direction, review, mistakes = [], adaptive = Boolean(review.learning)) {
   if (mistakes.length) yield* focusRound(topic, mistakes);
   const limit = adaptive ? activeLimit : 0;
-  if (!combinations[topic]) {
-    yield* rounds(topic, direction, review, 4, limit);
+  const nextDirection = mixedDirections();
+  const selected = selectedTopics(topic);
+  if (topic === "all" || selected.length === 1) {
+    yield* rounds(topic === "all" ? topic : selected[0], direction, review, 4, limit, nextDirection);
     return;
   }
-  const selected = combinations[topic];
-  const decks = selected.map(name => ({ cards: rounds(name, direction, review, 1, limit / selected.length) }));
+  const decks = selected.map(name => ({ cards: rounds(name, direction, review, 1, limit / selected.length, nextDirection) }));
   while (true) {
     for (const deck of shuffle(decks)) {
       deck.grade = yield deck.cards.next(deck.grade).value;

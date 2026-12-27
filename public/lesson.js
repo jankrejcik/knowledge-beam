@@ -189,7 +189,30 @@ function lesson(topic, direction) {
   });
 }
 
-const topics = ["verbs", "nouns", "adjectives", "be", "present", "irregular"];
+const vocabulary = ["verbs", "nouns", "adjectives"];
+const present = ["be", "present"];
+const topics = [...vocabulary, ...present, "irregular"];
+
+// Each combination has one persistent menu value. Older single-topic preferences
+// and the original "random" mode keep their meaning.
+const combinations = {
+  tense: present,
+  wordsTense: [...vocabulary, ...present],
+  wordsIrregular: [...vocabulary, "irregular"],
+  grammar: [...present, "irregular"],
+  random: topics,
+};
+
+export function selectedTopics(topic) {
+  return topic === "all" ? vocabulary : combinations[topic] ?? [topic];
+}
+
+export function areaChoice(words, tense, irregular) {
+  if (words && tense) return irregular ? "random" : "wordsTense";
+  if (words) return irregular ? "wordsIrregular" : "all";
+  if (tense) return irregular ? "grammar" : "tense";
+  return irregular ? "irregular" : null;
+}
 
 let library;
 export function catalog() {
@@ -299,11 +322,12 @@ function* focusRound(topic, mistakes) {
 export function* practice(topic, direction, review, mistakes = [], adaptive = Boolean(review.learning)) {
   if (mistakes.length) yield* focusRound(topic, mistakes);
   const limit = adaptive ? activeLimit : 0;
-  if (topic !== "random") {
+  if (!combinations[topic]) {
     yield* rounds(topic, direction, review, 4, limit);
     return;
   }
-  const decks = topics.map(name => ({ cards: rounds(name, direction, review, 1, limit / topics.length) }));
+  const selected = combinations[topic];
+  const decks = selected.map(name => ({ cards: rounds(name, direction, review, 1, limit / selected.length) }));
   while (true) {
     for (const deck of shuffle(decks)) {
       deck.grade = yield deck.cards.next(deck.grade).value;

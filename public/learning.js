@@ -2,14 +2,31 @@ import { clampLevel } from "./curriculum.js";
 
 // Starting points within this catalogue. These are not proficiency certificates.
 export const starts = {
-  auto:   [7, "Odhadnout podle odpovědí", "Prvních 12 samostatných odpovědí pomůže odhadnout obtížnost. Pak ji ladíme pro každou oblast zvlášť."],
+  auto:   [7, "Odhadnout podle prvních odpovědí", "Stačí začít procvičovat. Prvních 12 samostatných odpovědí nám pomůže odhadnout obtížnost. Pak ji ladíme pro každou oblast zvlášť."],
   basic:  [2, "Začínám", "Začneme krátkými spojeními jako read a book a drink some water."],
   daily:  [12, "Už se domluvím", "Běžné situace jako catch the bus nebo buy a ticket."],
   harder: [21, "Chci náročnější úlohy", "Zkusíme i přesnější výrazy jako avoid a collision a request permission."],
   bronze: [4, "Wow! Bronze · 3. třída", "Třeba draw a picture, open the window a jednoduché věty s am, is, are."],
   silver: [8, "Wow! Silver · 4. třída", "Třeba finish the homework, ride a bike a tvary sloves v přítomném čase."],
   gold:   [12, "Wow! Gold · 5. třída", "Třeba borrow a pencil, catch the bus a věty s have a has."],
+  kids12: [2, "Kid’s Box 1–2", "Jednoduchá slova jako book, cat a water a krátké věty s be."],
+  kids34: [6, "Kid’s Box 3–4", "Každodenní spojení jako help a friend nebo wash your hands."],
+  kids56: [10, "Kid’s Box 5–6", "Třeba send a message, buy a ticket a tvary sloves v přítomném čase."],
+  project1: [9, "Project 1", "Třeba clean the room, ride a bike a tvary sloves be a have."],
+  project2: [13, "Project 2", "Třeba cross the street, forget the umbrella a tvary slovesa go."],
+  project3: [17, "Project 3", "Třeba explain the rules, solve a problem a tvary slovesa choose."],
 };
+
+export const startGroups = [
+  ["Podle zkušeností", ["auto", "basic", "daily", "harder"]],
+  ["Wow! English", ["bronze", "silver", "gold"]],
+  ["Kid’s Box", ["kids12", "kids34", "kids56"]],
+  ["Project", ["project1", "project2", "project3"]],
+];
+
+export function suggestIrregular(start) {
+  return start !== "auto" && starts[start][0] >= 9;
+}
 
 const intervals = [1, 1, 3, 7, 14, 30, 90];
 const blockSize = 128;

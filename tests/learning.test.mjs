@@ -1,13 +1,36 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { catalog, practice } from "../public/lesson.js";
+import { areaChoice, catalog, practice, selectedTopics } from "../public/lesson.js";
 import { activeLimit, activePool } from "../public/selection.js";
 import { createReview } from "../public/review.js";
-import { today } from "../public/learning.js";
+import { starts, startGroups, suggestIrregular, today } from "../public/learning.js";
 import { progress, recommend } from "../public/progress.js";
 
 const cards = catalog().flatMap(g => g.cards);
 const byId = id => cards.find(c => c.id === id);
+
+test("all seven area choices honour both the selection and translation direction", () => {
+  const review = createReview("guest", memory());
+  assert.equal(areaChoice(false, false, false), null);
+  for (let mask = 1; mask <= 7; mask++) {
+    const topic = areaChoice(mask & 1, mask & 2, mask & 4);
+    const expected = [...(mask & 1 ? ["verbs","nouns","adjectives"] : []),
+      ...(mask & 2 ? ["be","present"] : []), ...(mask & 4 ? ["irregular"] : [])];
+    assert.deepEqual(selectedTopics(topic), expected);
+    for (const adaptive of [true,false]) {
+      const deck = practice(topic,"cs",review,[],adaptive);
+      const drawn = Array.from({length: 36}, () => deck.next("known").value);
+      assert.ok(drawn.every(c => expected.includes(c.topic) && c.reverse !== false));
+      if (topic !== "all") assert.equal(new Set(drawn.map(c => c.topic)).size, expected.length);
+    }
+  }
+});
+
+test("every starting point is offered once, beginners opt into irregular verbs", () => {
+  assert.deepEqual(startGroups.flatMap(([,ids]) => ids).sort(), Object.keys(starts).sort());
+  for (const id of ["auto","basic","bronze","kids12"]) assert.equal(suggestIrregular(id), false);
+  for (const id of ["daily","harder","gold","project2"]) assert.equal(suggestIrregular(id), true);
+});
 function seed(t) {
   let state = 910;
   t.mock.method(Math, "random", () => (state = state * 16807 % 2147483647) / 2147483647);

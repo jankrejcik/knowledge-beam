@@ -14,7 +14,8 @@ export function progress(review) {
       if (errors) mistakes.push({ card, errors, count: grades.length });
     }
     mistakes.sort((a, b) => b.errors - a.errors || a.count - b.count || a.card.id - b.card.id);
-    return { topic, seen, size: cards.length, attempts, missed, mistakes, last: review.lastPlayed(topic) };
+    return { topic, seen, size: cards.length, attempts, missed, mistakes,
+      last: review.lastPlayed(topic), best: review.streak(topic).best };
   });
 }
 

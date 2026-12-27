@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createReview } from "./review.js";
+import { celebrationLevel, createReview } from "./review.js";
 import { catalog, practice } from "./lesson.js";
 import { createPlayers } from "./players.js";
 import { progress, recommend } from "./progress.js";
@@ -50,7 +50,8 @@ test("all permanent IDs are unique, including directions", () => {
   const store = memory();
   const review = createReview("guest", store);
   for (const card of cards) assert.ok(review.record(card, card.id % 2 ? "known" : "missed"));
-  const pages = [...store.values].filter(([key]) => !key.endsWith(":counts") && !key.includes(":last:"));
+  const pages = [...store.values].filter(([key]) => /^knowledge-beam\.english\.v2:guest:\d+$/.test(key));
+  assert.ok(pages.length);
   assert.ok(pages.every(([, value]) => value.length === 172));
   for (const card of cards) assert.equal(review.weight(card), card.id % 2 ? 0.5 : 2);
 });
@@ -75,13 +76,51 @@ test("guest inherits v1 once, keeps original totals", () => {
   assert.equal(createReview("other", store).weight(card), 1);
   review.record(card, "known");
   assert.ok(review.weight(card) < 1);
-  assert.equal(store.values.size, 4);
+  assert.equal(store.values.size, 5);
 });
 
 test("blocked storage keeps session feedback", () => {
   const review = createReview("guest", { getItem() { throw Error(); } });
   assert.equal(review.record({id: 0}, "missed"), false);
   assert.equal(review.weight({id: 0}), 2);
+  review.record({id: 0, topic: "verbs"}, "known");
+  assert.deepEqual(review.streak(), {current: 1, best: 1});
+});
+
+test("milestones include all multiples of 50 and no extra multiples of ten", () => {
+  const counts = Array.from({length: 301}, (_, i) => i);
+  assert.equal(celebrationLevel(0), 0);
+  assert.equal(celebrationLevel(1), 1);
+  assert.equal(celebrationLevel(3), 2);
+  assert.deepEqual(counts.filter(n => celebrationLevel(n) === 3), [10, 15, 20, 30, 50, 100, 150, 200, 250, 300]);
+});
+
+test("overall and topic streaks survive reload, misses, profile changes and mixed practice", () => {
+  const store = memory();
+  const verbs = { id: 0, topic: "verbs" };
+  const nouns = { id: 2, topic: "nouns" };
+  store.setItem("knowledge-beam.english.v2:guest:counts", "[30,10]");
+  const review = createReview("guest", store);
+  assert.deepEqual(review.streak(), { current: 0, best: 0 });
+  review.record(verbs, "known");
+  review.record(nouns, "known");
+  review.record(verbs, "known");
+  review.record(nouns, "missed");
+  assert.deepEqual(review.streak(), { current: 0, best: 3 });
+  const reload = createReview("guest", store);
+  reload.record(verbs, "known");
+  reload.record({ ...nouns, retry: true }, "known");
+  assert.deepEqual(reload.streak(), { current: 2, best: 3 });
+  assert.deepEqual(reload.streak("verbs"), { current: 3, best: 3 });
+  reload.record(verbs, "missed");
+  assert.deepEqual(reload.streak("verbs"), { current: 0, best: 3 });
+  assert.deepEqual(reload.streak("nouns"), { current: 1, best: 1 });
+  assert.equal(progress(reload).find(g => g.topic === "verbs").best, 3);
+  review.record(verbs, "known");
+  assert.deepEqual(reload.streak("verbs"), { current: 1, best: 3 });
+  assert.equal(reload.streak().current, 1);
+  assert.equal(createReview("other", store).streak().best, 0);
+  assert.equal(createReview("other", store).streak("verbs").best, 0);
 });
 
 test("retry crosses round boundary and does not chain", () => {

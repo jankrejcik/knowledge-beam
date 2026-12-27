@@ -30,6 +30,9 @@ function showByte(review, card) {
 
 function showStats(review, card, groups) {
   const totals = review.totals();
+  const { current, best } = review.streak();
+  $("currentStreak").textContent = current;
+  $("bestStreak").textContent = best;
   const { known, missed, retries, fixed } = review.session;
   $("totalCount").textContent = totals ? totals.known + totals.missed : "–";
   $("totalKnown").textContent = totals?.known ?? "–";
@@ -64,6 +67,7 @@ function showStats(review, card, groups) {
 
 function showMistakes(group) {
   $("category").textContent = topicName(group.topic);
+  $("categoryBest").textContent = group.best;
   $("categoryStats").textContent = `Probráno ${group.seen}/${group.size} · Chybovost ${percent(group.missed, group.attempts)}`;
   $("lastPlayed").textContent = group.last ? "Naposledy " + new Date(group.last).toLocaleDateString("cs")
     : group.seen ? "Datum posledního tréninku neznáme." : "Zatím bez tréninku.";
@@ -128,7 +132,10 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
       bar.max = group.size;
       bar.value = group.seen;
       bar.setAttribute("aria-label", "Pokrytí");
-      name.append(bar);
+      const record = document.createElement("span");
+      record.className = "topicBest";
+      record.textContent = `Nejdelší řada · ${group.best}`;
+      name.append(bar, record);
       const seen = document.createElement("span");
       seen.textContent = `${group.seen}/${group.size}`;
       const rate = document.createElement("span");

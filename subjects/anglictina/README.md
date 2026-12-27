@@ -21,6 +21,12 @@ V režimu „Dvě tlačítka“ krátce klepni na „Ukázat odpověď“ ve čt
 
 Mobilní prohlížeč může po `pointerup` nad původním tlačítkem poslat `click` už na novou volbu. Pro hodnocení dotykem či myší proto vyžadujeme `pointerdown` na stejné volbě. Ověř také ovládání klávesami Enter a mezerník.
 
+## Řady správných odpovědí
+
+„Věděl jsem“ prodlouží celkovou řadu a řadu aktuálního tématu. „Nevěděl jsem“ přeruší obě tyto řady, ostatní témata zůstanou beze změny. Platí to i pro opravy a smíšený režim. Upozornění na celkovou řadu se ukáže při 3, 10, 15, 20, 30, 50 a následně po každých 50 úspěších.
+
+Klíč `knowledge-beam.english.v2:<profil>:streaks` uchovává aktuální délku a rekord celkově i za každé téma. Při změně tématu nebo návratu do aplikace řada pokračuje. Z dřívějších souhrnů chybí pořadí odpovědí, takže se rekordy počítají až od přidání této funkce.
+
 ## Výběr tréninku
 
 - Ve 3. osobě se střídá 145 sloves včetně have/has. Běžné losování přeskočí slovesa z šesti posledních tahů, pokud má jinou možnost. Časté vzory dostanou místo průběžně i při malé váze. Plánované opravy mají přednost.

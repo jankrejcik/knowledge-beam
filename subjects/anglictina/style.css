@@ -73,8 +73,8 @@ button:hover { background: #eff7f3 }
 section { position: relative }
 #cheer { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 1 }
 #cheer[data-level] { --glow: #24cd8b70; --duration: .65s; animation: glow var(--duration) ease-out both }
-#cheer[data-level="2"] { --duration: 1s; --glow: #28c6b8bf }
-#cheer[data-level="3"] { --duration: 1.45s; --glow: #ffbe31 }
+#cheer[data-level="2"] { --duration: 2s; --glow: #28c6b8bf }
+#cheer[data-level="3"] { --duration: 2.9s; --glow: #ffbe31 }
 #cheer b { display: inline-block; transform: translateY(-45%); background: #14675e; color: white; border-radius: 24px; padding: 3px 11px; font-size: .95rem }
 #cheer[data-level="3"] b { background: #ffda64; color: #523309 }
 #cheer i { position: absolute; top: 3px; width: 7px; height: 11px; border-radius: 3px; background: #10c699; animation: spark var(--duration) ease-out both }
@@ -162,6 +162,11 @@ header label { margin-left: auto }
 .metrics, #bits, #grades { display: flex; gap: 5px; text-align: center }
 .metrics div { flex: 1; background: #729d941a; border-radius: 10px; padding: 8px 0; font-size: .78rem }
 .metrics b { display: block; font-size: 1.35rem }
+.streakStats { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 5px; text-align: center; font-size: .8rem }
+.streakStats span { padding: 8px 2px; border-radius: 10px; background: #729d941a }
+.streakStats span:last-child { background: #ffbf3033 }
+.streakStats b { margin-left: 4px; font-size: 1.1rem }
+.topicBest { display: block; font-weight: 400; font-size: .76rem; margin-top: 3px }
 #cardPrompt { font-size: 1.1rem; font-weight: 600 }
 #stats details { background: #729d941a; padding: 10px; border-radius: 12px; margin-top: 12px }
 #stats summary { cursor: pointer; font-weight: 600 }

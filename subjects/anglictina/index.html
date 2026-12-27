@@ -109,13 +109,17 @@
         </label>
         <label>Hlas čtení<select id="voice"></select></label>
       </div>
-      <button id="recommend" class="primary">Co bych měl teď trénovat?</button>
+      <button id="recommend" class="primary">Spustit doporučený trénink</button>
       <h3>Moje statistiky</h3>
     <div class="metrics">
       <div><b id="totalCount"></b>Odpovědí</div>
       <div><b id="totalKnown"></b>Věděl jsem</div>
       <div><b id="totalMissed"></b>Chyb</div>
       <div><b id="errorRate"></b>Chybovost</div>
+    </div>
+    <div class="streakStats">
+      <span>Aktuální řada <b id="currentStreak"></b></span>
+      <span>Nejdelší řada <b id="bestStreak"></b></span>
     </div>
     <h3>Pokrytí témat</h3>
     <p id="coverage"></p>
@@ -146,8 +150,9 @@
     <div id="detail" hidden>
       <h3 id="category"></h3>
       <p id="categoryStats"></p>
+      <p>Nejdelší řada v tématu <b id="categoryBest"></b></p>
       <p id="lastPlayed"></p>
-      <button id="focus" class="primary">Procvičovat, co mi nejde</button>
+      <button id="focus" class="primary">Procvičit moje chyby</button>
       <p class="note" id="focusInfo"></p>
       <h3>Nejčastější chyby</h3>
       <p class="note">Počet chyb z posledních až 7 pokusů na kartu.</p>

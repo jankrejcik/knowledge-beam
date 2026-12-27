@@ -1,5 +1,11 @@
 const pageSize = 128;
 
+export function celebrationLevel(count) {
+  if (!count) return 0;
+  if (count === 3) return 2;
+  return [10, 15, 20, 30].includes(count) || count % 50 === 0 ? 3 : 1;
+}
+
 // Zero = unseen. A leading 1 marks the start of up to seven grades,
 // newest in bit 0 (known = 1). Keep the marker when the byte fills up.
 function append(history, grade) {
@@ -30,7 +36,45 @@ export function createReview(profile = "guest", storage) {
   const activity = new Map();
   const session = { known: 0, missed: 0, retries: 0, fixed: 0 };
   const counterKey = prefix + "counts";
+  const streakKey = prefix + "streaks";
   let unsaved = false;
+  let streaks = {};
+  let pendingStreaks = false;
+
+  function readStreaks() {
+    if (pendingStreaks) return;
+    try {
+      const saved = JSON.parse((storage ?? globalThis.localStorage).getItem(streakKey));
+      if (saved && typeof saved === "object" && !Array.isArray(saved)) streaks = saved;
+    } catch { unsaved = true; }
+  }
+
+  function getStreak(topic) {
+    const { current, best } = streaks[topic] ?? {};
+    if (Number.isSafeInteger(current) && current >= 0 && Number.isSafeInteger(best) && best >= current) {
+      return { current, best };
+    }
+    return { current: 0, best: 0 };
+  }
+
+  function streak(topic = "overall") {
+    readStreaks();
+    return getStreak(topic);
+  }
+
+  function updateStreaks(topic, grade) {
+    readStreaks();
+    // In mixed practice, other topics neither extend nor break this topic's run.
+    for (const key of topic ? ["overall", topic] : ["overall"]) {
+      const previous = getStreak(key);
+      const current = grade === "known" ? previous.current + 1 : 0;
+      streaks[key] = { current, best: Math.max(previous.best, current) };
+    }
+    try {
+      (storage ?? globalThis.localStorage).setItem(streakKey, JSON.stringify(streaks));
+      pendingStreaks = false;
+    } catch { pendingStreaks = true; }
+  }
 
   function totals() {
     try {
@@ -72,6 +116,7 @@ export function createReview(profile = "guest", storage) {
   }
 
   function record(card, grade) {
+    updateStreaks(card.topic, grade);
     session[grade]++;
     if (card.retry) {
       session.retries++;
@@ -139,5 +184,6 @@ export function createReview(profile = "guest", storage) {
     return { key, offset, pageSize, stored, value, source };
   }
 
-  return { record, weight, grades, inspect, session, totals, lastPlayed, incomplete: () => unsaved || pending.size > 0 };
+  return { record, weight, grades, inspect, session, totals, lastPlayed, streak,
+    incomplete: () => unsaved || pendingStreaks || pending.size > 0 };
 }

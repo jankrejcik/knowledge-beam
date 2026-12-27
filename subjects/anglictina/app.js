@@ -1,5 +1,6 @@
 import { focusLength, practice } from "./lesson.js";
 import { createPlayers } from "./players.js";
+import { celebrationLevel } from "./review.js";
 import { setupSettings } from "./settings.js";
 
 const players = createPlayers();
@@ -10,7 +11,7 @@ const hold = $("hold");
 const synth = window.speechSynthesis;
 let deck, card, press, pressedChoice;
 let utterance, pending;
-let streak = 0, focusTurn = 0;
+let focusTurn = 0;
 const voices = () => synth?.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) || [];
 const hintThresholdMs = 450;
 const swipeDistance = 42;
@@ -197,16 +198,15 @@ function showSwipe(axis, distance) {
   return grade;
 }
 
-function celebrate(grade) {
+function celebrate(streak) {
   const cheer = $("cheer");
+  const level = celebrationLevel(streak);
+  // Keep the milestone visible even if the next correct answer comes quickly.
+  if (level === 1 && Number(cheer.dataset.level) > 1 &&
+      cheer.getAnimations().some(animation => animation.playState === "running")) return;
   cheer.replaceChildren();
   cheer.removeAttribute("data-level");
-  if (grade !== "known") {
-    streak = 0;
-    return;
-  }
-  streak++;
-  const level = streak % 10 === 0 ? 3 : streak === 3 ? 2 : 1;
+  if (!level) return;
   const badge = document.createElement("b");
   badge.textContent = level === 1 ? "✓" : `★ ${streak} v řadě!`;
   cheer.append(badge);
@@ -225,9 +225,10 @@ function celebrate(grade) {
 
 function finish(grade) {
   if (grade) {
-    const saved = players.review().record(card, grade);
+    const review = players.review();
+    const saved = review.record(card, grade);
     nextCard(grade);
-    celebrate(grade);
+    celebrate(review.streak().current);
     if (!saved) $("status").textContent = "Prohlížeč neuložil hodnocení.";
     return;
   }
@@ -300,7 +301,6 @@ window.addEventListener("blur", cancelPress);
 window.addEventListener("pagehide", () => { cancelPress(); stopAudio(); });
 function restart(mistakes = []) {
   focusTurn = 0;
-  streak = 0;
   $("cheer").replaceChildren();
   $("cheer").removeAttribute("data-level");
   $("training").hidden = true;

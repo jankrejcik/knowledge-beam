@@ -8,7 +8,7 @@ const buttons = () => players.current().mode === "buttons";
 const $ = id => document.getElementById(id);
 const hold = $("hold");
 const synth = window.speechSynthesis;
-let deck, card, press;
+let deck, card, press, pressedChoice;
 let utterance, pending;
 let streak = 0, focusTurn = 0;
 const voices = () => synth?.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) || [];
@@ -80,6 +80,7 @@ function resetPress(instant = false) {
 }
 
 function syncMode() {
+  pressedChoice = null;
   showHint(false);
   const revealed = !$("answer").hidden;
   hold.hidden = buttons() && revealed;
@@ -250,10 +251,18 @@ function cancelPress() {
 }
 
 for (const grade of ["missed", "known"]) {
-  $(grade).onclick = event => {
-    if ($("choices").hidden) return;
+  const choice = $(grade);
+  choice.onpointerdown = event => {
+    if (event.isPrimary && event.button === 0) pressedChoice = choice;
+  };
+  choice.onpointercancel = () => { pressedChoice = null; };
+  choice.onclick = event => {
+    // A touch on #hold can generate a click on its replacement after pointerup.
+    // Keyboard and assistive clicks have no preceding pointer press.
+    const pointer = event.detail > 0 || Boolean(event.pointerType);
+    if ($("choices").hidden || (pointer && pressedChoice !== choice)) return;
     finish(grade);
-    if (!event.detail) hold.focus({ preventScroll: true });
+    if (!pointer) hold.focus({ preventScroll: true });
   };
 }
 

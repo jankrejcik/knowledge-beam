@@ -15,6 +15,12 @@ Hráč se hodnotí sám. Doprava znamená „věděl jsem“, nahoru „nevědě
 
 Slovíčka mají samostatnou historii pro každý směr i pro různé cíle ve stejné frázi. „Všechna slovíčka“ a „Náhodně“ sdílejí výsledky s jednotlivými tématy. Ve střídavém režimu dostane každá položka před losováním jeden směr, ve skupinách po pěti se přidělují tři překlady do AJ a dva do ČJ. Po seřazení a opravách může být poměr v krátké sérii jiný. Gramatika a nepravidelná slovesa směr nemají.
 
+### Kontrola dvou tlačítek na dotykovém displeji
+
+V režimu „Dvě tlačítka“ krátce klepni na „Ukázat odpověď“ ve čtvrtině šířky a při dalším pokusu ve třech čtvrtinách. Střed leží v mezeře mezi volbami a sám chybu neodhalí. Pokaždé musí zůstat stejná otázka s řešením a oběma volbami. Počet hodnocení se musí zvýšit přesně o jedno až po druhém klepnutí. Zkus i volbu na opačné straně.
+
+Mobilní prohlížeč může po `pointerup` nad původním tlačítkem poslat `click` už na novou volbu. Pro hodnocení dotykem či myší proto vyžadujeme `pointerdown` na stejné volbě. Ověř také ovládání klávesami Enter a mezerník.
+
 ## Výběr tréninku
 
 - Ve 3. osobě se střídá 145 sloves včetně have/has. Běžné losování přeskočí slovesa z šesti posledních tahů, pokud má jinou možnost. Časté vzory dostanou místo průběžně i při malé váze. Plánované opravy mají přednost.

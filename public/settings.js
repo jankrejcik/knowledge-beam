@@ -1,20 +1,19 @@
 import { progress, recommend } from "./progress.js";
-import { focusLength } from "./lesson.js";
-import { starts, today } from "./learning.js";
+import { areaChoice, focusLength, selectedTopics } from "./lesson.js";
+import { starts, startGroups, suggestIrregular, today } from "./learning.js";
 
 const $ = id => document.getElementById(id);
 const topicName = topic => $("topic").querySelector(`option[value="${topic}"]`).textContent.split(" · ")[0];
 
 function offerStarts(select, hint) {
-  for (const [label, ids] of [["Podle zkušeností", ["auto", "basic", "daily", "harder"]],
-    ["Podle učebnice · orientačně", ["bronze", "silver", "gold"]]]) {
+  for (const [label, ids] of startGroups) {
     const group = document.createElement("optgroup");
     group.label = label;
     for (const id of ids) group.append(new Option(starts[id][1], id));
     select.append(group);
   }
   const describe = () => {
-    const book = ["bronze", "silver", "gold"].includes(select.value);
+    const book = !startGroups[0][1].includes(select.value);
     hint.textContent = starts[select.value][2] + (book ? " Učebnice jen napoví, kde začít. Můžeš procvičovat cokoli." : "");
   };
   select.addEventListener("change", describe);
@@ -123,32 +122,85 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
   const intro = $("intro");
   const firstHint = offerStarts($("firstLevel"), $("firstHint"));
   const startHint = offerStarts($("startLevel"), $("startHint"));
-  let groups, adding, scroll, selected;
+  let groups, adding, scroll, selected, recommendation;
+  let firstVisit, initialTopic, initialAreas, manualIrregular;
+  const areas = () => areaChoice($("useWords").checked, $("useTense").checked, $("useIrregular").checked);
+
+  function updateStart() {
+    const invalid = !areas();
+    $("areaError").hidden = !invalid;
+    const reset = !firstVisit && $("firstLevel").value !== players.review().learning.start();
+    $("resetNote").hidden = !reset;
+    $("beginPractice").disabled = invalid;
+    $("beginPractice").textContent = firstVisit ? "Začít procvičovat" :
+      reset || areas() !== initialAreas ? "Použít výběr" : "Zpět do nastavení";
+  }
+  $("areas").onchange = event => {
+    if (event.target === $("useIrregular")) manualIrregular = true;
+    updateStart();
+  };
+  $("firstLevel").onchange = () => {
+    if (firstVisit && !manualIrregular) $("useIrregular").checked = suggestIrregular($("firstLevel").value);
+    updateStart();
+  };
+
+  function step(second) {
+    $("introGuide").hidden = second;
+    $("introStart").hidden = $("prevStep").hidden = !second;
+    $("stepCount").textContent = second ? "2 ze 2" : "1 ze 2";
+    $("introTitle").textContent = second ? "Kde začneme?" : "Jak na to";
+    if (second) updateStart();
+    else {
+      $("beginPractice").textContent = "Pokračovat →";
+      $("beginPractice").disabled = false;
+    }
+    $("introTitle").focus({preventScroll: true});
+    $("introTitle").parentElement.scrollTop = 0;
+  }
 
   function showIntro(first) {
-    $("introStart").hidden = !first;
-    $("skipIntro").hidden = !first;
-    $("beginPractice").textContent = first ? "Začít procvičovat →" : "Zpět do nastavení";
+    firstVisit = first;
+    manualIrregular = false;
+    $("closeHelp").hidden = first;
     $("firstLevel").value = players.review().learning.start();
+    initialTopic = $("topic").value;
+    const topics = selectedTopics(initialTopic);
+    $("useWords").checked = first || topics.some(t => ["nouns", "verbs", "adjectives"].includes(t));
+    $("useTense").checked = first || topics.includes("be") || topics.includes("present");
+    $("useIrregular").checked = first ? suggestIrregular($("firstLevel").value) : topics.includes("irregular");
+    initialAreas = areas();
     firstHint();
     $("introGesture").textContent = players.current().mode === "buttons"
       ? "Po puštění vyber „Věděl jsem“ nebo „Nevěděl jsem“."
       : "Po zobrazení šipek táhni doprava (věděl jsem) nebo nahoru (nevěděl jsem).";
     intro.showModal();
-    intro.scrollTop = 0;
+    step(false);
   }
-  function finishIntro(accept) {
+  $("prevStep").onclick = () => step(false);
+  $("closeHelp").onclick = () => intro.close();
+  $("beginPractice").onclick = () => {
+    if ($("introStart").hidden) return step(true);
+    if (!areas()) return;
+    const changedLevel = $("firstLevel").value !== players.review().learning.start();
+    const changedAreas = areas() !== initialAreas;
     intro.close();
-    if ($("introStart").hidden) return;
-    if (accept) players.review().learning.setStart($("firstLevel").value);
-    players.configure({ introSeen: true });
-    restart();
-  }
-  $("skipIntro").onclick = () => finishIntro(false);
-  $("beginPractice").onclick = () => finishIntro(true);
+    if (!firstVisit && !changedAreas && !changedLevel) return;
+    if (changedLevel) players.review().learning.setStart($("firstLevel").value);
+    const topic = !firstVisit && !changedAreas ? initialTopic : areas();
+    players.configure({ introSeen: true, topic, firstTip: true });
+    if (dialog.open) dialog.close();
+    switchPlayer();
+  };
   intro.oncancel = event => {
-    event.preventDefault();
-    finishIntro(false);
+    if (!$("introStart").hidden) {
+      event.preventDefault();
+      step(false);
+    } else if (firstVisit) {
+      event.preventDefault();
+      intro.close();
+      players.configure({ introSeen: true, topic: "wordsTense", firstTip: true });
+      switchPlayer();
+    }
   };
   $("help").onclick = () => showIntro(false);
 
@@ -159,6 +211,7 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
     $("adaptiveOptions").hidden = $("pace").value === "full";
     $("fullHint").hidden = !$("adaptiveOptions").hidden;
     $("startLevel").value = learning.start();
+    $("levelChange").hidden = true;
     startHint();
     $("levelStatus").textContent = learning.placing()
       ? `Úvodní odhad · ${12 - learning.remaining()} z 12 odpovědí`
@@ -170,6 +223,10 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
     overview();
   };
   $("startLevel").onchange = () => {
+    $("levelChange").hidden = $("startLevel").value === players.review().learning.start();
+  };
+  $("cancelLevel").onclick = showLevel;
+  $("applyLevel").onclick = () => {
     players.review().learning.setStart($("startLevel").value);
     restart();
     overview();
@@ -177,7 +234,7 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
 
   function notice() {
     $("localNotice").textContent = players.saved() && !players.review().incomplete()
-      ? "Účty a výsledky jsou uložené v tomto prohlížeči."
+      ? "Každý uživatel má vlastní výsledky a nastavení v tomto prohlížeči."
       : "Některé změny zůstávají jen v paměti. Zkontroluj úložiště prohlížeče.";
   }
 
@@ -229,6 +286,9 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
     updateVoices();
     notice();
     groups = progress(players.review());
+    const allowed = selectedTopics($("topic").value);
+    recommendation = recommend(groups.filter(g => allowed.includes(g.topic)));
+    $("recommendInfo").textContent = `${topicName(recommendation.group.topic)} · ${recommendation.reason}. Procvičuj, jak dlouho chceš.`;
     const card = getCard();
     showStats(players.review(), card, groups);
     $("topicStats").replaceChildren(...groups.map(group => {
@@ -279,7 +339,7 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
     selected.focus({ preventScroll: true });
   };
   $("recommend").onclick = () => {
-    const { group, reason } = recommend(groups);
+    const { group, reason } = recommendation;
     start(group, reason);
   };
   $("openStats").onclick = () => {
@@ -292,7 +352,7 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
   function edit(add) {
     adding = add;
     $("editPlayer").hidden = false;
-    $("nameLabel").textContent = add ? "Jméno nového hráče" : "Nové jméno";
+    $("nameLabel").textContent = add ? "Jméno nového uživatele" : "Nové jméno";
     $("playerName").value = add ? "" : players.current().name;
     $("nameError").textContent = "";
     $("playerName").focus();

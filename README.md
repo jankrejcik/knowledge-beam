@@ -10,18 +10,23 @@ Z kořene projektu spusť `python start_server.py` a otevři [Angličtinu](http:
 
 ## Výchozí obtížnost
 
-Při prvním spuštění si vyber, kde chceš začít. Úvod lze přeskočit a znovu otevřít v nastavení přes „Jak na to“. Profil s uloženým počítadlem odpovědí rovnou pokračuje v procvičování. Volba oblasti a směru překladu se pamatuje pro každého hráče zvlášť.
+Úvod má dvě obrazovky. První vysvětluje ovládání, na druhé si vybereš obtížnost a jednu nebo více oblastí. Průvodce znovu otevřeš v nastavení přes „Jak na to“. Profil s uloženým počítadlem odpovědí rovnou pokračuje v procvičování. Volba oblastí a směru překladu se pamatuje pro každého uživatele zvlášť.
 
-- „Odhadnout podle odpovědí“ upravuje společný výchozí odhad podle prvních 12 samostatných hodnocení. Krátká oprava, trénink chyb ani opakovaný úspěch před termínem odhad nenavyšují. Pak se odděleně ladí devět oblastí včetně obou směrů u každého slovního druhu.
+Slovní zásoba zahrnuje tři slovní druhy. Přítomný čas procvičuje sloveso be i tvary ostatních sloves. Nepravidelná slovesa jsou samostatná volba. Všech sedm kombinací najdeš také v nabídce „Co procvičíme?“. Při automatickém odhadu a u lehčích variant jsou předem zaškrtnuté slovíčka a přítomný čas. Výslovnou volbu nepravidelných sloves průvodce zachová i při změně učebnice.
+
+- „Odhadnout podle prvních odpovědí“ upravuje společný výchozí odhad podle prvních 12 samostatných hodnocení. Krátká oprava, trénink chyb ani opakovaný úspěch před termínem odhad nenavyšují. Pak se odděleně ladí devět oblastí včetně obou směrů u každého slovního druhu.
 - Začínám, Už se domluvím a Chci náročnější úlohy nastaví výchozí hodnotu 2, 12 nebo 21 na interní škále 1–30.
 - Orientační volby podle učebnic vycházejí ze zařazení vydavatele pro [Bronze](https://www.wowenglish.com/wow-metodika/bronze-book/), [Silver](https://www.wowenglish.com/clanky/detail-rada-wow-new-edition-pokracuje-52/) a [Gold](https://www.wowenglish.com/clanky/detail-rada-wow-new-edition-pro-3-5-tridy-je-kompletni-59/). Start 4, 8 nebo 12 a příklady ze zdejšího slovníku jsou vlastní odhady. Nezaručují shodu s obsahem konkrétních lekcí. Žádná volba nezamkne obsah.
-- Změna výchozí obtížnosti nastaví odhady znovu a ponechá známky, řady a termíny. „Projít celý balíček“ vypne adaptivní řazení, přitom dál zaznamenává výsledky.
+- Další možnosti vycházejí z řad [Kid’s Box](https://www.cambridge.org/elt/kidsbox/levels.asp) a [Project](https://www.venturesbooks.cz/eshop/9780194365321-project-3-student-s-book-22970). Kid’s Box 1–2, 3–4 a 5–6 navrhují start 2, 6 a 10. Project 1, 2 a 3 navrhují start 9, 13 a 17. Jde o naše orientační odhady.
+- Výchozí obtížnost se v nastavení změní až po potvrzení „Použít nový odhad“. Známky, řady a termíny zůstanou. „Projít celý balíček“ vypne adaptivní řazení, přitom dál zaznamenává výsledky.
 
 ## Hlas čtení
 
 V nastavení otevři „Hlas čtení“. Po výběru hlasu nebo zavření nabídky bez změny uslyšíš jednou „English is cool“. Ukázka funguje i s vypnutým automatickým čtením. Volba „Automaticky“ upřednostní britskou angličtinu, potom první dostupný anglický hlas. Každý hráč má vlastní volbu.
 
 ## Co zažije hráč
+
+U první otázky se nad tlačítkem ukáže nápověda pro aktuální ovládání. Zmizí při zavření křížkem nebo po odkrytí odpovědi. Samotné zavření nepřidá známku.
 
 Při tažení prstem nebo myší se odpověď odkryje hned. První sekundu tlačítko ukazuje „Zkontroluj odpověď“ a pohyb se nepočítá. Jakmile se objeví šipky, můžeš táhnout ze současné polohy nebo se tlačítka dotknout znovu. Prodleva platí jen jednou na kartu. Klávesnice a režim se dvěma tlačítky zůstávají bez prodlevy.
 
@@ -31,12 +36,12 @@ Hráč se hodnotí sám. Doprava znamená „věděl jsem“, nahoru „nevědě
 |---|---|
 | Nová karta | Má základní váhu 1. |
 | Chyba v běžném režimu | Stejná karta včetně směru se vrátí po čtyřech dalších kartách, i přes konec balíčku. |
-| Chyba v „Náhodně · vše“ | Každá šestice obsahuje po jedné kartě z každého tématu. Chyba z šestice 1 se vrátí v šestici 3. Mezitím přijde jedna jiná karta téhož tématu. |
+| Chyba v kombinaci oblastí nebo v celém přítomném čase | Každé kolo obsahuje jednu kartu z každé zahrnuté kategorie. Chyba z prvního kola se vrátí ve třetím. Mezitím přijde jedna jiná karta téže kategorie. |
 | Chyba při opravném pokusu | Započítá se do historie. Další okamžitý opravný pokus nevytvoří, aby hráč postupoval i při sérii chyb. |
 | Celý balíček | Slabší karty mají vyšší šanci přijít dříve. V základním průchodu přijde každá položka jednou, opravy jsou navíc. |
 | Změna tématu, směru nebo obnovení stránky | Zahodí rozpracované pořadí a čekající opravy. Nové pořadí vychází z uložené historie. |
 
-Slovíčka mají samostatnou historii pro každý směr i pro různé cíle ve stejné frázi. „Všechna slovíčka“ a „Náhodně“ sdílejí výsledky s jednotlivými tématy. Ve střídavém režimu dostane každá položka před losováním jeden směr, ve skupinách po pěti se přidělují tři překlady do AJ a dva do ČJ. Po seřazení a opravách může být poměr v krátké sérii jiný. Gramatika a nepravidelná slovesa směr nemají.
+Slovíčka mají samostatnou historii pro každý směr i pro různé cíle ve stejné frázi. Kombinace sdílejí výsledky s jednotlivými kategoriemi. „Střídat 3:2“ přiděluje ve skupinách po pěti tři překlady do AJ a dva do ČJ. Po seřazení a opravách může být poměr v krátké sérii jiný. Gramatika a nepravidelná slovesa směr nemají.
 
 ### Kontrola dvou tlačítek na dotykovém displeji
 
@@ -53,7 +58,7 @@ Klíč `knowledge-beam.english.v2:<profil>:streaks` uchovává aktuální délku
 ## Výběr tréninku
 
 - Ve 3. osobě se střídá 145 sloves včetně have/has. Běžné losování přeskočí slovesa z šesti posledních tahů, pokud má jinou možnost. Časté vzory dostanou místo průběžně i při malé váze. Plánované opravy mají přednost.
-- Doporučení v nastavení upřednostní oblast s nejvíce dovednostmi k opakování, pak dosud nezkoušené téma, pak téma bez data nebo s pauzou aspoň týden a pak nejvyšší chybovost. Při nulové chybovosti rozhoduje nejstarší trénink.
+- Doporučení v nastavení vybírá mezi právě zvolenými kategoriemi. Upřednostní kategorii s nejvíce dovednostmi k opakování, pak dosud nezkoušenou, pak kategorii bez data nebo s pauzou aspoň týden a pak nejvyšší chybovost. Při nulové chybovosti rozhoduje nejstarší trénink. Tlačítko „Zpět k procvičování“ obnoví uloženou oblast a směr.
 - Detail tématu řadí karty podle počtu chyb v uchované historii. Při shodě rozhoduje vyšší podíl chyb. Cílené kolo vybírá z prvních deseti položek v původním směru. Mezi stejnými otázkami jsou tři další tahy. Každý čtvrtý tah doplňuje jiná karta tématu. Po dvanácti hodnoceních pokračuje běžný režim.
 - U sloves get, learn a shine se po odkrytí ukáže poznámka k variantám. Podklady uvádí [Cambridge Grammar](https://dictionary.cambridge.org/grammar/british-grammar/british-english) a [heslo shine](https://dictionary.cambridge.org/dictionary/english/shine).
 

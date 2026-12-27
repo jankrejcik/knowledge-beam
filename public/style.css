@@ -11,6 +11,12 @@ h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 0 0 24px }
 small { font: bold .95rem "Segoe UI", sans-serif; background: #dcece3; border-radius: 12px; padding: 3px 9px }
 .settings { margin-bottom: 20px; font-size: .88rem; font-weight: 600 }
 .settings label { flex: 1; min-width: 0 }
+#directionLabel { flex: 0 0 clamp(98px, 30vw, 190px) }
+@media (max-width: 425px) {
+  #directionLabel span { display: none }
+  #directionLabel { flex-basis: 30% }
+  .settings select { font-size: clamp(.8rem, 3.88vw, .94rem); padding-inline: 3px }
+}
 select, button { background: white; border: 1px solid #bdceca; color: inherit; border-radius: 12px; padding: 12px 18px; font: 600 1rem "Segoe UI", sans-serif }
 select { display: block; width: 100%; margin-top: 6px; padding: 11px 8px; font-weight: 400 }
 section { background: #fff; padding: 16px; text-align: center; border: 1px solid #dfe4da; border-radius: 26px; box-shadow: 0 14px 36px #21382209 }
@@ -220,19 +226,42 @@ dialog h2 { font-size: 1.65rem; margin: 0 }
 }
 
 /* First visit and the optional guide in settings */
-#intro { width: min(94vw, 494px); padding: clamp(16px, 4vw, 30px); line-height: 1.45; box-shadow: 0 18px 70px #112c2938 }
+#intro { width: min(94vw, 508px); padding: clamp(16px, 4vw, 26px); line-height: 1.45; box-shadow: 0 18px 70px #112c2938; max-height: 94dvh }
+#intro[open] { display: flex; flex-direction: column }
+.introBody { overflow-y: auto; overscroll-behavior: contain; padding: 0 5px 5px; margin-inline: -5px }
+#introTitle:focus { outline: none }
+#stepCount { margin-left: auto; color: inherit; background: #729d941f; padding: 4px 10px; font-size: .82rem; border-radius: 20px; font-weight: 600 }
+#intro #closeHelp { padding: 0; width: 34px; min-height: 34px; font-size: 1.25rem; border: 0 }
+#introGuide > p + p { margin: 12px 0 }
 .introHead, .learnHead { display: flex; gap: 10px; align-items: center }
 .introHead strong { font: 700 1.08rem Georgia, serif }
-#intro #skipIntro, #stats #help { margin-left: auto; font-size: .86rem; padding: 6px; border: 0; min-height: 40px; text-decoration: underline; text-underline-offset: .2em }
+#stats #help { margin-left: auto; font-size: .86rem; padding: 6px; border: 0; min-height: 40px; text-decoration: underline; text-underline-offset: .2em }
 #intro h2 { font-size: 2rem; margin: 18px 0 12px }
 #intro ol { counter-reset: step; list-style: none; padding: 0; margin: 0 }
 #intro li { position: relative; padding-left: 38px; margin-bottom: 13px }
 #intro li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: -1px; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: #14675e; color: #fff1b7; font-weight: 700 }
 #intro .guide { font-size: .87rem; background: #719f931c; border-radius: 12px; padding: 10px 12px }
-#introStart { margin-top: 17px }
 #intro label, #stats label[for] { display: block; font-weight: 600 }
-.introFoot { position: sticky; bottom: -1px; background: inherit; margin-top: 6px; padding-top: 10px }
-#intro #beginPractice { width: 100%; font-size: 1rem }
+.introFoot { display: flex; gap: 8px; padding-top: 12px }
+#intro #beginPractice { flex: 1; font-size: 1rem }
+#beginPractice:disabled { background: #617774; cursor: default }
+#areas { border: 0; margin: 16px 0 12px; padding: 0; min-width: 0 }
+#areas legend { padding: 0; font-weight: 600 }
+#intro #areas label { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 11px; border: 1px solid #819a9666; margin-top: 6px; cursor: pointer }
+#areas label:has(:checked) { background: #37c59514; border-color: #198575ab }
+#areas input { width: 19px; height: 19px; margin: 0; flex-shrink: 0 }
+#areas small { display: block; padding: 0; margin-top: 1px; background: transparent; color: inherit; font: 400 .82rem/1.35 "Segoe UI", sans-serif; opacity: .84 }
+#areaError, #resetNote, #levelChange { border-left: 4px solid #d99027; padding: 5px 9px; margin-block: 9px; background: #ffbf301c; font-size: .85rem }
+#stats #levelChange p { margin-top: 0 }
+#firstTip { position: relative; margin: auto auto 0; max-width: 440px; border-radius: 14px; padding: 10px 14px; background: #ffedba; color: #382600; font-size: .9rem; line-height: 1.35; text-align: left; box-shadow: 0 4px 12px #0001 }
+#firstTip::after { content: ""; position: absolute; top: 100%; left: calc(50% - 9px); border: 9px solid transparent; border-top-color: #ffedba }
+#firstTip p + p { margin-top: 5px }
+#tipAction { padding-right: 22px; font-weight: 600 }
+#dismissTip { position: absolute; top: 2px; right: 2px; min-height: 34px; width: 34px; padding: 0; border: 0; font-size: 1.2rem; background: transparent; color: inherit }
+.display:has(#firstTip:not([hidden])) { padding-bottom: 13px; gap: 7px }
+.display:has(#firstTip:not([hidden])) #display { flex-shrink: 0 }
+.display:has(#firstTip:not([hidden])) #prompt { font-size: clamp(1.4rem, 5vw, 2.4rem); margin-block: 3px }
+.display:has(#firstTip:not([hidden])) .row { margin-top: 0 }
 #stats .levelHint, .levelHint { font-size: .85rem; margin: 6px 0 0; line-height: 1.4 }
 .learnHead { margin: 15px 0 4px; padding-top: 8px; border-top: 1px solid #819a9655 }
 #stats .learnHead h3 { margin: 0 }
@@ -244,11 +273,22 @@ dialog h2 { font-size: 1.65rem; margin: 0 }
 .learningStats span:last-child { background: #ffbf3033 }
 .learningStats b { display: block; font-size: 1.35rem }
 @media (max-width: 380px), (max-height: 650px) {
-  #intro { font-size: .875rem; padding: 14px; line-height: 1.35; scroll-padding-bottom: 65px }
-  #introStart { margin-top: 9px }
+  #intro { font-size: .875rem; padding: 14px; line-height: 1.35 }
+  #intro #beginPractice { font-size: .91rem }
+  #intro #firstLevel, #stats #startLevel { font-size: .86rem }
+  .introHead { gap: 6px }
+  .introHead strong { font-size: .96rem }
+  #stepCount { padding: 4px 7px }
+  #firstTip { font-size: .81rem; padding: 7px 10px; line-height: 1.26 }
+  #firstTip p + p { margin-top: 3px }
   #intro .guide { padding: 7px 10px }
   #intro h2 { font-size: 1.5rem; margin: 8px 0 }
   #intro li { margin-bottom: 9px; padding-left: 32px }
   #intro li::before { width: 24px; height: 24px }
   #intro .guide, .levelHint { font-size: .81rem }
+}
+@media (max-height: 730px) {
+  .display:has(#firstTip:not([hidden])) { height: auto; min-height: clamp(240px, calc(100svh - 313px), 332px) }
+  .display:has(#firstTip:not([hidden])) #prompt { font-size: 1.28rem }
+  .display:has(#firstTip:not([hidden])) #task { font-size: .9rem }
 }

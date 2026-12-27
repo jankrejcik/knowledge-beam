@@ -1,4 +1,4 @@
-import { focusLength, practice } from "./lesson.js";
+import { focusLength, practice, selectedTopics } from "./lesson.js";
 import { createPlayers } from "./players.js";
 import { celebrationLevel } from "./review.js";
 import { setupSettings } from "./settings.js";
@@ -67,6 +67,34 @@ function showHint(visible) {
   $("hint").hidden = !visible;
 }
 
+function firstTip() {
+  const visible = players.current().firstTip && $("answer").hidden;
+  $("firstTip").hidden = !visible;
+  hold.removeAttribute("aria-describedby");
+  if (!visible) return;
+  $("tipAction").textContent = buttons()
+    ? "Stiskni tlačítko a pusť ho. Pak vyber „Věděl jsem“ nebo „Nevěděl jsem“."
+    : "Drž tlačítko. Po sekundě táhni → věděl jsem, ↑ nevěděl jsem. Pak pusť.";
+  $("tipMode").textContent = buttons()
+    ? "Tažení zapneš vpravo nahoře v nastavení → Ovládání."
+    : "Dvě tlačítka zapneš vpravo nahoře v nastavení → Ovládání.";
+  hold.setAttribute("aria-describedby", "firstTip");
+}
+
+function dismissTip() {
+  if ($("firstTip").hidden) return;
+  // Keep the pad under the pointer if the tip made a short display taller.
+  const display = $("firstTip").parentElement;
+  display.style.minHeight = display.offsetHeight + "px";
+  $("firstTip").hidden = true;
+  hold.removeAttribute("aria-describedby");
+  players.configure({ firstTip: false });
+}
+$("dismissTip").onclick = () => {
+  dismissTip();
+  hold.focus({ preventScroll: true });
+};
+
 function resetPress(instant = false) {
   press = null;
   if (instant) {
@@ -90,9 +118,11 @@ function syncMode() {
   hold.hidden = buttons() && revealed;
   $("choices").hidden = !hold.hidden;
   $("action").textContent = buttons() ? "Ukázat odpověď" : revealed ? swipeLabel() : "Podrž pro odpověď";
+  firstTip();
 }
 
 function nextCard(grade) {
+  $("firstTip").parentElement.style.removeProperty("min-height");
   clearTimeout(swipeTimer);
   swipeTimer = null;
   resetPress(true);
@@ -165,6 +195,7 @@ window.addEventListener("resize", fitAnswer);
 
 function reveal() {
   if (!$("answer").hidden) return;
+  dismissTip();
   $("answer").hidden = false;
   $("controls").hidden = false;
   if (!buttons() && typeof press.source === "number") {
@@ -327,14 +358,14 @@ function restart(mistakes = []) {
   $("cheer").removeAttribute("data-level");
   $("training").hidden = true;
   deck = practice($("topic").value, $("direction").value, players.review(), mistakes, players.current().pace !== "full");
-  $("directionLabel").hidden = ["be", "present", "irregular"].includes($("topic").value);
+  $("directionLabel").hidden = !selectedTopics($("topic").value).some(t => ["verbs","nouns","adjectives"].includes(t));
   nextCard();
 }
 $("topic").onchange = $("direction").onchange = () => {
   players.configure({ topic: $("topic").value, direction: $("direction").value });
   restart();
 };
-$("endTraining").onclick = () => restart();
+$("endTraining").onclick = switchPlayer;
 function replay(rate) {
   if ($("answer").hidden) speak(sentence(card.promptSpeech), rate);
   else playAnswer(rate);
@@ -351,7 +382,7 @@ function switchPlayer() {
   $("auto").checked = current.auto ?? true;
   for (const id of ["topic", "direction"]) {
     $(id).value = current[id] ?? "";
-    if ($(id).selectedIndex < 0) $(id).selectedIndex = 0;
+    if ($(id).selectedIndex < 0) $(id).value = id === "topic" ? "all" : "mix";
   }
   if (!welcome()) restart();
 }

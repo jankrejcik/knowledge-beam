@@ -28,31 +28,37 @@
     <div class="settings">
       <label>Co procvičíme?
         <select id="topic">
-          <optgroup label="Slovíčka">
+          <optgroup label="Kombinace oblastí">
+            <option value="random">Kombinace všeho</option>
+            <option value="wordsTense">Slovíčka + přítomný čas</option>
+            <option value="wordsIrregular">Slova + nepravidelná slovesa</option>
+            <option value="grammar">Přítomný čas + nepravidelná slovesa</option>
+          </optgroup>
+          <optgroup label="Slovní zásoba">
             <option value="all">Všechna slovíčka</option>
             <option value="nouns">Podstatná jména</option>
             <option value="verbs">Slovesa</option>
             <option value="adjectives">Přídavná jména</option>
           </optgroup>
           <optgroup label="Přítomný čas">
+            <option value="tense">Celý přítomný čas</option>
             <option value="be">Be · am, is, are</option>
-            <option value="present">3. osoba · plays, has</option>
+            <option value="present">Tvary sloves · play, plays, have, has</option>
           </optgroup>
           <optgroup label="Past &amp; Present Perfect">
             <option value="irregular">Nepravidelná slovesa</option>
           </optgroup>
-          <option value="random">Náhodně · vše</option>
         </select>
       </label>
-      <label id="directionLabel">Směr překladu
+      <label id="directionLabel">Směr<span> překladu</span>
         <select id="direction">
-          <option value="mix">Střídat · více do AJ</option>
-          <option value="en">Čeština → angličtina</option>
-          <option value="cs">Angličtina → čeština</option>
+          <option value="mix" title="Tři překlady do angličtiny a dva do češtiny">Střídat 3:2</option>
+          <option value="en">ČJ → AJ</option>
+          <option value="cs">AJ → ČJ</option>
         </select>
       </label>
     </div>
-    <div id="training" hidden><span id="trainingText"></span><button id="endTraining">Ukončit</button></div>
+    <div id="training" hidden><span id="trainingText"></span><button id="endTraining">Zpět k procvičování</button></div>
     <section>
       <div id="cheer" aria-live="polite"></div>
       <div class="display" aria-live="polite">
@@ -71,6 +77,12 @@
           <button id="slow">Pomalu</button>
         </div>
         <p id="hint" role="status" hidden>Táhni po tlačítku a pusť</p>
+        <aside id="firstTip" hidden aria-label="Jak hodnotit odpověď">
+          <button type="button" id="dismissTip" aria-label="Zavřít nápovědu">×</button>
+          <p id="tipAction"></p>
+          <p>Podle odpovědí se mění obtížnost. Po „Nevěděl jsem“ se úloha brzy vrátí.</p>
+          <p id="tipMode"></p>
+        </aside>
       </div>
       <button id="hold" class="primary">
         <span id="action">Podrž pro odpověď</span>
@@ -88,30 +100,49 @@
         <path d="M10 23v3m7-10v16m7-23v30m7-19v8m7-5v3" stroke="#fff1b7" stroke-width="3.5" stroke-linecap="round"/>
       </svg>
       <strong>Angličtina 2.0</strong>
-      <button id="skipIntro">Přeskočit</button>
+      <span id="stepCount">1 ze 2</span>
+      <button id="closeHelp" hidden aria-label="Zavřít průvodce">×</button>
     </div>
-    <h2 id="introTitle">Jak na to</h2>
-    <ol>
-      <li><b>Řekni si odpověď.</b> Přelož slovo nebo doplň větu. Zkus to nahlas nebo šeptem.</li>
-      <li><b>Stiskni spodní tlačítko.</b> Poslechni si výslovnost a porovnej řešení.</li>
-      <li><b>Jak to šlo?</b> <span id="introGesture"></span> Obtížnost se ti přizpůsobí a chyby si brzy zopakuješ.</li>
-    </ol>
-    <p class="guide">Nahoře zvol oblast nebo mix všeho. Vpravo v nastavení najdeš jméno, hlas a výsledky.</p>
-    <div id="introStart">
-      <label for="firstLevel">Kde začneme?</label>
+    <div class="introBody">
+    <h2 id="introTitle" tabindex="-1">Jak na to</h2>
+    <div id="introGuide">
+      <p class="guide"><b>Bez registrace.</b> Profil, nastavení i výsledky si pamatuje jen tvůj prohlížeč. Na náš server je neposíláme.</p>
+      <p>Procvičíš si <b>slovní zásobu</b>, <b>přítomný čas</b> i <b>nepravidelná slovesa</b>. Oblasti můžeš kombinovat.</p>
+      <ol>
+        <li><b>Řekni si odpověď.</b> Přelož zvýrazněné slovo nebo doplň správný tvar slovesa. Zkus si odpověď říct nahlas, klidně jen šeptem. Je na tobě, jestli budeš chtít přeložit i zbytek věty.</li>
+        <li><b>Stiskni spodní tlačítko.</b> Porovnej svou odpověď s řešením a poslechni si výslovnost.</li>
+        <li><b>Jak to šlo?</b> <span id="introGesture"></span></li>
+      </ol>
+      <p>Buď k sobě upřímný. <b>Není to soutěž.</b> Podle odpovědí upravíme obtížnost a chyby si brzy zopakuješ.</p>
+    </div>
+    <div id="introStart" hidden>
+      <label for="firstLevel">Výchozí obtížnost</label>
       <select id="firstLevel" aria-describedby="firstHint"></select>
       <p class="levelHint" id="firstHint"></p>
+      <p id="resetNote" hidden>Změnou obtížnosti nastavíš nový odhad pro všechny oblasti. Výsledky i termíny opakování zůstanou.</p>
+      <fieldset id="areas">
+        <legend>Co chceš procvičovat?</legend>
+        <label><input id="useWords" type="checkbox"><span>Slovní zásoba<small>read a book · a hungry cat</small></span></label>
+        <label><input id="useTense" type="checkbox"><span>Přítomný čas<small>Sloveso be a tvary sloves · I am, she plays</small></span></label>
+        <label><input id="useIrregular" type="checkbox"><span>Nepravidelná slovesa<small>go – went – gone</small></span></label>
+      </fieldset>
+      <p id="areaError" role="alert" hidden>Vyber alespoň jednu oblast.</p>
+      <p class="guide">V nabídce <b>„Co procvičíme?“</b> nahoře v aplikaci si můžeš kdykoli vybrat jinou oblast nebo kombinaci. V <b>nastavení vpravo nahoře</b> si změníš jméno, hlas i ovládání a najdeš tam své výsledky.</p>
     </div>
-    <div class="introFoot"><button id="beginPractice" class="primary">Začít procvičovat →</button></div>
+    </div>
+    <div class="introFoot">
+      <button id="prevStep" hidden>← Zpět</button>
+      <button id="beginPractice" class="primary">Pokračovat →</button>
+    </div>
   </dialog>
   <dialog id="stats" aria-labelledby="statsTitle">
     <form method="dialog"><button id="back" type="button" hidden>← Zpět</button><h2 id="statsTitle">Nastavení</h2><button autofocus>Zavřít</button></form>
     <div id="preferences">
-      <h3>Kdo hraje?</h3>
+      <h3>Kdo procvičuje?</h3>
       <div class="playerRow">
         <select id="player" aria-label="Vybrat hráče"></select>
         <button id="rename">Přejmenovat</button>
-        <button id="addPlayer">+ Přidat účet</button>
+        <button id="addPlayer">Přidat uživatele</button>
       </div>
       <div id="editPlayer" hidden>
         <label id="nameLabel" for="playerName"></label>
@@ -148,10 +179,14 @@
         <label for="startLevel">Výchozí obtížnost</label>
         <select id="startLevel" aria-describedby="startHint"></select>
         <p id="startHint" class="levelHint"></p>
-        <p class="note">Změnou nastavíš nový odhad pro všechny oblasti. Historie a termíny opakování zůstanou.</p>
+        <div id="levelChange" hidden>
+          <p class="note">Nahradíš dosavadní odhad obtížnosti ve všech oblastech. Historie a termíny opakování zůstanou.</p>
+          <div class="playerRow"><button id="applyLevel">Použít nový odhad</button><button id="cancelLevel">Zrušit</button></div>
+        </div>
         <p id="levelStatus"></p>
       </div>
-      <p id="fullHint" class="note" hidden>V rámci vybrané oblasti projdeš postupně všechny položky. Chyby se vrátí i během průchodu.</p>
+      <p id="fullHint" class="note" hidden>Projdi si všechny položky vybrané oblasti. Můžeš kdykoli přestat. Výsledky zůstanou, po načtení se pořadí zamíchá znovu.</p>
+      <p id="recommendInfo" class="note"></p>
       <button id="recommend" class="primary">Spustit doporučený trénink</button>
       <h3>Co už umím</h3>
       <div class="learningStats">

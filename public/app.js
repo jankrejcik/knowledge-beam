@@ -10,12 +10,15 @@ const $ = id => document.getElementById(id);
 const hold = $("hold");
 const synth = window.speechSynthesis;
 let deck, card, press, pressedChoice;
+let swipeTimer;
 let utterance, pending;
 let focusTurn = 0;
 const voices = () => synth?.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) || [];
 const hintThresholdMs = 450;
+const swipeDelayMs = 1000;
 const swipeDistance = 42;
 const gestureLabel = "→ Věděl jsem    ↑ Nevěděl jsem";
+const swipeLabel = () => swipeTimer ? "Zkontroluj odpověď" : gestureLabel;
 
 function stopAudio() {
   clearTimeout(pending);
@@ -86,10 +89,12 @@ function syncMode() {
   const revealed = !$("answer").hidden;
   hold.hidden = buttons() && revealed;
   $("choices").hidden = !hold.hidden;
-  $("action").textContent = buttons() ? "Ukázat odpověď" : revealed ? gestureLabel : "Podrž pro odpověď";
+  $("action").textContent = buttons() ? "Ukázat odpověď" : revealed ? swipeLabel() : "Podrž pro odpověď";
 }
 
 function nextCard(grade) {
+  clearTimeout(swipeTimer);
+  swipeTimer = null;
   resetPress(true);
   card = deck.next(grade).value;
   if (card.focused) {
@@ -162,6 +167,17 @@ function reveal() {
   if (!$("answer").hidden) return;
   $("answer").hidden = false;
   $("controls").hidden = false;
+  if (!buttons() && typeof press.source === "number") {
+    swipeTimer = setTimeout(() => {
+      swipeTimer = null;
+      if (buttons() || typeof press?.source === "string") return;
+      $("action").textContent = gestureLabel;
+      if (!press) {
+        showHint(true);
+        fitAnswer();
+      }
+    }, swipeDelayMs);
+  }
   fitAnswer();
   if ($("auto").checked && !card.reverse) playAnswer();
 }
@@ -174,10 +190,16 @@ function begin(source, x, y) {
   hold.removeAttribute("data-axis");
   hold.style.removeProperty("--drag");
   hold.setAttribute("data-held", "");
-  $("action").textContent = buttons() ? "Jak to šlo?" : gestureLabel;
+  $("action").textContent = buttons() ? "Jak to šlo?" : swipeLabel();
 }
 
 function updateSwipe(event) {
+  if (swipeTimer) {
+    // Discard early movement, even if the pointer stays down past the delay.
+    press.x = event.clientX;
+    press.y = event.clientY;
+    return "";
+  }
   const right = event.clientX - press.x;
   const up = press.y - event.clientY;
   if (right > Math.abs(up) * 1.2) return showSwipe("known", right);
@@ -239,7 +261,7 @@ function finish(grade) {
     if (keyboard) $("missed").focus({ preventScroll: true });
     return;
   }
-  showHint(performance.now() - press.start < hintThresholdMs);
+  showHint(!swipeTimer && performance.now() - press.start < hintThresholdMs);
   fitAnswer();
   cancelPress();
 }
@@ -248,7 +270,7 @@ function cancelPress() {
   if (!press) return;
   resetPress();
   if (buttons()) syncMode();
-  else $("action").textContent = gestureLabel;
+  else $("action").textContent = swipeLabel();
 }
 
 for (const grade of ["missed", "known"]) {

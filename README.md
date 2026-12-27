@@ -14,6 +14,8 @@ V nastavení otevři „Hlas čtení“. Po výběru hlasu nebo zavření nabíd
 
 ## Co zažije hráč
 
+Při tažení prstem nebo myší se odpověď odkryje hned. První sekundu tlačítko ukazuje „Zkontroluj odpověď“ a pohyb se nepočítá. Jakmile se objeví šipky, můžeš táhnout ze současné polohy nebo se tlačítka dotknout znovu. Prodleva platí jen jednou na kartu. Klávesnice a režim se dvěma tlačítky zůstávají bez prodlevy.
+
 Hráč se hodnotí sám. Doprava znamená „věděl jsem“, nahoru „nevěděl jsem“. Stejně fungují šipky po odkrytí odpovědi. V nastavení může místo gesta zvolit dvě tlačítka. Stisk ukáže odpověď, po uvolnění se nabídnou obě známky. Samotné odkrytí, přehrání nebo zrušení gesta historii nemění.
 
 | Situace | Chování |

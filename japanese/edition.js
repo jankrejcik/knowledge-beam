@@ -10,12 +10,15 @@ export const edition = {
   abbreviation: "JP",
   target: "japonštiny",
   answerLabel: "Japonsky",
-  startingTopics: { basic: "basics" },
+  startingTopics: { basic: "basics,numbers" },
   topics: {
     basics: ["Úplné základy", "Základy"],
+    numbers: ["Čísla", "Čísla"],
+    time: ["Otázky a čas", "Otázky a čas"],
     travel: ["Doprava a orientace", "Doprava"],
     shopping: ["Nakupování", "Nákupy"],
     food: ["Jídlo a restaurace", "Jídlo"],
+    hotel: ["Hotel a ubytování", "Hotel"],
     daily: ["Domácnost a běžný den", "Domácnost"],
     health: ["Zdraví", "Zdraví"],
     work: ["Práce a škola", "Práce a škola"],
@@ -28,7 +31,7 @@ export const edition = {
   words(topic) {
     return vocabulary[topic].map(([id, spelling, reading, meaning, level, romanization]) => ({
       id, en: spelling, cs: meaning, english: spelling, czech: meaning, inflected: meaning, reading, romanization, level,
-      cefr: topic === "basics" ? "A1" : "A2",
+      cefr: level <= 6 ? "A1" : "A2",
     }));
   },
 };

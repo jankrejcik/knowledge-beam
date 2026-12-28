@@ -3,6 +3,7 @@ export function sentence(text) {
 }
 
 export function answerSpeech(card) {
+  if (card.reading) return card.reading;
   if (card.speech) return card.speech;
   const word = sentence(card.english || card.answer);
   const example = sentence(card.en);

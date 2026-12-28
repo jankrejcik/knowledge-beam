@@ -1,11 +1,44 @@
+import { edition } from "./edition.js";
 import { progress } from "./progress.js";
 import { areaChoice, catalog, focusLength, selectedTopics, topicKey, vocabulary } from "./lesson.js";
 import { starts, startGroups, suggestIrregular, today } from "./learning.js";
 
 const $ = id => document.getElementById(id);
+const toTarget = "ČJ → " + edition.abbreviation;
+const toCzech = edition.abbreviation + " → ČJ";
+
 export const topicName = topic => $("topicList").querySelector(`input[value="${topic}"] + span`).textContent;
 
+function setupEdition() {
+  document.title = edition.title;
+  $("editionTitle").textContent = $("introEdition").textContent = edition.title;
+  $("editionGuide").textContent = "Procvičíš si slovíčka z každodenních situací přibližně na úrovni A2.";
+  $("editionPrompt").textContent = "Přelož výraz. Po odkrytí uvidíš japonský zápis a jeho čtení v kaně.";
+  $("areas").hidden = $("legacyNote").hidden = true;
+  $("directionHelp").textContent = "Vyber jedno nebo víc témat. Při střídání 3:1 překládáš třikrát do " + edition.target + " a jednou do češtiny.";
+  const options = $("direction").options;
+  options[0].title = "Tři překlady do " + edition.target + " a jeden do češtiny";
+  options[1].textContent = toTarget;
+  options[2].textContent = toCzech;
+  const group = document.createElement("fieldset");
+  const legend = document.createElement("legend");
+  legend.textContent = "Slovní zásoba";
+  group.append(legend);
+  for (const [topic, [title]] of Object.entries(edition.topics)) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = topic;
+    const caption = document.createElement("span");
+    caption.textContent = title;
+    label.append(input, caption);
+    group.append(label);
+  }
+  $("topicList").replaceChildren(group);
+}
+
 export function setupTopics(players, restart, stopAudio) {
+  if (edition.topics) setupEdition();
   const picker = $("topicPicker");
   const inputs = [...$("topicList").querySelectorAll("input")];
   const checked = () => inputs.filter(input => input.checked).map(input => input.value);
@@ -23,7 +56,7 @@ export function setupTopics(players, restart, stopAudio) {
     const short = { nouns: "Podst. jm.", verbs: "Slovesa", adjectives: "Příd. jm.", phrasal: "Fráz. slovesa",
       prepositions: "Předložky", be: "Be", present: "Tvary sloves", irregular: "Nepravidelná" };
     $("topicText").textContent = summaries[key] || (topics.length === 1 ? label :
-      topics.length === 2 ? topics.map(t => short[t]).join(" + ") : `Vybráno ${topics.length} z ${inputs.length}`);
+      topics.length === 2 ? topics.map(t => edition.topics?.[t][1] ?? short[t]).join(" + ") : `Vybráno ${topics.length} z ${inputs.length}`);
     $("topic").setAttribute("aria-label", "Co procvičíme? " + label);
     $("directionLabel").hidden = !topics.some(t => vocabulary.includes(t));
   }
@@ -76,7 +109,7 @@ function offerStarts(select, hint) {
 }
 
 function levelText(track, learning) {
-  const direction = track.endsWith(":en") ? "do AJ" : track.endsWith(":cs") ? "do ČJ" : "";
+  const direction = track.endsWith(":en") ? "do " + edition.abbreviation : track.endsWith(":cs") ? "do ČJ" : "";
   return [direction, Math.round(learning.level(track)) + "/30"].filter(Boolean).join(" ");
 }
 
@@ -135,7 +168,7 @@ function showStats(review, card, groups) {
   $("coverageBar").value = seen;
 
   $("cardId").textContent = "#" + card.id;
-  const direction = card.base ? "" : card.reverse ? " · AJ → ČJ" : " · ČJ → AJ";
+  const direction = card.base ? "" : " · " + (card.reverse ? toCzech : toTarget);
   $("cardInfo").textContent = topicName(card.topic) + direction + (card.focused ? " · trénink chyb" : card.retry ? " · oprava" : " · běžný tah");
   const plan = review.learning.schedule(card.skill);
   const days = plan.due - today();
@@ -143,7 +176,8 @@ function showStats(review, card, groups) {
   $("skillInfo").textContent = `Pojem #${card.concept} · dovednost #${card.skill} · obtížnost ${card.level}/30 · ${when}`;
   $("cardPrompt").textContent = card.forms ? card.base + " · " + card.cs : $("prompt").textContent;
   const metadata = [
-    ["Anglicky", card.forms?.join(" · ") ?? card.en],
+    [edition.answerLabel, card.forms?.join(" · ") ?? card.en],
+    ["Čtení", card.reading],
     ["Česky", card.cs],
     ["Odpověď", card.answer],
     ["Pravidlo", card.rule],
@@ -193,7 +227,7 @@ function showMistakes(group) {
     const detail = document.createElement("small");
     const label = card.forms ? card.base : card.base ? card.prompt.replace("_", "___") : card.prompt;
     detail.textContent = card.forms ? card.forms.join(" – ") : card.base ? card.answer
-      : `${card.reverse ? "AJ → ČJ" : "ČJ → AJ"} · ${card.focus} → ${card.answer}`;
+      : `${card.reverse ? toCzech : toTarget} · ${card.focus} → ${card.answer}`;
     row.append(result, label, detail);
     return row;
   }));
@@ -230,10 +264,10 @@ function setupQuestionCatalog() {
     entries ??= catalog().flatMap(({ topic, cards }) => {
       const name = topicName(topic);
       return cards.map(card => {
-        const direction = card.reverse === undefined ? "" : card.reverse ? "AJ → ČJ" : "ČJ → AJ";
+        const direction = card.reverse === undefined ? "" : card.reverse ? toCzech : toTarget;
         const detail = [`#${card.id}`, name, direction, `${card.level}/30`, card.cefr && cefrLabel(card), ...(card.tags ?? [])]
           .filter(Boolean).join(" · ");
-        const key = normalize([detail, card.en, card.cs, card.english, card.czech, card.prompt,
+        const key = normalize([detail, card.en, card.cs, card.english, card.czech, card.reading, card.prompt,
           card.forms?.join(" "), card.track, "#" + card.concept].join(" "));
         return { card, detail, key };
       });
@@ -261,7 +295,7 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
   const firstHint = offerStarts($("firstLevel"), $("firstHint"));
   const startHint = offerStarts($("startLevel"), $("startHint"));
   let adding, scroll, selected, manualIrregular;
-  const areas = () => areaChoice($("useWords").checked, $("useTense").checked, $("useIrregular").checked);
+  const areas = () => edition.topics ? "all" : areaChoice($("useWords").checked, $("useTense").checked, $("useIrregular").checked);
 
   function updateStart() {
     const invalid = !areas();
@@ -274,7 +308,7 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
     updateStart();
   };
   $("firstLevel").onchange = () => {
-    if (!manualIrregular) $("useIrregular").checked = suggestIrregular($("firstLevel").value);
+    if (!edition.topics && !manualIrregular) $("useIrregular").checked = suggestIrregular($("firstLevel").value);
     updateStart();
   };
 
@@ -301,8 +335,10 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
   function showIntro() {
     manualIrregular = false;
     $("firstLevel").value = players.review().learning.start();
-    $("useWords").checked = $("useTense").checked = true;
-    $("useIrregular").checked = suggestIrregular($("firstLevel").value);
+    if (!edition.topics) {
+      $("useWords").checked = $("useTense").checked = true;
+      $("useIrregular").checked = suggestIrregular($("firstLevel").value);
+    }
     firstHint();
     $("introGesture").textContent = gestureHelp();
     intro.showModal();
@@ -324,7 +360,7 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
     } else {
       event.preventDefault();
       intro.close();
-      players.configure({ introSeen: true, topic: "wordsTense", firstTip: true });
+      players.configure({ introSeen: true, topic: edition.topics ? "all" : "wordsTense", firstTip: true });
       switchPlayer();
     }
   };
@@ -376,7 +412,7 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
 
   function updateVoices() {
     const available = voices();
-    $("voiceName").textContent = available.length ? voiceLabel(selectedVoice(available)) : "Anglický hlas není dostupný";
+    $("voiceName").textContent = available.length ? voiceLabel(selectedVoice(available)) : edition.missingVoice;
     $("voice").disabled = !available.length;
   }
   window.speechSynthesis?.addEventListener("voiceschanged", updateVoices);

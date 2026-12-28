@@ -1,4 +1,5 @@
 import { beSentences, words, variants } from "./content.js";
+import { edition } from "./edition.js";
 import { describe } from "./curriculum.js";
 import { activeLimit, adaptivePicker } from "./selection.js";
 import { translations } from "./translations.js";
@@ -212,21 +213,21 @@ function lesson(topic, direction) {
     return cards;
   }
   const names = topic === "all" ? vocabulary : [topic];
-  const entries = names.flatMap(name => words(name).map(entry => ({ ...entry, topic: name })));
+  const entries = names.flatMap(name => (edition.words ?? words)(name).map(entry => ({ ...entry, topic: name })));
   if (direction === "mix") shuffle(entries);
   const nextDirection = mixedDirections();
   return entries.map(entry => {
     const reverse = (direction === "mix" ? nextDirection() : direction) === "cs";
     return { ...entry, id: entry.id + Number(reverse), reverse, prompt: reverse ? entry.en : entry.cs,
-      promptSpeech: reverse ? entry.en : null,
+      promptSpeech: reverse ? (entry.reading ?? entry.en) : null,
       focus: reverse ? entry.english : entry.inflected,
       answer: reverse ? entry.czech : entry.english };
   });
 }
 
-export const vocabulary = ["verbs", "nouns", "adjectives", "phrasal", "prepositions"];
+export const vocabulary = edition.topics ? Object.keys(edition.topics) : ["verbs", "nouns", "adjectives", "phrasal", "prepositions"];
 const present = ["be", "present"];
-const topics = [...vocabulary, ...present, "irregular"];
+const topics = edition.topics ? vocabulary : [...vocabulary, ...present, "irregular"];
 
 // Keep existing profile values. Other combinations use comma-separated topic IDs.
 const combinations = {
@@ -239,7 +240,7 @@ const combinations = {
 
 export function selectedTopics(topic) {
   if (topic === "all") return vocabulary;
-  if (Object.hasOwn(combinations, topic)) return combinations[topic];
+  if (!edition.topics && Object.hasOwn(combinations, topic)) return combinations[topic];
   const ids = String(topic).split(",");
   const selected = topics.filter(name => ids.includes(name));
   return selected.length ? selected : vocabulary;
@@ -250,6 +251,7 @@ export function topicKey(selection) {
   if (!ids.length) return null;
   const key = ids.join(",");
   if (key === vocabulary.join(",")) return "all";
+  if (edition.topics) return key;
   return Object.keys(combinations).find(name => combinations[name].join(",") === key) ?? key;
 }
 

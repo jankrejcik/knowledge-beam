@@ -110,6 +110,13 @@ function estimateCefr(topic, id, concept, difficulty) {
 }
 
 export function describe(card) {
+  if (card.reading) {
+    const { id, reverse, topic, level } = card;
+    return {
+      concept: id - Number(reverse), skill: id, track: topic + (reverse ? ":cs" : ":en"),
+      level: clampLevel(level + (reverse ? -1 : 1)), cefr: "A2", cefrSource: "estimate",
+    };
+  }
   const { topic, base, reverse, id } = card;
   const concept = card.concept ?? (base ? verbs.get(base.toLowerCase()) : id - Number(reverse));
   const difficulty = levels.get(concept);

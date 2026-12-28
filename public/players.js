@@ -1,6 +1,8 @@
 import { createReview } from "./review.js";
 
-const key = "knowledge-beam.english.players.v1";
+import { edition } from "./edition.js";
+
+const key = "knowledge-beam." + edition.storage + ".players.v1";
 
 export function createPlayers(storage) {
   let data = { active: "guest", players: [{ id: "guest", name: "Hráč 1" }] };

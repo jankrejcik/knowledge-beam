@@ -1,3 +1,4 @@
+import { edition } from "./edition.js";
 import { focusLength, focusRound, practice } from "./lesson.js";
 import { createPlayers } from "./players.js";
 import { celebrationLevel } from "./review.js";
@@ -8,14 +9,14 @@ const players = createPlayers();
 const buttons = () => players.current().mode === "buttons";
 
 const $ = id => document.getElementById(id);
-$("beta").hidden = location.hostname !== "english-beta.tailorlabs.workers.dev";
+$("beta").hidden = location.hostname !== edition.betaHost;
 const hold = $("hold");
 const synth = window.speechSynthesis;
 let deck, card, press, pressedChoice;
 let swipeTimer;
 let playback, pending;
 let paused;
-const voices = () => synth?.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) || [];
+const voices = () => synth?.getVoices().filter(v => v.lang.split(/[-_]/)[0].toLowerCase() === edition.language) || [];
 const hintThresholdMs = 450;
 const swipeDelayMs = 450;
 const swipeDistance = 42;
@@ -39,13 +40,13 @@ function speak(text, rate = 0.9) {
   function start() {
     const available = voices();
     const voice = available.find(v => v.voiceURI === players.current().voice)
-      || available.find(v => /^en[-_]GB$/i.test(v.lang)) || available[0];
+      || available.find(v => v.lang.replace("_", "-").toLowerCase() === edition.preferredVoice.toLowerCase()) || available[0];
     if (!voice) {
       if (synth && retries-- > 0) {
         pending = setTimeout(start, 150);
         return;
       }
-      $("status").textContent = "Prohlížeč nenabízí anglický hlas. Zkus jiný prohlížeč.";
+      $("status").textContent = edition.missingVoice + ". Zkus jiný prohlížeč.";
       return;
     }
     const audio = new SpeechSynthesisUtterance(text);
@@ -144,7 +145,7 @@ function displayCard() {
   $("prompt").lang = "cs";
   $("answer").hidden = true;
   syncMode();
-  $("word").lang = $("example").lang = card.reverse ? "cs" : "en";
+  $("word").lang = $("example").lang = card.reverse ? "cs" : edition.language;
   $("rule").textContent = card.rule || "";
   const translation = card.base && !card.forms ? card.cs : "";
   $("translation").textContent = translation;
@@ -173,9 +174,18 @@ function displayCard() {
     verb.textContent = card.base;
     $("task").replaceChildren("Doplň sloveso ", verb, " v přítomném čase.");
   } else {
-    $("task").textContent = card.reverse ? "Přelož do češtiny" : "Přelož do angličtiny";
+    $("task").textContent = card.reverse ? "Přelož do češtiny" : "Přelož do " + edition.target;
   }
-  $("prompt").lang = card.base || card.reverse ? "en" : "cs";
+  $("prompt").lang = card.base || card.reverse ? edition.language : "cs";
+  if (card.reading) {
+    const mark = document.createElement("mark");
+    mark.textContent = card.prompt;
+    $("prompt").replaceChildren(mark);
+    $("word").textContent = card.answer;
+    $("example").lang = edition.language;
+    $("example").textContent = card.reverse ? card.en + " · " + card.reading : card.reading;
+    return;
+  }
   const target = card.focus || "_";
   const index = card.prompt.lastIndexOf(target);
   const mark = document.createElement("mark");
@@ -419,7 +429,7 @@ function returnToPractice() {
 
 const syncTopics = setupTopics(players, restart, stopAudio);
 const welcome = setupSettings({ players, getCard: () => card, switchPlayer, train, syncMode, voices, stopAudio, restart,
-  previewVoice: () => speak("English is cool"),
+  previewVoice: () => speak(edition.voiceSample),
 });
 voices();
 switchPlayer();

@@ -191,3 +191,24 @@ Registr `vocabularySources` spojuje moduly podle témat a může dodat `cefr` a 
 | patterns | 8 ID podle pevných posunů v `subjects`. Další podměty potřebují nový rozsah mimo stávající bloky. |
 
 Nové téma přidej do nabídky v `index.html`, tvorby karet v `lesson` a seznamu `topics` pro náhodný režim. Uprav viditelnost směru v `app.js` a ověř unikátnost všech ID. Při změně bodování lze zachovat bajty. Při změně významu bitů nebo velikosti bloků použij nový prefix a převod ze staré verze.
+
+## Prototyp japonštiny
+
+Větev `prototype/japanese-a2` vychází z `small-stuff`. Výchozí aplikací v `public/` je angličtina. Sestavení japonštiny přidá vlastní konfiguraci a slovník z `japanese/` do oddělené složky. Profily, historie a termíny opakování mají vlastní klíče s prefixem `knowledge-beam.japanese`.
+
+Prototyp má 120 českých a japonských hesel v šesti tématech. Každé se procvičuje ve dvou směrech. Po odkrytí se zobrazí japonský zápis a čtení v kaně. Výslovnost využívá japonský hlas prohlížeče, pokud je dostupný. Úroveň je orientační a výběr se opírá o každodenní situace na úrovni A2 v [Irodori od Japan Foundation](https://www.irodori.jpf.go.jp/en/about.html).
+
+Lokální spuštění a nasazení mají samostatné příkazy.
+
+```sh
+node scripts/build-japanese.mjs
+python -m http.server 8140 --bind 127.0.0.1 --directory .wrangler/japanese-public
+```
+
+Otevři [Japonštinu](http://127.0.0.1:8140/). Pro nasazení spusť po sestavení následující příkaz z účtu Cloudflare s požadovanou subdoménou `workers.dev`.
+
+```sh
+wrangler deploy --config wrangler.japanese.toml
+```
+
+Konfigurace má samostatný Worker `japanese` a vlastní složku pro nahrávané soubory.

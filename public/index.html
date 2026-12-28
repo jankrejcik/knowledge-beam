@@ -23,7 +23,7 @@
         <rect width="48" height="48" rx="15" fill="#14675e"/>
         <path d="M10 23v3m7-10v16m7-23v30m7-23v16m7-9v3" stroke="#fff1b7" stroke-width="3.5" stroke-linecap="round"/>
       </svg>
-      Angličtina <small id="beta" hidden>beta</small>
+      <span id="editionTitle">Angličtina</span> <small id="beta" hidden>beta</small>
     </h1>
     <div class="settings" id="practiceOptions">
       <label>Co procvičíme?
@@ -112,16 +112,16 @@
         <rect width="48" height="48" rx="15" fill="#14675e"/>
         <path d="M10 23v3m7-10v16m7-23v30m7-19v8m7-5v3" stroke="#fff1b7" stroke-width="3.5" stroke-linecap="round"/>
       </svg>
-      <strong>Angličtina</strong>
+      <strong id="introEdition">Angličtina</strong>
       <span id="stepCount">1 ze 2</span>
     </div>
     <div class="introBody">
     <h2 id="introTitle" tabindex="-1">Jak na to</h2>
     <div id="introGuide">
       <p class="guide"><b>Bez registrace.</b> Profil, nastavení i výsledky si pamatuje jen tvůj prohlížeč. Na náš server je neposíláme.</p>
-      <p>Procvičíš si <b>slovní zásobu</b>, <b>přítomný čas</b> i <b>nepravidelná slovesa</b>. Oblasti můžeš kombinovat.</p>
+      <p id="editionGuide">Procvičíš si <b>slovní zásobu</b>, <b>přítomný čas</b> i <b>nepravidelná slovesa</b>. Oblasti můžeš kombinovat.</p>
       <ol>
-        <li><b>Řekni si odpověď.</b> Přelož zvýrazněné slovo nebo doplň správný tvar slovesa. Zkus si odpověď říct nahlas, klidně jen šeptem. Je na tobě, jestli budeš chtít přeložit i zbytek věty.</li>
+        <li><b>Řekni si odpověď.</b> <span id="editionPrompt">Přelož zvýrazněné slovo nebo doplň správný tvar slovesa. Zkus si odpověď říct nahlas, klidně jen šeptem. Je na tobě, jestli budeš chtít přeložit i zbytek věty.</span></li>
         <li><b>Stiskni spodní tlačítko.</b> Porovnej svou odpověď s řešením a poslechni si výslovnost.</li>
         <li><b>Jak to šlo?</b> <span id="introGesture"></span></li>
       </ol>
@@ -179,7 +179,7 @@
       </div>
       <details id="help">
         <summary>Jak na to</summary>
-        <p>V nabídce „Co procvičíme?“ zaškrtni jednu nebo víc oblastí. „Střídat 3:1“ znamená tři překlady do angličtiny a jeden do češtiny.</p>
+        <p id="directionHelp">V nabídce „Co procvičíme?“ zaškrtni jednu nebo víc oblastí. „Střídat 3:1“ znamená tři překlady do angličtiny a jeden do češtiny.</p>
         <p>Řekni si odpověď a stiskni spodní tlačítko. <span id="helpGesture"></span></p>
         <p>„Nevěděl jsem“ vrátí otázku po několika dalších pokusech. Podle odpovědí se postupně upravuje obtížnost.</p>
       </details>
@@ -250,7 +250,7 @@
       <p id="byteValue"></p>
       <p class="note">Zleva je první 1 zarážka. Za ní následují odpovědi od nejstarší po nejnovější. 1 = věděl, 0 = nevěděl. Samé nuly značí prázdnou historii.</p>
     </details>
-    <p class="note">U starších dat z v1 je pořadí odhadnuté.</p>
+    <p class="note" id="legacyNote">U starších dat z v1 je pořadí odhadnuté.</p>
     <details id="questionCatalog">
       <summary>Katalog otázek</summary>
       <label for="catalogSearch">Hledat text, oblast, CEFR, štítek nebo ID</label>

@@ -1,4 +1,5 @@
 import { createLearning } from "./learning.js";
+import { edition } from "./edition.js";
 
 const pageSize = 128;
 
@@ -97,7 +98,7 @@ function legacyHistory(storage, card) {
 }
 
 export function createReview(profile = "guest", storage) {
-  const prefix = "knowledge-beam.english.v2:" + encodeURIComponent(profile) + ":";
+  const prefix = "knowledge-beam." + edition.storage + ".v2:" + encodeURIComponent(profile) + ":";
   const learning = createLearning(prefix, storage);
   const pending = new Map();
   const pages = new Map();
@@ -170,7 +171,7 @@ export function createReview(profile = "guest", storage) {
     if (pending.has(card.id)) return pending.get(card.id);
     try {
       const { bytes, store } = page(card.id);
-      return bytes[card.id % pageSize] || (profile === "guest" ? legacyHistory(store, card) : 0);
+      return bytes[card.id % pageSize] || (profile === "guest" && edition.storage === "english" ? legacyHistory(store, card) : 0);
     } catch {
       return 0;
     }

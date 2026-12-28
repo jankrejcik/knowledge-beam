@@ -1,7 +1,9 @@
 import { clampLevel } from "./curriculum.js";
 
+import { edition } from "./edition.js";
+
 // Starting points within this catalogue. These are not proficiency certificates.
-export const starts = {
+export const starts = edition.starts ?? {
   auto:   [7, "Odhadnout podle prvních odpovědí", "Stačí začít procvičovat. Prvních 12 samostatných odpovědí nám pomůže odhadnout obtížnost. Pak ji ladíme pro každou oblast zvlášť."],
   basic:  [2, "Začínám", "Začneme krátkými spojeními jako read a book a drink some water."],
   daily:  [12, "Už se domluvím", "Běžné situace jako catch the bus nebo buy a ticket."],
@@ -17,7 +19,7 @@ export const starts = {
   project3: [17, "Project 3", "Třeba explain the rules, solve a problem a tvary slovesa choose."],
 };
 
-export const startGroups = [
+export const startGroups = edition.starts ? [["Podle zkušeností", Object.keys(starts)]] : [
   ["Podle zkušeností", ["auto", "basic", "daily", "harder"]],
   ["Wow! English", ["bronze", "silver", "gold"]],
   ["Kid’s Box", ["kids12", "kids34", "kids56"]],

@@ -13,9 +13,9 @@ Z kořene projektu spusť `python start_server.py` a otevři [Angličtinu](http:
 
 Úvod má dvě obrazovky. První vysvětluje ovládání, na druhé si vybereš obtížnost a jednu nebo více oblastí. „Jak na to“ v nastavení rozbalí stručnou nápovědu. Průběh úvodního odhadu vidíš nad volbou „Změnit obtížnost“. Profil s uloženým počítadlem odpovědí rovnou pokračuje v procvičování. Volba oblastí a směru překladu se pamatuje pro každého uživatele zvlášť.
 
-Slovní zásoba zahrnuje podstatná jména, slovesa, frázová slovesa a přídavná jména. Přítomný čas procvičuje sloveso be i tvary ostatních sloves. Pod větou s mezerou je hned vidět český překlad. Nepravidelná slovesa jsou samostatná volba. V nabídce „Co procvičíme?“ můžeš libovolně kombinovat všech sedm dílčích oblastí. Při automatickém odhadu a u lehčích variant jsou předem zaškrtnutá slovíčka a přítomný čas. Výslovnou volbu nepravidelných sloves průvodce zachová i při změně učebnice.
+Slovní zásoba zahrnuje podstatná jména, slovesa, frázová slovesa, přídavná jména a předložkové vazby. Přítomný čas procvičuje sloveso be i tvary ostatních sloves. Pod větou s mezerou je hned vidět český překlad. Nepravidelná slovesa jsou samostatná volba. V nabídce „Co procvičíme?“ můžeš libovolně kombinovat všech osm dílčích oblastí. Při automatickém odhadu a u lehčích variant jsou předem zaškrtnutá slovíčka a přítomný čas. Výslovnou volbu nepravidelných sloves průvodce zachová i při změně učebnice.
 
-- „Odhadnout podle prvních odpovědí“ upravuje společný výchozí odhad podle prvních 12 samostatných hodnocení. Krátká oprava, trénink chyb ani opakovaný úspěch před termínem odhad nenavyšují. Pak se odděleně ladí jedenáct oblastí včetně obou směrů u každé kategorie slovní zásoby.
+- „Odhadnout podle prvních odpovědí“ upravuje společný výchozí odhad podle prvních 12 samostatných hodnocení. Krátká oprava, trénink chyb ani opakovaný úspěch před termínem odhad nenavyšují. Pak se odhad ladí pro každou oblast a u slovní zásoby pro každý směr zvlášť.
 - Začínám, Už se domluvím a Chci náročnější úlohy nastaví výchozí hodnotu 2, 12 nebo 21 na interní škále 1–30.
 - Orientační volby podle učebnic vycházejí ze zařazení vydavatele pro [Bronze](https://www.wowenglish.com/wow-metodika/bronze-book/), [Silver](https://www.wowenglish.com/clanky/detail-rada-wow-new-edition-pokracuje-52/) a [Gold](https://www.wowenglish.com/clanky/detail-rada-wow-new-edition-pro-3-5-tridy-je-kompletni-59/). Start 4, 8 nebo 12 a příklady ze zdejšího slovníku jsou vlastní odhady. Nezaručují shodu s obsahem konkrétních lekcí. Žádná volba nezamkne obsah.
 - Další možnosti vycházejí z řad [Kid’s Box](https://www.cambridge.org/elt/kidsbox/levels.asp) a [Project](https://www.venturesbooks.cz/eshop/9780194365321-project-3-student-s-book-22970). Kid’s Box 1–2, 3–4 a 5–6 navrhují start 2, 6 a 10. Project 1, 2 a 3 navrhují start 9, 13 a 17. Jde o naše orientační odhady.
@@ -25,13 +25,13 @@ Slovní zásoba zahrnuje podstatná jména, slovesa, frázová slovesa a přída
 
 V nastavení otevři „Hlas čtení“. Po výběru hlasu nebo zavření nabídky bez změny uslyšíš jednou „English is cool“. Ukázka funguje i s vypnutým automatickým čtením. Volba „Automaticky“ upřednostní britskou angličtinu, potom první dostupný anglický hlas. Každý hráč má vlastní volbu.
 
-U trojic nepravidelných sloves oddělují tvary při čtení čárky. Při doplňování slovesa be po osobním zájmenu dostane hlas zájmeno a zbytek věty odděleně, aby například „we are“ nezkrátil na „we’re“.
+U trojic nepravidelných sloves oddělují tvary při čtení čárky. Při doplňování slovesa be zazní nejprve samotný správný tvar a pak celá věta.
 
 ## Co zažije hráč
 
 U první otázky se nad tlačítkem ukáže nápověda pro aktuální ovládání. Zmizí při zavření křížkem nebo po odkrytí odpovědi. Samotné zavření nepřidá známku.
 
-Při tažení prstem nebo myší se odpověď odkryje hned. První sekundu je tlačítko šedé, ukazuje „Zkontroluj odpověď“ a pohyb se nepočítá. Jakmile se objeví šipky, můžeš táhnout ze současné polohy nebo se tlačítka dotknout znovu. Prodleva platí jen jednou na kartu. Klávesnice a režim se dvěma tlačítky zůstávají bez prodlevy.
+Při tažení prstem nebo myší se odpověď odkryje hned. Prvních 450 ms je tlačítko šedé, ukazuje „Zkontroluj odpověď“ a pohyb se nepočítá. Jakmile se objeví šipky, můžeš táhnout ze současné polohy nebo se tlačítka dotknout znovu. Prodleva platí jen jednou na kartu. Klávesnice a režim se dvěma tlačítky zůstávají bez prodlevy.
 
 Hráč se hodnotí sám. Doprava znamená „věděl jsem“, nahoru „nevěděl jsem“. Stejně fungují šipky po odkrytí odpovědi. V nastavení může místo gesta zvolit dvě tlačítka. Stisk ukáže odpověď, po uvolnění se nabídnou obě známky. Samotné odkrytí, přehrání nebo zrušení gesta historii nemění.
 
@@ -58,9 +58,15 @@ Mobilní prohlížeč může po `pointerup` nad původním tlačítkem poslat `c
 
 Klíč `knowledge-beam.english.v2:<profil>:streaks` uchovává aktuální délku a rekord celkově i za každé téma. Při změně tématu nebo návratu do aplikace řada pokračuje. Z dřívějších souhrnů chybí pořadí odpovědí, takže se rekordy počítají až od přidání této funkce.
 
+## Slovní zásoba Pre A1 a A1
+
+Doplnili jsme chybějící hesla ze samostatných abecedních seznamů [Pre A1 Starters na stranách 4–7](https://www.cambridgeenglish.org/Images/739104-starters-movers-flyers-word-list-2025.pdf#page=4) a [A1 Movers na stranách 8–11](https://www.cambridgeenglish.org/Images/739104-starters-movers-flyers-word-list-2025.pdf#page=8). Vycházeli jsme z podstatných jmen, sloves a přídavných jmen včetně víceslovných spojení. Vynechali jsme osobní jména, zájmena, ostatní slovní druhy a samostatné skupiny písmen a čísel. Vybraná předložková spojení mají vlastní kategorii.
+
+Pre A1 přidává 22 podstatných jmen, 8 sloves a 3 přídavná jména. A1 přidává 33 podstatných jmen, 4 slovesa, 3 přídavná jména a 3 frázová nebo ustálená slovesná spojení. Už procvičovaný význam jsme ponechali pod stávajícím ID, včetně variant jako „stomach-ache“ a „stomach ache“. U dalších variant může být cílem jedna reprezentativní podoba, například „take a photo“ pro „take a photo/picture“.
+
 ## Slovní zásoba A2
 
-Rozšíření vychází z oddílu A2 Flyers na stranách 12–15 v [seznamu Cambridge 2025](https://www.cambridgeenglish.org/Images/739104-starters-movers-flyers-word-list-2025.pdf#page=12). Porovnání zahrnuje podstatná jména, slovesa a přídavná jména včetně víceslovných hesel, bez osobních jmen. Seznamy Pre A1 a A1 se doplní zvlášť. Příklady, překlady i obtížnosti na škále aplikace jsou vlastní.
+Rozšíření vychází z oddílu A2 Flyers na stranách 12–15 v [seznamu Cambridge 2025](https://www.cambridgeenglish.org/Images/739104-starters-movers-flyers-word-list-2025.pdf#page=12). Porovnání zahrnuje podstatná jména, slovesa a přídavná jména včetně víceslovných hesel, bez osobních jmen. Příklady, překlady i obtížnosti na škále aplikace jsou vlastní.
 
 Přibylo 262 podstatných jmen, 67 slovesných položek (včetně významu „trvat“ u take) a 63 přídavných jmen.
 
@@ -74,16 +80,24 @@ Přibylo 1 474 podstatných jmen, 462 přídavných jmen, 398 sloves a 86 polož
 
 ## Frázová slovesa
 
-Samostatná kategorie má 96 položek. K deseti výrazům ze [seznamu 150 nejčastějších frázových sloves Minnesotské univerzity](https://ccaps.umn.edu/documents/DCP/ESL-150-Most-Common-Phrasal-Verbs.pdf) přibyly výrazy z B1. Každý význam má překlady v obou směrech a dvě věty v přítomném čase. U „take off“ se procvičuje „vzlétnout“ i „svléknout si“. Starší spojení jako „turn on“ a „turn off“ zůstávají mezi slovesy se svou historií.
+Samostatná kategorie má 138 položek. K deseti původním výrazům ze seznamu Minnesotské univerzity přibylo 86 výrazů z B1, 3 z A1, 27 z praktických situací a 12 z výběru B2. Každý význam má překlady v obou směrech a dvě věty v přítomném čase. U „take off“ se procvičuje „vzlétnout“ i „svléknout si“. Starší spojení jako „turn on“ a „turn off“ zůstávají mezi slovesy se svou historií. [Seznam 150 nejčastějších frázových sloves Minnesotské univerzity](https://ccaps.umn.edu/documents/DCP/ESL-150-Most-Common-Phrasal-Verbs.pdf)
 
-Celkem je tu 3 168 položek ve dvou směrech, 1 466 vět pro přítomný čas, 30 vět pro be a 87 nepravidelných sloves. To je 7 919 karet a 7 814 samostatně plánovaných dovedností.
+## Praktická angličtina a předložky
+
+Praktická sada přidává 63 hesel pro běžný rozhovor, cestování, nákupy, jídlo, zdraví, každodenní starosti a nenadálé situace. Předložky mají dalších 34 položek, které procvičují celé spojení, například „on the bus“, „in the car“ a „at the beach“. Výrazy „have got“, „let's“ a „would like“ mají překladové karty bez automaticky odvozených vět.
+
+## Slovní zásoba B2
+
+Praktický výběr přidává 50 hesel B2 pro práci, plánování, cestování a řešení problémů. Patří sem například „request reimbursement“, „rule out a fault“ a „miss out on a discount“. Jde o autorský výběr a odhad úrovně pro daný význam a spojení. Nová hesla přidávají 100 překladových karet a 40 vět v přítomném čase.
+
+Celkem je tu 3 391 položek ve dvou směrech, 1 592 vět pro přítomný čas, 30 vět pro be a 87 nepravidelných sloves. To je 8 491 karet a 8 386 samostatně plánovaných dovedností.
 
 ## Výběr tréninku
 
 - Ve 3. osobě se střídá 672 různých sloves a slovesných spojení včetně have/has. U víceslovných spojení se mění jen první slovo, například „have to“ na „has to“ nebo „be made of“ na „is made of“ a „are made of“. U počasí se střídá kladná a záporná věta, například „It rains“ a „It doesn't rain“.
 - Modální slovesa can, could, may, might, must, ought, shall, should, will a would se procvičují pouze v překladech. Totéž platí pro minulou vazbu „used to“ a sloveso „afford“, které se v tomto významu běžně pojí s „can“ nebo „could“.
 - Běžné losování přeskočí slovesa z šesti posledních tahů, pokud má jinou možnost. Časté vzory dostanou místo průběžně i při malé váze. Plánované opravy mají přednost.
-- Detail tématu řadí karty podle počtu chyb v uchované historii. Při shodě rozhoduje vyšší podíl chyb. Cílené kolo vybírá z prvních deseti položek v původním směru. Mezi stejnými otázkami jsou tři další tahy. Každý čtvrtý tah doplňuje jiná karta tématu. „Procvičit moje chyby“ se týká jen otevřené oblasti ve statistikách. Hodnocení se uloží. Po dvanácti odpovědích nebo volbou „Zpět k otázce“ se vrátíš k rozdělané otázce s původním výběrem oblastí a směru.
+- Detail tématu řadí karty podle počtu chyb v uchované historii. Při shodě rozhoduje vyšší podíl chyb. „Procvičit moje chyby“ připraví 6–39 otázek podle počtu chybných karet v otevřené oblasti. Vybere až 30 nejčastěji chybných karet v původním směru a proloží je dalšími otázkami z téže oblasti. Hodnocení se uloží. Po skončení kola nebo volbou „Zpět k otázce“ se vrátíš k rozdělané otázce.
 - U sloves get, learn a shine se po odkrytí ukáže poznámka k variantám. Podklady uvádí [Cambridge Grammar](https://dictionary.cambridge.org/grammar/british-grammar/british-english) a [heslo shine](https://dictionary.cambridge.org/dictionary/english/shine).
 
 ## Jak ladit výběr
@@ -132,6 +146,10 @@ Při srovnání variant měň jeden parametr a použij stejné výchozí histori
 
 Nastavení otevřeš ozubeným kolečkem vpravo nahoře. Dev stats rozbalíš pod přehledem témat. Zavření tě vrátí ke stejné otázce. Pro ladění rozlišuj tři rozsahy.
 
+U aktuální otázky najdeš ID karty, pojmu i dovednosti, obtížnost 1–30, oblast a směr, text zadání a řešení, označení CEFR se zdrojem a případné tematické štítky. Pokrok hráče zahrnuje až sedm známek, fázi a termín opakování. Ze známek se počítá váha otázky. V katalogu můžeš hledat podle textu, ID, oblasti, CEFR nebo štítku a řadit podle obtížnosti.
+
+Všechny karty mají označení CEFR. „Cambridge“ u překladových karet označuje seznam, ze kterého bylo heslo převzato. Hodnota se může lišit od úrovně, na které se s daným významem žák setká poprvé. Ostatní přiřazení jsou autorské odhady podle běžnosti, významu a náročnosti spojení nebo tvaru. Věty v přítomném čase zohledňují obtížnost použité slovní zásoby, takže pokročilejší označení může mít i věta s jednoduchou gramatikou. Model učení pracuje s interní obtížností od 1 do 30.
+
 - **Počítadlo profilu** ukládá dvojici `[věděl, nevěděl]` pod klíčem `knowledge-beam.english.v2:<profil>:counts`. Počítá každé hodnocení včetně oprav od zavedení této funkce. Starší odpovědi nelze přesně dopočítat. Počítadlo a bajt karty se zapisují samostatně, při chybě zápisu se mohou rozcházet.
 - **Od načtení stránky** zahrnuje i změny tématu. Úspěšné opravy jsou počet odpovědí „věděl“ při plánované opravě dělený počtem všech hodnocených oprav. Obnovení stránky tato čísla vynuluje.
 - **Pokrytí témat** zahrnuje každé ID s historií právě jednou. Procento ve sloupci „Chybovost“ je podíl chyb mezi všemi uchovanými odpověďmi tématu včetně odhadů z v1. Karta se sedmi známkami tedy přispívá sedmkrát víc než karta s jednou.
@@ -153,15 +171,19 @@ U hosta bez bajtu v2 hledá `legacyHistory` původní JSON podle kategorie, angl
 
 ### Rozšíření obsahu a formátu
 
-Každá věta na doplnění slovesa má v `translations.js` český překlad pod ID karty. Překlady dvojic vět přidej pod ID první věty. Původní frázová slovesa je načítají z `phrasal.js`, všechna slovesa B1 z `preliminary-sentences.js`. Zvláštní podměty B1 určuje `preliminarySubjects` podle ID významu.
+Každá věta na doplnění slovesa má v `translations.js` český překlad pod ID karty. Překlady dvojic vět přidej pod ID první věty. Původní frázová slovesa je načítají z `phrasal.js`, slovesa B1 z `preliminary-sentences.js` a nové věty z Pre A1, A1 a praktické sady ze `supplemental-sentences.js`. Podměty určuje `preliminarySubjects` nebo `supplementalSubjects` podle ID významu.
 
-První číslo řádku je trvalé počáteční ID. Pořadí ani pravopis na v2 nemají vliv. Při změně významu přiděl nové ID. Vyřazená ID nikdy znovu nepoužívej. Pro další blok použij **16000** a vyšší ID. Původní věty mají rezervováno 1000–1859 a dovednosti 2000–2859 a 2900–2902. A2 má vyhrazeno 3000–3999 pro překlady, 4000–4999 pro věty a 5000–5999 pro jejich dovednosti. První sada frázových sloves má ve stejném pořadí rezervováno 6000–6999, 7000–7999 a 8000–8999. Při přidání aktualizuj počty a ověř unikátnost ID i sdílení termínů v testech.
+První číslo řádku je trvalé počáteční ID. Pořadí ani pravopis na v2 nemají vliv. Při změně významu přiděl nové ID. Vyřazená ID nikdy znovu nepoužívej. Pro další blok použij **23000** a vyšší ID. Původní věty mají rezervováno 1000–1859 a dovednosti 2000–2859 a 2900–2902. A2 má vyhrazeno 3000–3999 pro překlady, 4000–4999 pro věty a 5000–5999 pro jejich dovednosti. První sada frázových sloves má ve stejném pořadí rezervováno 6000–6999, 7000–7999 a 8000–8999. Při přidání aktualizuj počty a ověř unikátnost ID i sdílení termínů v testech.
 
 B1 využívá 9000–9799 pro slovesa a 9800–9999 pro frázová slovesa. Věty mají 10000–10999 a jejich dovednosti 11000–11999. Přídavná jména mají 12000–12999 a podstatná 13000–15999.
 
+Pre A1, A1 a praktická sada využívají 16000–16999, věty 17000–17999 a jejich dovednosti 18000–18999. Předložková spojení mají překlady v rozsahu 19000–19999. B2 využívá 20000–20499 pro překlady, 21000–21499 pro věty a 22000–22499 pro jejich dovednosti. Rozsahy 20500–20999, 21500–21999 a 22500–22999 jsou rezervované pro vyřazenou sadu C1. Její ID se znovu nepoužívají.
+
+Registr `vocabularySources` spojuje moduly podle témat a může dodat `cefr` a `cefrSource`. Odhady u starší slovní zásoby využívají základní obtížnost s výjimkami podle jednotlivých významů. Gramatické karty mají vždy `cefrSource: "estimate"`. Za volitelným českým zvýrazněním může být pole `tags` s hodnotami `small-talk`, `travel`, `emergencies`, `shopping`, `food`, `health`, `everyday` a `work`. Štítky slouží jako metadata a nemění výběr karet.
+
 | Zdroj | Rezervace na řádek |
 |---|---|
-| `flyers.js`, `phrasal.js`, `preliminary.js`, `preliminary-adjectives.js`, `preliminary-nouns.js` | 2 ID pro oba směry. Druhé číslo je základní obtížnost. U sloves rezervuj také oba tvary vět na +1000 a +1001 a jejich dovednosti na +2000 a +2001. |
+| Doplňkové moduly v `vocabularySources` | 2 ID pro oba směry. Druhé číslo je základní obtížnost. U sloves rezervuj také oba tvary vět na +1000 a +1001 a jejich dovednosti na +2000 a +2001. |
 | `content.js` – verbs, adjectives | 4 ID. +0 a +1 pro hlavní slovo, +2 a +3 pro podstatné jméno. V každé dvojici je první směr do AJ. |
 | `content.js` – extraVerbs, extraAdjectives | 2 ID pro oba směry. Sloveso bez staršího vzoru má navíc dvě věty s ID +1000 a +1001. Stejná rezervace pro věty platí i u sloves se čtyřmi ID. |
 | nouns | 2 ID pro oba směry |

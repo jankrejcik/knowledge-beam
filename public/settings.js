@@ -1,5 +1,5 @@
 import { progress } from "./progress.js";
-import { areaChoice, focusLength, selectedTopics, topicKey, vocabulary } from "./lesson.js";
+import { areaChoice, catalog, focusLength, selectedTopics, topicKey, vocabulary } from "./lesson.js";
 import { starts, startGroups, suggestIrregular, today } from "./learning.js";
 
 const $ = id => document.getElementById(id);
@@ -21,7 +21,7 @@ export function setupTopics(players, restart, stopAudio) {
     $("topic").value = key;
     $("topic").title = label;
     const short = { nouns: "Podst. jm.", verbs: "Slovesa", adjectives: "Příd. jm.", phrasal: "Fráz. slovesa",
-      be: "Be", present: "Tvary sloves", irregular: "Nepravidelná" };
+      prepositions: "Předložky", be: "Be", present: "Tvary sloves", irregular: "Nepravidelná" };
     $("topicText").textContent = summaries[key] || (topics.length === 1 ? label :
       topics.length === 2 ? topics.map(t => short[t]).join(" + ") : `Vybráno ${topics.length} z ${inputs.length}`);
     $("topic").setAttribute("aria-label", "Co procvičíme? " + label);
@@ -88,6 +88,13 @@ function percent(count, total) {
   return rounded + " %";
 }
 
+function cefrLabel(card) {
+  if (!card.cefr) return "–";
+  if (card.cefrSource === "cambridge") return `${card.cefr} (seznam Cambridge)`;
+  if (card.cefrSource === "estimate") return `${card.cefr} (odhad)`;
+  return card.cefr;
+}
+
 function showByte(review, card) {
   const { key, offset, pageSize, stored, value, source } = review.inspect(card);
   const hex = n => "0x" + n.toString(16).padStart(2, "0").toUpperCase();
@@ -135,6 +142,23 @@ function showStats(review, card, groups) {
   const when = !plan.day ? "Zatím bez termínu" : days <= 0 ? "K opakování" : days === 1 ? "Zítra" : "Za " + days + (days < 5 ? " dny" : " dní");
   $("skillInfo").textContent = `Pojem #${card.concept} · dovednost #${card.skill} · obtížnost ${card.level}/30 · ${when}`;
   $("cardPrompt").textContent = card.forms ? card.base + " · " + card.cs : $("prompt").textContent;
+  const metadata = [
+    ["Anglicky", card.forms?.join(" · ") ?? card.en],
+    ["Česky", card.cs],
+    ["Odpověď", card.answer],
+    ["Pravidlo", card.rule],
+    ["Výuková oblast", card.track],
+    ["CEFR", cefrLabel(card)],
+    ["Tematické štítky", card.tags?.join(", ") || "–"],
+    ["Fáze opakování", plan.day ? plan.stage : "–"],
+  ];
+  $("cardMetadata").replaceChildren(...metadata.filter(([, value]) => value != null).flatMap(([label, value]) => {
+    const term = document.createElement("dt");
+    const definition = document.createElement("dd");
+    term.textContent = label;
+    definition.textContent = value;
+    return [term, definition];
+  }));
   const grades = review.grades(card);
   $("grades").replaceChildren(...grades.map(known => {
     const item = document.createElement("span");
@@ -155,11 +179,12 @@ function showMistakes(group) {
   $("categoryStats").textContent = `Probráno ${group.seen}/${group.size} · Chybovost ${percent(group.missed, group.attempts)}`;
   $("lastPlayed").textContent = group.last ? "Naposledy " + new Date(group.last).toLocaleDateString("cs")
     : group.seen ? "Datum posledního tréninku neznáme." : "Zatím bez tréninku.";
-  $("focus").disabled = !group.mistakes.length;
-  $("focus").textContent = `Procvičit moje chyby · ${focusLength} otázek`;
+  const length = focusLength(group.mistakes.length);
+  $("focus").disabled = !length;
+  $("focus").textContent = length ? `Procvičit moje chyby · ${length} otázek` : "Procvičit moje chyby";
   const direction = vocabulary.includes(group.topic) ? " v původním směru překladu" : "";
   $("focusInfo").textContent = group.mistakes.length
-    ? `Zopakuješ si chyby${direction} i další otázky jen z této oblasti. Po ${focusLength} odpovědích se automaticky vrátíš k rozdělané otázce. Kdykoli můžeš zvolit „Zpět k otázce“. Výběr oblastí se nezmění.`
+    ? `Zopakuješ si chyby${direction} i další otázky z této oblasti. Po ${length} odpovědích se vrátíš k rozdělané otázce. Kdykoli můžeš zvolit „Zpět k otázce“.`
     : group.seen ? "V posledních pokusech nemáš žádné chyby." : "Nejdřív si vyzkoušej pár otázek.";
   $("mistakes").replaceChildren(...group.mistakes.map(({ card, errors, count }) => {
     const row = document.createElement("li");
@@ -174,7 +199,63 @@ function showMistakes(group) {
   }));
 }
 
+function setupQuestionCatalog() {
+  const search = $("catalogSearch");
+  const sort = $("catalogSort");
+  const previous = $("catalogPrevious");
+  const next = $("catalogNext");
+  const pageSize = 30;
+  const normalize = text => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+  let entries, matches;
+  let page = 0;
+
+  function showPage() {
+    const start = page * pageSize;
+    const end = Math.min(start + pageSize, matches.length);
+    $("catalogCount").textContent = matches.length ? `${start + 1}–${end} z ${matches.length}` : "Žádné otázky";
+    previous.disabled = !page;
+    next.disabled = end >= matches.length;
+    $("catalogResults").replaceChildren(...matches.slice(start, end).map(({ card, detail }) => {
+      const row = document.createElement("li");
+      const label = document.createElement("span");
+      const info = document.createElement("small");
+      label.textContent = card.forms?.join(" · ") ?? card.en;
+      info.textContent = detail + " · " + card.cs;
+      row.append(label, info);
+      return row;
+    }));
+  }
+
+  function update() {
+    entries ??= catalog().flatMap(({ topic, cards }) => {
+      const name = topicName(topic);
+      return cards.map(card => {
+        const direction = card.reverse === undefined ? "" : card.reverse ? "AJ → ČJ" : "ČJ → AJ";
+        const detail = [`#${card.id}`, name, direction, `${card.level}/30`, card.cefr && cefrLabel(card), ...(card.tags ?? [])]
+          .filter(Boolean).join(" · ");
+        const key = normalize([detail, card.en, card.cs, card.english, card.czech, card.prompt,
+          card.forms?.join(" "), card.track, "#" + card.concept].join(" "));
+        return { card, detail, key };
+      });
+    });
+    const terms = normalize(search.value).trim().split(/\s+/);
+    const order = Number(sort.value);
+    matches = entries.filter(entry => terms.every(term => entry.key.includes(term)))
+      .sort((a, b) => order * (a.card.level - b.card.level) || a.card.id - b.card.id);
+    page = 0;
+    showPage();
+  }
+
+  $("questionCatalog").ontoggle = event => {
+    if (event.currentTarget.open && !entries) update();
+  };
+  search.oninput = sort.onchange = update;
+  previous.onclick = () => { page--; showPage(); };
+  next.onclick = () => { page++; showPage(); };
+}
+
 export function setupSettings({ players, getCard, switchPlayer, train, syncMode, voices, stopAudio, previewVoice, restart }) {
+  setupQuestionCatalog();
   const dialog = $("stats");
   const intro = $("intro");
   const firstHint = offerStarts($("firstLevel"), $("firstHint"));

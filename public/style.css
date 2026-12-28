@@ -238,6 +238,14 @@ dialog h2 { font-size: 1.65rem; margin: 0 }
 #stats .topicRow progress { display: block; height: 6px; margin-top: 4px }
 #stats button.topicRow::after { content: "›"; font-size: 1.25rem }
 #stats button.topicRow.current { background: #729d942b }
+#cardMetadata { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px }
+#cardMetadata dd { margin: 0; overflow-wrap: anywhere }
+#cardMetadata dt { font-weight: 600 }
+#questionCatalog label { margin-top: 8px }
+#catalogSearch { width: 100%; margin-top: 6px; padding: 8px; border: 1px solid #819a96; border-radius: 10px; font: inherit }
+#catalogResults { padding-inline-start: 1.25rem }
+#catalogResults li + li { margin-top: .55rem }
+#catalogResults small { display: block; padding: 0; background: none; font-weight: 400 }
 #mistakes { padding-left: 24px; overflow-wrap: anywhere }
 #mistakes li { border-top: 1px solid #819a9644; padding: 10px 0; font-weight: 600 }
 #mistakes small { display: block; background: transparent; padding: 3px 0; font-weight: 400 }

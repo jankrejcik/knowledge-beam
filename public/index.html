@@ -88,6 +88,7 @@
         <label><input type="checkbox" value="verbs"><span>Slovesa</span></label>
         <label><input type="checkbox" value="phrasal"><span>Frázová slovesa</span></label>
         <label><input type="checkbox" value="adjectives"><span>Přídavná jména</span></label>
+        <label><input type="checkbox" value="prepositions"><span>Předložkové vazby</span></label>
       </fieldset>
       <fieldset>
         <legend>Přítomný čas</legend>
@@ -238,6 +239,7 @@
     <p id="cardInfo"></p>
     <p id="skillInfo"></p>
     <p id="cardPrompt"></p>
+    <dl id="cardMetadata"></dl>
     <div id="grades"></div>
     <p id="cardWeight"></p>
     <details>
@@ -249,6 +251,22 @@
       <p class="note">Zleva je první 1 zarážka. Za ní následují odpovědi od nejstarší po nejnovější. 1 = věděl, 0 = nevěděl. Samé nuly značí prázdnou historii.</p>
     </details>
     <p class="note">U starších dat z v1 je pořadí odhadnuté.</p>
+    <details id="questionCatalog">
+      <summary>Katalog otázek</summary>
+      <label for="catalogSearch">Hledat text, oblast, CEFR, štítek nebo ID</label>
+      <input id="catalogSearch" type="search">
+      <label for="catalogSort">Řadit podle obtížnosti</label>
+      <select id="catalogSort">
+        <option value="1">Od nejlehčích</option>
+        <option value="-1">Od nejtěžších</option>
+      </select>
+      <p id="catalogCount" role="status"></p>
+      <ul id="catalogResults"></ul>
+      <div class="playerRow">
+        <button id="catalogPrevious" type="button">Předchozí</button>
+        <button id="catalogNext" type="button">Další</button>
+      </div>
+    </details>
     </details>
     </div>
     <div id="detail" hidden>

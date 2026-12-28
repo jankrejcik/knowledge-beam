@@ -17,7 +17,7 @@ let playback, pending;
 let paused;
 const voices = () => synth?.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) || [];
 const hintThresholdMs = 450;
-const swipeDelayMs = 1000;
+const swipeDelayMs = 450;
 const swipeDistance = 42;
 const gestureLabel = "→ Věděl jsem    ↑ Nevěděl jsem";
 const swipeLabel = () => swipeTimer ? "Zkontroluj odpověď" : gestureLabel;
@@ -33,7 +33,7 @@ function playAnswer(rate = 0.9) {
   speak(answerSpeech(card), rate);
 }
 
-function speak(parts, rate = 0.9) {
+function speak(text, rate = 0.9) {
   stopAudio();
   let retries = 10;
   function start() {
@@ -48,17 +48,15 @@ function speak(parts, rate = 0.9) {
       $("status").textContent = "Prohlížeč nenabízí anglický hlas. Zkus jiný prohlížeč.";
       return;
     }
-    const queue = (Array.isArray(parts) ? parts : [parts]).map(text => new SpeechSynthesisUtterance(text));
-    playback = queue;
-    for (const audio of queue) {
-      audio.voice = voice;
-      audio.lang = voice.lang;
-      audio.rate = rate;
-      audio.onerror = () => {
-        if (playback === queue) $("status").textContent = "Přehrání se nezdařilo. Zkus to znovu.";
-      };
-      synth.speak(audio);
-    }
+    const audio = new SpeechSynthesisUtterance(text);
+    playback = audio;
+    audio.voice = voice;
+    audio.lang = voice.lang;
+    audio.rate = rate;
+    audio.onerror = () => {
+      if (playback === audio) $("status").textContent = "Přehrání se nezdařilo. Zkus to znovu.";
+    };
+    synth.speak(audio);
   }
   start();
 }
@@ -74,7 +72,7 @@ function firstTip() {
   if (!visible) return;
   $("tipAction").textContent = buttons()
     ? "Stiskni tlačítko a pusť ho. Pak vyber „Věděl jsem“ nebo „Nevěděl jsem“."
-    : "Drž tlačítko. Po sekundě táhni → věděl jsem, ↑ nevěděl jsem. Pak pusť.";
+    : "Drž tlačítko. Až se objeví šipky, táhni → věděl jsem, ↑ nevěděl jsem. Pak pusť.";
   $("tipMode").textContent = buttons()
     ? "Tažení zapneš vpravo nahoře v nastavení → Ovládání."
     : "Dvě tlačítka zapneš vpravo nahoře v nastavení → Ovládání.";
@@ -126,7 +124,7 @@ function nextCard(grade) {
   if (next.done) return returnToPractice();
   card = next.value;
   if (paused) {
-    $("trainingText").textContent = `Chyby · ${topicName(card.topic)} · ${++paused.turn}/${focusLength}`;
+    $("trainingText").textContent = `Chyby · ${topicName(card.topic)} · ${++paused.turn}/${paused.length}`;
   }
   displayCard();
 }
@@ -403,6 +401,7 @@ function train(topic, mistakes) {
   // Keep the original question, pending retries and direction sequence intact.
   paused ??= { deck, card };
   paused.turn = 0;
+  paused.length = focusLength(mistakes.length);
   deck = focusRound(topic, mistakes);
   $("practiceOptions").hidden = true;
   $("training").hidden = false;

@@ -9,12 +9,12 @@ import { progress, recommend } from "../public/progress.js";
 const cards = catalog().flatMap(g => g.cards);
 const byId = id => cards.find(c => c.id === id);
 
-test("all seven area choices honour both the selection and translation direction", () => {
+test("all starting area choices honour both the selection and translation direction", () => {
   const review = createReview("guest", memory());
   assert.equal(areaChoice(false, false, false), null);
   for (let mask = 1; mask <= 7; mask++) {
     const topic = areaChoice(mask & 1, mask & 2, mask & 4);
-    const expected = [...(mask & 1 ? ["verbs","nouns","adjectives","phrasal"] : []),
+    const expected = [...(mask & 1 ? ["verbs","nouns","adjectives","phrasal","prepositions"] : []),
       ...(mask & 2 ? ["be","present"] : []), ...(mask & 4 ? ["irregular"] : [])];
     assert.deepEqual(selectedTopics(topic), expected);
     for (const adaptive of [true,false]) {
@@ -44,7 +44,7 @@ test("all non-empty topic selections round trip and only draw checked topics", (
 test("3:1 applies across topics, ignoring grammar and keeping the direction of retries", () => {
   for (const adaptive of [true, false]) {
     const review = createReview("guest", memory());
-    for (const key of ["all", "adjectives", "phrasal", "verbs,nouns,be", "random"]) {
+    for (const key of ["all", "adjectives", "phrasal", "prepositions", "verbs,nouns,be", "random"]) {
       const deck = practice(key, "mix", review, adaptive);
       let grade, batch = [];
       for (let i=0; i<130; i++) {
@@ -139,13 +139,16 @@ test("the first ten phrasal verbs keep their targets and permanent IDs", () => {
 test("all concepts have levels and permanent skills, forms share dates but not errors", () => {
   const skills = new Map();
   for (const card of cards) {
-    assert.ok(card.level >= 1 && card.level <= 30);
+    assert.ok(Number.isInteger(card.level) && card.level >= 1 && card.level <= 30);
+    assert.match(card.cefr, /^(Pre A1|A1|A2|B1|B2)$/);
+    assert.match(card.cefrSource, /^(cambridge|estimate)$/);
+    if (card.base) assert.equal(card.cefrSource, "estimate");
     assert.ok(Number.isInteger(card.concept));
     const key = [card.track, card.concept, card.answer].join("/");
     if (skills.has(card.skill)) assert.equal(skills.get(card.skill), key);
     skills.set(card.skill, key);
   }
-  assert.equal(skills.size, 7814);
+  assert.equal(new Set(cards.filter(card => card.id < 16000).map(card => card.skill)).size, 7814);
   assert.equal(byId(184).concept, byId(559).concept);
   assert.equal(byId(184).concept, byId(1184).concept);
   assert.equal(new Set([184,185,186,187,559,1184,1185].map(id=>byId(id).skill)).size, 7);
@@ -154,6 +157,18 @@ test("all concepts have levels and permanent skills, forms share dates but not e
   assert.equal(review.learning.schedule(byId(649).skill).day, today());
   assert.deepEqual(review.grades(byId(649)), []);
   assert.equal(review.learning.schedule(byId(636).skill).day, 0);
+});
+
+test("successful recall near the upper end keeps the adaptive estimate at most 30", () => {
+  const card = byId(21210);
+  const storage = memory();
+  storage.setItem("knowledge-beam.english.v2:guest:levels",
+    JSON.stringify({ start: "harder", baseline: 21, count: 0, levels: { [card.track]: 29.99 } }));
+  const review = createReview("guest", storage);
+  assert.equal(review.learning.level(card.track), 29.99);
+  review.record(card, "known");
+  assert.equal(review.learning.level(card.track), 30);
+  assert.equal(createReview("guest", storage).learning.level(card.track), 30);
 });
 
 test("calendar intervals, no credit for a retry or early repetition, missed recall resets", t => {

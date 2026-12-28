@@ -21,11 +21,11 @@ test("each present-tense prompt has a complete Czech sentence", () => {
   assert.equal(byId(7006).cs, "Letadlo vzlétá v poledne.");
 });
 
-test("speech separates pronouns from be without changing the displayed sentence", () => {
-  assert.deepEqual(answerSpeech(byId(540)), ["Are. We", "are almost there."]);
-  assert.deepEqual(answerSpeech(byId(893)), ["Are. We", "are on the bus."]);
+test("speech reads the full be answer followed by an uninterrupted example", () => {
+  assert.equal(answerSpeech(byId(540)), "Are. We are almost there.");
+  assert.equal(answerSpeech(byId(893)), "Are. We are on the bus.");
   assert.equal(byId(893).en, "We are on the bus.");
-  assert.deepEqual(answerSpeech(byId(1732)), ["Is. He", "is on time."]);
+  assert.equal(answerSpeech(byId(1732)), "Is. He is on time.");
   assert.equal(answerSpeech(byId(535)), "Are. The engines are ready.");
   assert.equal(answerSpeech(byId(638)), "Have. We have a bike.");
   assert.equal(answerSpeech(byId(6000)), "Get up. Get up at seven.");

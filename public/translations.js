@@ -1,5 +1,6 @@
 import { phrasalTranslations } from "./phrasal.js";
 import { preliminaryTranslations } from "./preliminary-sentences.js";
+import { supplementalTranslations } from "./supplemental-sentences.js";
 
 // Czech sentences use the permanent IDs of the English prompts.
 export const translations = new Map([
@@ -235,6 +236,7 @@ for (const [id, first, second] of [
   [4732, "Anna si přeje štěně.", "Moji kamarádi si přejí štěně."],
   ...phrasalTranslations,
   ...preliminaryTranslations,
+  ...supplementalTranslations,
 ]) {
   translations.set(id, first);
   translations.set(id + 1, second);

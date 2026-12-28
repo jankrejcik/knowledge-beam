@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { celebrationLevel, createReview } from "../public/review.js";
-import { catalog, focusRound, practice } from "../public/lesson.js";
+import { catalog, focusLength, focusRound, practice, vocabulary } from "../public/lesson.js";
 import { createPlayers } from "../public/players.js";
 import { progress, recommend } from "../public/progress.js";
 
@@ -32,9 +32,6 @@ test("stats distinguish stored bytes, session retries and lifetime counters", ()
   assert.equal(offset, 5);
   assert.equal(stored, 13);
   assert.deepEqual(reload.grades(card), [true, false, true]);
-  const cards = catalog().flatMap(group => group.cards);
-  assert.equal(cards.length, 7919);
-  assert.equal(new Set(cards.map(item => item.id)).size, cards.length);
 });
 
 function take(topic, count, direction = "en") {
@@ -43,9 +40,17 @@ function take(topic, count, direction = "en") {
 }
 
 test("all permanent IDs are unique, including directions", () => {
-  const cards = [...take("all", 3168), ...take("all", 3168, "cs"), ...take("be", 30),
-    ...take("present", 1466), ...take("irregular", 87)];
-  assert.deepEqual(cards.map(c => c.id).sort((a,b) => a-b), catalog().flatMap(g => g.cards.map(c => c.id)).sort((a,b) => a-b));
+  const groups = catalog();
+  const vocabularyPerDirection = groups.filter(group => vocabulary.includes(group.topic))
+    .reduce((count, group) => count + group.cards.length / 2, 0);
+  const grammar = groups.filter(group => !vocabulary.includes(group.topic));
+  const cards = [...take("all", vocabularyPerDirection), ...take("all", vocabularyPerDirection, "cs"),
+    ...grammar.flatMap(group => take(group.topic, group.cards.length))];
+  const ids = cards.map(c => c.id).sort((a, b) => a - b);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(ids.filter(id => id < 16000).length, 7919);
+  assert.equal(ids.filter(id => id < 20000).length, 8351);
+  assert.deepEqual(ids, groups.flatMap(group => group.cards.map(c => c.id)).sort((a,b) => a-b));
   assert.deepEqual(cards.map(c => c.id).filter(id => id < 732).sort((a,b) => a-b), Array.from({length:732}, (_,i) => i));
   const store = memory();
   const review = createReview("guest", store);
@@ -104,6 +109,29 @@ test("neutral phrases match both directions and retain the original v1 history",
     }
   }
   assert.ok(translations.some(c => c.cs === "umýt si ruce" && c.en === "wash your hands"));
+});
+
+test("shorter phrases and generated sentences retain their old v1 history", () => {
+  const byId = new Map(catalog().flatMap(g => g.cards.map(c => [c.id, c])));
+  const examples = [
+    [19054, "en", "arrive on time for the lesson", "arrive on time"],
+    [19055, "cs", "arrive on time for the lesson", "arrive on time"],
+    [6015, "cs", "look up a word in a dictionary", "look up a word"],
+    [7014, "grammar", "Anna looks up a word in a dictionary.", "Anna looks up a word."],
+  ];
+  for (const [id, category, old, current] of examples) {
+    const store = memory();
+    const review = createReview("guest", store);
+    const card = byId.get(id);
+    assert.equal(card.en, current);
+    const key = "knowledge-beam.english.v1:" + JSON.stringify([category, old, card.english]);
+    store.setItem(key, JSON.stringify({ known: 0, missed: 1, last: "missed" }));
+    assert.deepEqual(review.grades(card), [false]);
+    assert.equal(review.inspect(card).stored, null);
+    assert.ok(review.record(card, "known"));
+    assert.deepEqual(review.grades(card), [false, true]);
+    assert.ok(store.getItem(key));
+  }
 });
 
 test("blocked storage keeps session feedback", () => {
@@ -185,7 +213,7 @@ test("random prioritises missed cards within each topic", t => {
 
 test("cross-topic coverage, focus text and original have IDs", () => {
   const groups = Object.fromEntries(catalog().map(({topic,cards}) => [topic,cards]));
-  for (const card of [...groups.verbs, ...groups.nouns, ...groups.adjectives, ...groups.phrasal]) {
+  for (const card of [...groups.verbs, ...groups.nouns, ...groups.adjectives, ...groups.phrasal, ...groups.prepositions]) {
     assert.ok(card.focus && card.prompt.includes(card.focus), card.prompt);
   }
   const ask = groups.verbs.find(c => c.id === 57);
@@ -212,7 +240,8 @@ test("nearby variants are deferred even if the weighted order clusters them", t 
 test("mastered have cards cannot collect at the end of the deck", t => {
   t.mock.method(Math, "random", () => 0.5);
   const deck = practice("present", "mix", { weight: card => card.base === "have" ? 0.18 : 5 });
-  const cards = Array.from({length: 1466}, () => deck.next("known").value);
+  const { cards: present } = catalog().find(group => group.topic === "present");
+  const cards = Array.from({length: present.length}, () => deck.next("known").value);
   let last = -7;
   for (const [i, card] of cards.entries()) {
     if (card.base === "have") {
@@ -264,7 +293,7 @@ test("recommendation prefers untouched, stale and then most error-prone topics",
   assert.equal(recommend(groups, now).group, second);
 });
 
-test("focus starts with the worst direction, spaces a single target and ends after twelve", () => {
+test("focus starts with the worst direction and spaces a single target in a short round", () => {
   const review = createReview("guest", memory());
   const cards = take("verbs", 2, "cs");
   review.record(cards[1], "missed");
@@ -273,11 +302,26 @@ test("focus starts with the worst direction, spaces a single target and ends aft
   const verbs = progress(review).find(group => group.topic === "verbs");
   assert.deepEqual([verbs.seen, verbs.missed, verbs.attempts], [2, 2, 3]);
   const deck = focusRound("verbs", verbs.mistakes);
-  const batch = Array.from({length: 12}, () => deck.next("known").value);
+  assert.equal(focusLength(0), 0);
+  assert.equal(focusLength(verbs.mistakes.length), 6);
+  const batch = Array.from({length: focusLength(verbs.mistakes.length)}, () => deck.next("known").value);
   assert.ok(batch.every(c => c.focused && c.topic === "verbs"));
-  assert.deepEqual(batch.flatMap((c,i) => c.id === cards[1].id ? [i] : []), [0,4,8]);
+  assert.deepEqual(batch.flatMap((c,i) => c.id === cards[1].id ? [i] : []), [0,4]);
   assert.equal(deck.next("known").done, true);
   review.record(cards[0], "missed");
   const ranked = progress(review).find(g => g.topic === "verbs").mistakes;
   assert.deepEqual(ranked.map(m => m.errors), [2,1]);
+  const opposite = catalog().find(group => group.topic === "verbs").cards.find(card => card.id === cards[1].id - 1);
+  const paired = [...focusRound("verbs", [{ card: cards[1] }, { card: opposite }])];
+  assert.equal(paired.findIndex(card => card.id === opposite.id), 4);
+});
+
+test("focus grows for larger backlogs and reaches each of the top thirty mistakes", () => {
+  const verbs = catalog().find(group => group.topic === "verbs").cards;
+  const mistakes = verbs.slice(0, 40).map(card => ({ card }));
+  const batch = [...focusRound("verbs", mistakes)];
+  assert.equal(batch.length, 39);
+  assert.equal(batch.length, focusLength(mistakes.length));
+  const ids = new Set(batch.map(card => card.id));
+  for (const { card } of mistakes.slice(0, 30)) assert.ok(ids.has(card.id));
 });

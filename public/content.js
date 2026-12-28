@@ -1,6 +1,21 @@
 import { flyers } from "./flyers.js";
 import { phrasal } from "./phrasal.js";
 import { preliminary } from "./preliminary.js";
+import { starters, movers } from "./starters-movers.js";
+import { practical } from "./practical.js";
+import { prepositions } from "./prepositions.js";
+import { upperIntermediate } from "./advanced.js";
+
+export const vocabularySources = [
+  [flyers, "A2"],
+  [{ phrasal }],
+  [preliminary, "B1"],
+  [starters, "Pre A1"],
+  [movers, "A1"],
+  [practical],
+  [{ prepositions }],
+  [upperIntermediate, "B2", "estimate"],
+];
 
 // ID, English phrase, Czech verb, object, dictionary form, optional focus without preposition.
 // Permanent first card ID per row (4 slots). Never renumber or reuse.
@@ -309,10 +324,12 @@ export function words(topic) {
       entries.push({ id, en, czech, cs, english: en.split(" ")[1], inflected: cs.split(" ")[0] });
     }
   }
-  const supplement = topic === "phrasal" ? phrasal : flyers[topic] ?? [];
-  for (const rows of [supplement, preliminary[topic] ?? []]) {
-    for (const [id, , english, czech, en, cs, inflected = czech] of rows) {
-      entries.push({ id, english, czech, en, cs, inflected });
+  for (const [source, cefr, cefrSource = "cambridge"] of vocabularySources) {
+    for (const [id, , english, czech, en, cs, inflected = czech, tags] of source[topic] ?? []) {
+      const entry = { id, english, czech, en, cs, inflected };
+      if (cefr) Object.assign(entry, { cefr, cefrSource });
+      if (tags) entry.tags = tags;
+      entries.push(entry);
     }
   }
   return entries;

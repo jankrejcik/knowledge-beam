@@ -1,11 +1,9 @@
-import { words } from "./content.js";
-import { flyers } from "./flyers.js";
-import { phrasal } from "./phrasal.js";
-import { preliminary } from "./preliminary.js";
+import { vocabularySources, words } from "./content.js";
 
 // Estimated difficulty for the target in its phrase. Keys are permanent vocabulary
 // IDs, independent of spelling, display order and the learner's choice of book.
 const levels = new Map();
+const sourcedCefr = new Map();
 function band(level, ...ids) {
   for (const id of ids) {
     if (levels.has(id)) throw Error("Duplicate level for " + id);
@@ -36,8 +34,13 @@ band(24, 2, 16, 40, 44, 48, 358, 374, 328, 348);
 band(26, 18, 324, 356);
 band(28, 352, 360);
 
-for (const entries of [...Object.values(flyers), phrasal, ...Object.values(preliminary)]) {
-  for (const [id, level] of entries) band(level, id);
+for (const [source, cefr, cefrSource = "cambridge"] of vocabularySources) {
+  for (const entries of Object.values(source)) {
+    for (const [id, level] of entries) {
+      band(level, id);
+      if (cefr) sourcedCefr.set(id, { cefr, cefrSource });
+    }
+  }
 }
 
 // Keep irregular forms and older patterns tied to the first meaning of a verb.
@@ -53,6 +56,58 @@ const beLevels = new Map([
 ]);
 
 export const clampLevel = n => Math.max(1, Math.min(30, n));
+
+// Editorial exceptions for familiar vocabulary, published phrases and common irregular forms.
+// The remaining original vocabulary uses its base difficulty as a rough estimate.
+const estimates = {
+  "Pre A1": [56, 58, 60, 62, 74, 76, 80, 82, 88, 90, 106, 112, 116, 126, 128, 140,
+    154, 156, 178, 186, 188, 198, 214, 230, 236, 258, 266, 282, 286, 298, 310, 318,
+    322, 384, 386, 396, 416, 420, 422, 426, 430, 434, 436, 446, 466, 482,
+    732, 748, 754, 764, 772, 778, 810, 824, 830, 834, 838, 842, 856, 862, 870, 874, 876,
+    534, 544, 890, 891, 892, 893, 895, 896, 897, 898, 899, 901, 902, 903,
+    19010, 19012, 19020, 19022, 19024, 19026, 19028, 19030, 19032],
+  A1: [64, 86, 96, 100, 146, 148, 152, 162, 164, 168, 176, 180, 184, 190, 216, 226,
+    240, 244, 260, 302, 306, 314, 316, 388, 390, 408, 424, 438, 444, 452, 476, 486,
+    750, 752, 758, 760, 780, 782, 788, 796, 800, 802, 804, 812, 836, 844, 848, 850,
+    852, 882, 884, 886, 535, 536, 539, 540, 541, 543, 545, 546, 894, 900, 904,
+    6002, 6004, 6008, 16402, 16406, 16514, 16600, 16602],
+  A2: [12, 38, 530, 537, 538, 542, 547, 548, 6006, 6010, 6012,
+    16404, 16416, 16420, 16422, 16424, 16434, 16438, 16502, 16506, 16604, 16606, 16608,
+    16610, 16614, 16618, 16620, 16622, 16634, 16636, 16638, 16646, 16648,
+    19054, 19056, 19058, 19060, 19062],
+  B1: [0, 4, 16, 28, 40, 44, 48, 304, 344, 364, 374, 6014, 6016, 6018, 16652],
+  B2: [16442, 16530, 16532, 16536],
+};
+const cefrEstimates = new Map();
+for (const [cefr, ids] of Object.entries(estimates)) {
+  for (const id of ids) {
+    if (cefrEstimates.has(id)) throw Error("Duplicate CEFR estimate for " + id);
+    cefrEstimates.set(id, cefr);
+  }
+}
+
+const commonIrregular = new Set([549, 551, 555, 556, 557, 558, 559, 560, 561, 562, 563, 565, 566,
+  567, 568, 569, 570, 574, 575, 576, 579, 580, 581, 583, 584, 590, 591, 592, 598, 600, 601,
+  602, 603, 604, 607, 608, 609, 611, 615, 617, 618, 619, 620, 622, 624, 625, 628, 629, 633, 634, 635]);
+const lessCommonIrregular = new Set([552, 554, 577, 595, 596, 606, 613, 614, 616, 627]);
+
+function estimateCefr(topic, id, concept, difficulty) {
+  if (topic === "irregular") {
+    if (commonIrregular.has(id)) return "A1";
+    return lessCommonIrregular.has(id) ? "B1" : "A2";
+  }
+  if (topic === "be") return cefrEstimates.get(id);
+  if (topic === "present" && id >= 636 && id < 732) return "A1";
+  const known = sourcedCefr.get(concept)?.cefr ?? cefrEstimates.get(concept);
+  if (known) return known;
+  if (topic === "prepositions") return "A1";
+  if (concept >= 16400 && concept < 17000) return "B1";
+  if (difficulty <= 4) return "Pre A1";
+  if (difficulty <= 9) return "A1";
+  if (difficulty <= 16) return "A2";
+  if (difficulty <= 22) return "B1";
+  return "B2";
+}
 
 export function describe(card) {
   const { topic, base, reverse, id } = card;
@@ -73,7 +128,10 @@ export function describe(card) {
   } else {
     level += reverse ? -1 : 1;
   }
-  if (!Number.isInteger(level) || !Number.isInteger(skill)) throw Error("Missing metadata for " + id);
+  const source = base ? undefined : sourcedCefr.get(concept);
+  const cefr = source?.cefr ?? estimateCefr(topic, id, concept, difficulty);
+  const cefrSource = source?.cefrSource ?? "estimate";
+  if (!Number.isInteger(level) || !Number.isInteger(skill) || !cefr) throw Error("Missing metadata for " + id);
   const track = base ? topic : topic + (reverse ? ":cs" : ":en");
-  return { concept, skill, track, level: clampLevel(level) };
+  return { concept, skill, track, level: clampLevel(level), cefr, cefrSource };
 }

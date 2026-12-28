@@ -24,11 +24,66 @@ const legacyPhrases = new Map([
   ["forget the umbrella", "forget your umbrella"],
 ]);
 
+// Permanent card IDs retain the v1 keys for revised example phrases and sentences.
+const legacyExamples = new Map([
+  ["look up a word in a dictionary", 6014, 6015],
+  ["Anna looks up a word in a dictionary.", 7014],
+  ["My friends look up a word in a dictionary.", 7015],
+  ["persuade a friend to join in", 9462, 9463],
+  ["rent a bike for a day", 9550, 9551],
+  ["he used to walk to school", 9712, 9713],
+  ["walk to school with friends", 9722, 9723],
+  ["Dad persuades a friend to join in.", 10462],
+  ["The children persuade a friend to join in.", 10463],
+  ["My brother rents a bike for a day.", 10550],
+  ["We rent a bike for a day.", 10551],
+  ["He walks to school with friends.", 10722],
+  ["I walk to school with friends.", 10723],
+  ["a hotel situated by the sea", 12702, 12703],
+  ["go horse-riding in the hills", 14300, 14301],
+  ["a security guard at the gate", 15284, 15285],
+  ["get dressed before breakfast on school days", 16222, 16223],
+  ["what do you do in your free time?", 16406, 16407],
+  ["ask at the lost property office", 16414, 16415],
+  ["leave a spare key with a neighbour", 16420, 16421],
+  ["a first aid kit in the car", 16432, 16433],
+  ["a flat tyre on my bike", 16434, 16435],
+  ["tell the waiter about a food allergy", 16436, 16437],
+  ["put the leftovers in the fridge", 16440, 16441],
+  ["feel homesick on the first night", 16500, 16501],
+  ["catch up with friends over coffee", 16612, 16613],
+  ["get together with friends at the weekend", 16616, 16617],
+  ["drop off a parcel at the post office", 16624, 16625],
+  ["take back the shoes to the shop", 16640, 16641],
+  ["move out at the end of June", 16644, 16645],
+  ["She gets dressed before breakfast on school days.", 17222],
+  ["They get dressed before breakfast on school days.", 17223],
+  ["She catches up with friends over coffee.", 17612],
+  ["They catch up with friends over coffee.", 17613],
+  ["She gets together with friends at the weekend.", 17616],
+  ["They get together with friends at the weekend.", 17617],
+  ["She drops off a parcel at the post office.", 17624],
+  ["They drop off a parcel at the post office.", 17625],
+  ["She takes back the shoes to the shop.", 17640],
+  ["They take back the shoes to the shop.", 17641],
+  ["She moves out at the end of June.", 17644],
+  ["They move out at the end of June.", 17645],
+  ["spend the day at the beach", 19008, 19009],
+  ["go for a walk in the morning", 19034, 19035],
+  ["go to the shop on foot", 19052, 19053],
+  ["arrive on time for the lesson", 19054, 19055],
+  ["leave the house in a hurry", 19056, 19057],
+].flatMap(([phrase, ...ids]) => ids.map(id => [id, phrase])));
+
 function legacyHistory(storage, card) {
   const category = card.forms ? "irregular" : card.base ? "grammar" : card.reverse ? "cs" : "en";
   const key = phrase => "knowledge-beam.english.v1:" + JSON.stringify([category, phrase, card.english]);
-  const previous = legacyPhrases.get(card.en);
-  const stats = JSON.parse(storage.getItem(key(card.en || card.base)) ?? (previous ? storage.getItem(key(previous)) : null));
+  const previous = legacyExamples.get(card.id);
+  const earlier = legacyPhrases.get(previous ?? card.en);
+  const saved = storage.getItem(key(card.en || card.base)) ??
+    (previous ? storage.getItem(key(previous)) : null) ??
+    (earlier ? storage.getItem(key(earlier)) : null);
+  const stats = JSON.parse(saved);
   if (!stats || !["known", "missed"].includes(stats.last)) return 0;
   // v1 only recorded totals and the last grade. Approximate earlier
   // answers by their success rate, leaving the original totals intact.

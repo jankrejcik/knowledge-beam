@@ -351,7 +351,7 @@ export const preliminaryAdjectives = [
   [12696, 10, "silly", "hloupý", "a silly joke", "hloupý vtip"],
   [12698, 10, "simple", "jednoduchý", "a simple plan", "jednoduchý plán"],
   [12700, 13, "single", "jednolůžkový", "a single room", "jednolůžkový pokoj"],
-  [12702, 19, "situated", "umístěný", "a hotel situated by the sea", "hotel umístěný u moře"],
+  [12702, 19, "situated", "umístěný", "situated by the sea", "umístěný u moře"],
   [12704, 7, "sleepy", "ospalý", "a sleepy cat", "ospalý kocour"],
   [12706, 16, "sleeveless", "bez rukávů", "a sleeveless dress", "šaty bez rukávů"],
   [12708, 13, "slim", "štíhlý", "a slim man", "štíhlý muž"],

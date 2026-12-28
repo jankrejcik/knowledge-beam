@@ -7,7 +7,7 @@ export const phrasal = [
   [6008, 12, "come back", "vrátit se", "come back before dinner", "vrátit se před večeří"],
   [6010, 14, "pick up", "zvednout", "pick up the ball", "zvednout míč"],
   [6012, 13, "write down", "zapsat si", "write down new words", "zapsat si nová slovíčka"],
-  [6014, 17, "look up", "vyhledat", "look up a word in a dictionary", "vyhledat slovo ve slovníku"],
+  [6014, 17, "look up", "vyhledat", "look up a word", "vyhledat slovo"],
   [6016, 18, "give up", "vzdávat se", "give up too easily", "vzdávat se příliš snadno"],
   [6018, 16, "turn down", "ztišit", "turn down the music", "ztišit hudbu"],
 ];
@@ -21,7 +21,7 @@ export const phrasalTranslations = [
   [7008, "Můj bratr se vrací před večeří.", "Vracíme se před večeří."],
   [7010, "Leo zvedá míč.", "Zvedáš míč."],
   [7012, "Zapisuje si nová slovíčka.", "Zapisuji si nová slovíčka."],
-  [7014, "Anna vyhledává slovo ve slovníku.", "Moji kamarádi vyhledávají slovo ve slovníku."],
+  [7014, "Anna vyhledává slovo.", "Moji kamarádi vyhledávají slovo."],
   [7016, "Moje sestra se vzdává příliš snadno.", "Tom a Mia se vzdávají příliš snadno."],
   [7018, "Táta ztišuje hudbu.", "Děti ztišují hudbu."],
 ];

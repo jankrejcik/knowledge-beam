@@ -3,6 +3,7 @@ import { describe } from "./curriculum.js";
 import { activeLimit, adaptivePicker } from "./selection.js";
 import { translations } from "./translations.js";
 import { preliminarySubjects } from "./preliminary.js";
+import { supplementalSubjects } from "./supplemental-sentences.js";
 
 // ID, base form, past simple, past participle, Czech meaning (British English).
 // Permanent first card ID per row (1 slot). Never renumber or reuse.
@@ -125,7 +126,7 @@ const specialSubjects = {
 
 // Modal forms and fixed examples that do not practise present-tense agreement.
 const translationOnly = new Set(["can", "could", "may", "might", "must", "ought", "shall", "should", "will", "would",
-  "used to", "afford"]);
+  "used to", "afford", "have got", "let's", "would like"]);
 
 function thirdPerson(base) {
   // Only the verb changes in expressions such as "go out" and "look after".
@@ -157,9 +158,10 @@ function grammar(topic) {
     }
   }
   const existing = new Set(patterns.map(row => row[1]));
-  for (const { id, english: base, en } of [...words("verbs"), ...words("phrasal")]) {
+  for (const { id, english: base, en, tags } of [...words("verbs"), ...words("phrasal")]) {
     if (existing.has(base) || translationOnly.has(base)) continue;
-    const pair = preliminarySubjects.get(id) ?? specialSubjects[en] ?? specialSubjects[base] ?? people[(id / 2) % people.length];
+    const pair = preliminarySubjects.get(id) ?? supplementalSubjects.get(id) ??
+      specialSubjects[en] ?? specialSubjects[base] ?? people[(id / 2) % people.length];
     const third = thirdPerson(base);
     const other = base.replace(/^be\b/, "are");
     let rule = `He / she / it → ${third} · I / you / we / they → ${other}`;
@@ -171,7 +173,7 @@ function grammar(topic) {
       const rest = en.slice(base.length + 1).replace(/^your /, "the ");
       const prompt = subject + " _ " + rest + ".";
       cards.push({ id: 1000 + id + offset, concept: id, base, subject, answer, prompt, en: prompt.replace("_", answer),
-        rule });
+        rule, tags });
     }
   }
   return cards;
@@ -222,7 +224,7 @@ function lesson(topic, direction) {
   });
 }
 
-export const vocabulary = ["verbs", "nouns", "adjectives", "phrasal"];
+export const vocabulary = ["verbs", "nouns", "adjectives", "phrasal", "prepositions"];
 const present = ["be", "present"];
 const topics = [...vocabulary, ...present, "irregular"];
 
@@ -342,21 +344,36 @@ function* rounds(topic, direction, review, retryGap, limit, nextDirection) {
   }
 }
 
-export const focusLength = 12;
+const focusTargetLimit = 30;
+
+export function focusLength(mistakeCount) {
+  if (!mistakeCount) return 0;
+  const targets = Math.min(mistakeCount, focusTargetLimit);
+  return Math.max(6, targets + Math.floor((targets - 1) / 3));
+}
 
 // Exact card IDs preserve the direction in which a word was missed.
 export function* focusRound(topic, mistakes) {
-  const targets = mistakes.slice(0, 10).map(item => item.card);
-  const others = lesson(topic, "mix").filter(card => !targets.some(t => (t.en && t.en === card.en) || t.id === card.id));
+  const targets = mistakes.slice(0, focusTargetLimit).map(item => item.card);
+  if (!targets.length) return;
+  const covered = new Set();
+  const answers = new Set(targets.map(card => card.en || card.id));
+  const others = lesson(topic, "mix").filter(card => !answers.has(card.en || card.id));
   const recent = [];
+  const length = focusLength(mistakes.length);
   shuffle(others);
-  for (let turn = 0; turn < focusLength; turn++) {
+  for (let turn = 0; turn < length; turn++) {
     const available = c => !recent.some(prev => prev.id === c.id || (prev.en && prev.en === c.en));
     const varied = card => available(card) && (topic !== "present" || !recent.some(prev => prev.base === card.base));
-    const target = targets.find(varied) || targets.find(available);
+    const remaining = targets.filter(card => !covered.has(card.id));
+    const candidates = remaining.length ? remaining : targets;
+    const target = candidates.find(varied) || candidates.find(available);
     const filler = others.find(varied) || others.find(available);
-    const card = (turn % 4 === 3 && filler) || target || filler || targets[0];
+    const canUseFiller = length - turn > remaining.length;
+    const card = (canUseFiller && (turn % 4 === 3 || !target) && filler) ||
+      target || remaining[0] || filler || targets[0];
     const pool = card === filler ? others : targets;
+    if (pool === targets) covered.add(card.id);
     pool.push(...pool.splice(pool.indexOf(card), 1));
     recent.push(card);
     if (recent.length > 3) recent.shift();

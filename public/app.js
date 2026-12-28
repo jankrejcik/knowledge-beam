@@ -135,6 +135,7 @@ function displayCard() {
   $("firstTip").parentElement.style.removeProperty("min-height");
   clearTimeout(swipeTimer);
   swipeTimer = null;
+  hold.removeAttribute("data-waiting");
   resetPress(true);
   $("controls").hidden = !card.promptSpeech;
   if (!$("stats").open && $("auto").checked && card.promptSpeech) speak(sentence(card.promptSpeech));
@@ -205,8 +206,10 @@ function reveal() {
   $("answer").hidden = false;
   $("controls").hidden = false;
   if (!buttons() && typeof press.source === "number") {
+    hold.setAttribute("data-waiting", "");
     swipeTimer = setTimeout(() => {
       swipeTimer = null;
+      hold.removeAttribute("data-waiting");
       if (buttons() || typeof press?.source === "string") return;
       $("action").textContent = gestureLabel;
       if (!press) {

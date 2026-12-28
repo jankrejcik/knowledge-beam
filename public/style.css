@@ -94,6 +94,7 @@ button:hover { background: #eff7f3 }
 #hold[data-held] { --progress: var(--drag, 0) }
 #hold[data-held], #hold[data-held]::before { transition: none }
 #hold[data-held] { background: #ffda64; color: #122e2d }
+#hold[data-waiting] { background: #d7dcde; color: #435054; cursor: wait }
 #hold.snap, #hold.snap::before { transition: none }
 #choices { display: flex; gap: 10px; min-height: clamp(96px, 16dvh, 160px) }
 #choices button { flex: 1; padding: 8px; border: 0; border-radius: 18px; font-size: clamp(.95rem, 4vw, 1.2rem); touch-action: manipulation }
@@ -174,6 +175,7 @@ section { position: relative }
   #answer { border-top-color: #506869 }
   #status:not(:empty) { color: #ffba97 }
   #task strong { color: #eef7f4 }
+  #hold[data-waiting] { background: #414b50; color: #e0e5e7 }
 }
 
 header label { margin-left: auto }

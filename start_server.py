@@ -1,4 +1,4 @@
-"""Spusti lokalni HTTP server pro staticke vzdelavaci hry."""
+"""Spusti lokalni HTTP server pro Anglictinu 2.0."""
 
 from __future__ import annotations
 
@@ -8,9 +8,17 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 
+class DevelopmentHandler(SimpleHTTPRequestHandler):
+    """Always serve the current files when the app is reloaded."""
+
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+
 def parse_arguments() -> argparse.Namespace:
     """Vrati parametry prikazove radky pro lokalni vyvojovy server."""
-    parser = argparse.ArgumentParser(description="Spusti lokalni server pro detske hry.")
+    parser = argparse.ArgumentParser(description="Spusti lokalni server pro Anglictinu 2.0.")
     parser.add_argument(
         "--port",
         type=int,
@@ -23,11 +31,11 @@ def parse_arguments() -> argparse.Namespace:
 def main() -> None:
     """Naserviruje obsah projektu a po ukonceni server korektne zavre."""
     arguments = parse_arguments()
-    project_root = Path(__file__).resolve().parent
-    request_handler = partial(SimpleHTTPRequestHandler, directory=str(project_root))
+    public = Path(__file__).resolve().parent / "public"
+    request_handler = partial(DevelopmentHandler, directory=str(public))
     server = ThreadingHTTPServer(("127.0.0.1", arguments.port), request_handler)
 
-    print(f"Hry jsou dostupne na http://localhost:{arguments.port}")
+    print(f"Anglictina 2.0 je dostupna na http://127.0.0.1:{arguments.port}")
     print("Server ukoncite klavesovou zkratkou Ctrl+C.")
 
     try:

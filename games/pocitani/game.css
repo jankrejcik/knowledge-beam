@@ -1,6 +1,0 @@
-.answers button, .ghost {
-  font: bold clamp(1.25rem, 5vw, 1.75rem) "Trebuchet MS", sans-serif;
-  font-variant-numeric: tabular-nums;
-}
-
-.word-blank { min-width: 1.5em; }

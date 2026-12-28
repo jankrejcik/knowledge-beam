@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angličtina</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <label><input id="auto" type="checkbox" checked> Číst automaticky</label>
+    <button id="openStats" aria-haspopup="dialog" aria-label="Nastavení" title="Nastavení">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 2h4l.6 2.5 2.1.9 2.2-1.3 2.9 3-1.4 2.2.9 2.1 2.2.6v3.7l-2.4.6-.9 2.1 1.3 2.1-2.9 2.9-2.1-1.3-2.1.9-.6 2.3H10L9.4 23l-2.1-.9-2.1 1.3-2.9-2.9 1.3-2.1-.9-2.1-2.4-.6V12l2.4-.6.9-2.1-1.3-2.2 2.9-3 2.1 1.3 2.1-.9Z" transform="translate(1.3 -.3) scale(.9)"/>
+        <circle cx="12" cy="12" r="3.5"/>
+      </svg>
+    </button>
+  </header>
+  <main>
+    <h1>
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="15" fill="#14675e"/>
+        <path d="M10 23v3m7-10v16m7-23v30m7-23v16m7-9v3" stroke="#fff1b7" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      Angličtina <small id="beta" hidden>beta</small>
+    </h1>
+    <div class="settings" id="practiceOptions">
+      <label>Co procvičíme?
+        <button id="topic" type="button" aria-haspopup="dialog" aria-controls="topicPicker">
+          <span id="topicText"></span><span aria-hidden="true">▾</span>
+        </button>
+      </label>
+      <label id="directionLabel">Směr<span> překladu</span>
+        <select id="direction">
+          <option value="mix" title="Tři překlady do angličtiny a jeden do češtiny">Střídat 3:1</option>
+          <option value="en">ČJ → AJ</option>
+          <option value="cs">AJ → ČJ</option>
+        </select>
+      </label>
+    </div>
+    <div id="training" hidden><span id="trainingText" role="status"></span><button id="endTraining">Zpět k otázce</button></div>
+    <section>
+      <div id="cheer" aria-live="polite"></div>
+      <div class="display" aria-live="polite">
+        <div id="display">
+          <p id="task"></p>
+          <h2 id="prompt"></h2>
+          <p id="translation" hidden></p>
+          <div id="answer" hidden>
+            <h2 id="word"></h2>
+            <p id="example"></p>
+            <p id="rule"></p>
+          </div>
+          <p id="status"></p>
+        </div>
+        <div class="row" id="controls" hidden>
+          <button id="normal">Přečíst</button>
+          <button id="slow">Pomalu</button>
+        </div>
+        <p id="hint" role="status" hidden>Táhni po tlačítku a pusť</p>
+        <aside id="firstTip" hidden aria-label="Jak hodnotit odpověď">
+          <button type="button" id="dismissTip" aria-label="Zavřít nápovědu">×</button>
+          <p id="tipAction"></p>
+          <p>Podle odpovědí se mění obtížnost. Po „Nevěděl jsem“ se úloha brzy vrátí.</p>
+          <p id="tipMode"></p>
+        </aside>
+      </div>
+      <button id="hold" class="primary">
+        <span id="action">Podrž pro odpověď</span>
+      </button>
+      <div id="choices" hidden>
+        <button id="missed">↻ Nevěděl jsem</button>
+        <button id="known">✓ Věděl jsem</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="topicPicker" aria-labelledby="topicTitle">
+    <div class="topicHead">
+      <h2 id="topicTitle">Co procvičíme?</h2>
+      <button id="toggleAll" type="button">Vybrat vše</button>
+    </div>
+    <p>Vyber jednu nebo víc oblastí.</p>
+    <div id="topicList">
+      <fieldset>
+        <legend>Slovní zásoba</legend>
+        <label><input type="checkbox" value="nouns"><span>Podstatná jména</span></label>
+        <label><input type="checkbox" value="verbs"><span>Slovesa</span></label>
+        <label><input type="checkbox" value="phrasal"><span>Frázová slovesa</span></label>
+        <label><input type="checkbox" value="adjectives"><span>Přídavná jména</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Přítomný čas</legend>
+        <label><input type="checkbox" value="be"><span>Sloveso be</span><em>am, is, are</em></label>
+        <label><input type="checkbox" value="present"><span>Tvary sloves</span><em>play, plays</em></label>
+      </fieldset>
+      <fieldset>
+        <legend>Minulý čas a příčestí</legend>
+        <label><input type="checkbox" value="irregular"><span>Nepravidelná slovesa</span><em>go, went, gone</em></label>
+      </fieldset>
+    </div>
+    <p id="topicNotice" role="status"></p>
+    <div class="introFoot">
+      <button id="cancelTopics">Zrušit</button>
+      <button class="primary" id="applyTopics">Použít výběr</button>
+    </div>
+  </dialog>
+  <dialog id="intro" aria-labelledby="introTitle">
+    <div class="introHead">
+      <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="15" fill="#14675e"/>
+        <path d="M10 23v3m7-10v16m7-23v30m7-19v8m7-5v3" stroke="#fff1b7" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <strong>Angličtina</strong>
+      <span id="stepCount">1 ze 2</span>
+    </div>
+    <div class="introBody">
+    <h2 id="introTitle" tabindex="-1">Jak na to</h2>
+    <div id="introGuide">
+      <p class="guide"><b>Bez registrace.</b> Profil, nastavení i výsledky si pamatuje jen tvůj prohlížeč. Na náš server je neposíláme.</p>
+      <p>Procvičíš si <b>slovní zásobu</b>, <b>přítomný čas</b> i <b>nepravidelná slovesa</b>. Oblasti můžeš kombinovat.</p>
+      <ol>
+        <li><b>Řekni si odpověď.</b> Přelož zvýrazněné slovo nebo doplň správný tvar slovesa. Zkus si odpověď říct nahlas, klidně jen šeptem. Je na tobě, jestli budeš chtít přeložit i zbytek věty.</li>
+        <li><b>Stiskni spodní tlačítko.</b> Porovnej svou odpověď s řešením a poslechni si výslovnost.</li>
+        <li><b>Jak to šlo?</b> <span id="introGesture"></span></li>
+      </ol>
+      <p>Buď k sobě upřímný. <b>Není to soutěž.</b> Podle odpovědí upravíme obtížnost a chyby si brzy zopakuješ.</p>
+    </div>
+    <div id="introStart" hidden>
+      <label for="firstLevel">Výchozí obtížnost</label>
+      <select id="firstLevel" aria-describedby="firstHint"></select>
+      <p class="levelHint" id="firstHint"></p>
+      <fieldset id="areas">
+        <legend>Co chceš procvičovat?</legend>
+        <label><input id="useWords" type="checkbox"><span>Slovní zásoba<small>read a book · a hungry cat</small></span></label>
+        <label><input id="useTense" type="checkbox"><span>Přítomný čas<small>Sloveso be a tvary sloves · I am, she plays</small></span></label>
+        <label><input id="useIrregular" type="checkbox"><span>Nepravidelná slovesa<small>go – went – gone</small></span></label>
+      </fieldset>
+      <p id="areaError" role="alert" hidden>Vyber alespoň jednu oblast.</p>
+      <p class="guide">V nabídce <b>„Co procvičíme?“</b> nahoře v aplikaci si můžeš kdykoli vybrat jinou oblast nebo kombinaci. V <b>nastavení vpravo nahoře</b> si změníš jméno, hlas i ovládání a najdeš tam své výsledky.</p>
+    </div>
+    </div>
+    <div class="introFoot">
+      <button id="prevStep" hidden>← Zpět</button>
+      <button id="beginPractice" class="primary">Pokračovat →</button>
+    </div>
+  </dialog>
+  <dialog id="stats" aria-labelledby="statsTitle">
+    <form method="dialog"><button id="back" type="button" hidden>← Zpět</button><h2 id="statsTitle">Nastavení</h2><button autofocus>Zavřít</button></form>
+    <div id="preferences">
+      <h3>Kdo procvičuje?</h3>
+      <div class="playerRow">
+        <select id="player" aria-label="Vybrat hráče"></select>
+        <button id="rename">Přejmenovat</button>
+        <button id="addPlayer">Přidat uživatele</button>
+      </div>
+      <div id="editPlayer" hidden>
+        <label id="nameLabel" for="playerName"></label>
+        <div class="playerRow">
+          <input id="playerName" maxlength="32" autocomplete="off" placeholder="Jméno hráče">
+          <button id="savePlayer">Uložit</button><button id="cancelPlayer">Zrušit</button>
+        </div>
+        <p id="nameError" role="alert"></p>
+      </div>
+      <p class="note" id="localNotice"></p>
+      <div class="options">
+        <label>Ovládání
+          <select id="mode">
+            <option value="swipe">Tažení</option>
+            <option value="buttons">Dvě tlačítka</option>
+          </select>
+        </label>
+        <label>Hlas čtení
+          <button type="button" id="voice" aria-haspopup="dialog" aria-controls="voicePicker" disabled>
+            <span id="voiceName">Načítám hlasy…</span><span aria-hidden="true">▾</span>
+          </button>
+        </label>
+      </div>
+      <details id="help">
+        <summary>Jak na to</summary>
+        <p>V nabídce „Co procvičíme?“ zaškrtni jednu nebo víc oblastí. „Střídat 3:1“ znamená tři překlady do angličtiny a jeden do češtiny.</p>
+        <p>Řekni si odpověď a stiskni spodní tlačítko. <span id="helpGesture"></span></p>
+        <p>„Nevěděl jsem“ vrátí otázku po několika dalších pokusech. Podle odpovědí se postupně upravuje obtížnost.</p>
+      </details>
+      <h3>Výběr úloh</h3>
+      <label for="pace">Způsob procvičování</label>
+      <select id="pace">
+        <option value="adaptive">Přizpůsobovat obtížnost</option>
+        <option value="full">Projít celý balíček</option>
+      </select>
+      <div id="levelStatus" role="status">
+        <b id="levelText"></b>
+        <div id="placement">
+          <progress id="placementBar" max="12" value="0" aria-label="Průběh úvodního odhadu"></progress>
+          <p>Každou dovednost započítáme nejvýš jednou denně. Rychlé opravy ani trénink chyb se do odhadu nepočítají.</p>
+        </div>
+      </div>
+      <details id="adaptiveOptions">
+        <summary>Změnit obtížnost</summary>
+        <label for="startLevel">Nový odhad pro všechny oblasti</label>
+        <select id="startLevel" aria-describedby="startHint"></select>
+        <p id="startHint" class="levelHint"></p>
+        <div id="levelChange" hidden>
+          <p class="note">Nahradíš dosavadní odhad obtížnosti ve všech oblastech. Historie a termíny opakování zůstanou.</p>
+          <div class="playerRow"><button id="applyLevel">Použít nový odhad</button><button id="cancelLevel">Zrušit</button></div>
+        </div>
+      </details>
+      <p id="fullHint" class="note" hidden>Projdi si všechny položky vybrané oblasti. Můžeš kdykoli přestat. Výsledky zůstanou, po načtení se pořadí zamíchá znovu.</p>
+      <h3>Co už umím</h3>
+      <div class="learningStats">
+        <span><b id="mastered"></b>Zvládnuto</span>
+        <span><b id="studying"></b>Učím se</span>
+        <span><b id="due"></b>Zopakovat</span>
+      </div>
+      <p class="note" id="learningNote"></p>
+      <h3>Moje statistiky</h3>
+    <div class="metrics">
+      <div><b id="totalCount"></b>Odpovědí</div>
+      <div><b id="totalKnown"></b>Věděl jsem</div>
+      <div><b id="totalMissed"></b>Chyb</div>
+      <div><b id="errorRate"></b>Chybovost</div>
+    </div>
+    <div class="streakStats">
+      <span>Aktuální řada <b id="currentStreak"></b></span>
+      <span>Nejdelší řada <b id="bestStreak"></b></span>
+    </div>
+    <h3>Výsledky podle oblasti</h3>
+    <div class="topicRow note"><span>Oblast</span><span>Probráno</span><span>Chybovost</span></div>
+    <div id="topicStats"></div>
+    <p class="note">Vyber oblast pro přehled chyb. Počítáme každý směr zvlášť a nejvýše 7 posledních odpovědí na otázku.</p>
+    <hr>
+    <details id="dev">
+    <summary>Dev stats</summary>
+    <p id="coverage"></p>
+    <progress id="coverageBar" aria-label="Podíl procvičených otázek"></progress>
+    <p id="sessionStats"></p>
+    <h3>Aktuální otázka <span id="cardId"></span></h3>
+    <p id="cardInfo"></p>
+    <p id="skillInfo"></p>
+    <p id="cardPrompt"></p>
+    <div id="grades"></div>
+    <p id="cardWeight"></p>
+    <details>
+      <summary>Historie otázky · 1 bajt</summary>
+      <code id="storageKey"></code>
+      <p id="storageInfo"></p>
+      <div id="bits"></div>
+      <p id="byteValue"></p>
+      <p class="note">Zleva je první 1 zarážka. Za ní následují odpovědi od nejstarší po nejnovější. 1 = věděl, 0 = nevěděl. Samé nuly značí prázdnou historii.</p>
+    </details>
+    <p class="note">U starších dat z v1 je pořadí odhadnuté.</p>
+    </details>
+    </div>
+    <div id="detail" hidden>
+      <h3 id="category"></h3>
+      <p id="categoryStats"></p>
+      <p id="topicLevels"></p>
+      <p>Nejdelší řada v tématu <b id="categoryBest"></b></p>
+      <p id="lastPlayed"></p>
+      <p class="note" id="focusInfo"></p>
+      <button id="focus" class="primary" aria-describedby="focusInfo">Procvičit moje chyby</button>
+      <h3>Nejčastější chyby</h3>
+      <p class="note">Počet chyb z posledních až 7 pokusů na otázku.</p>
+      <ol id="mistakes"></ol>
+    </div>
+  </dialog>
+  <dialog id="voicePicker" aria-labelledby="voiceTitle">
+    <form method="dialog">
+      <div class="voiceHeader">
+        <h2 id="voiceTitle">Hlas čtení</h2>
+        <button>Zavřít</button>
+      </div>
+      <div id="voiceList"></div>
+    </form>
+  </dialog>
+</body>
+</html>

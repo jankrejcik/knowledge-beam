@@ -2,16 +2,18 @@ import { focusLength, focusRound, practice } from "./lesson.js";
 import { createPlayers } from "./players.js";
 import { celebrationLevel } from "./review.js";
 import { setupSettings, setupTopics, topicName } from "./settings.js";
+import { answerSpeech, sentence } from "./speech.js";
 
 const players = createPlayers();
 const buttons = () => players.current().mode === "buttons";
 
 const $ = id => document.getElementById(id);
+$("beta").hidden = location.hostname !== "english-beta.tailorlabs.workers.dev";
 const hold = $("hold");
 const synth = window.speechSynthesis;
 let deck, card, press, pressedChoice;
 let swipeTimer;
-let utterance, pending;
+let playback, pending;
 let paused;
 const voices = () => synth?.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) || [];
 const hintThresholdMs = 450;
@@ -22,20 +24,16 @@ const swipeLabel = () => swipeTimer ? "Zkontroluj odpověď" : gestureLabel;
 
 function stopAudio() {
   clearTimeout(pending);
-  utterance = null;
+  playback = null;
   synth?.cancel();
   $("status").textContent = "";
 }
 
-function sentence(text) {
-  return text[0].toUpperCase() + text.slice(1).replace(/\.$/, "") + ".";
-}
-
 function playAnswer(rate = 0.9) {
-  speak(card.speech || sentence(card.english || card.answer) + " " + sentence(card.en), rate);
+  speak(answerSpeech(card), rate);
 }
 
-function speak(text, rate = 0.9) {
+function speak(parts, rate = 0.9) {
   stopAudio();
   let retries = 10;
   function start() {
@@ -50,15 +48,17 @@ function speak(text, rate = 0.9) {
       $("status").textContent = "Prohlížeč nenabízí anglický hlas. Zkus jiný prohlížeč.";
       return;
     }
-    const audio = new SpeechSynthesisUtterance(text);
-    utterance = audio;
-    audio.voice = voice;
-    audio.lang = voice.lang;
-    audio.rate = rate;
-    audio.onerror = () => {
-      if (utterance === audio) $("status").textContent = "Přehrání se nezdařilo. Zkus to znovu.";
-    };
-    synth.speak(audio);
+    const queue = (Array.isArray(parts) ? parts : [parts]).map(text => new SpeechSynthesisUtterance(text));
+    playback = queue;
+    for (const audio of queue) {
+      audio.voice = voice;
+      audio.lang = voice.lang;
+      audio.rate = rate;
+      audio.onerror = () => {
+        if (playback === queue) $("status").textContent = "Přehrání se nezdařilo. Zkus to znovu.";
+      };
+      synth.speak(audio);
+    }
   }
   start();
 }
@@ -147,6 +147,9 @@ function displayCard() {
   syncMode();
   $("word").lang = $("example").lang = card.reverse ? "cs" : "en";
   $("rule").textContent = card.rule || "";
+  const translation = card.base && !card.forms ? card.cs : "";
+  $("translation").textContent = translation;
+  $("translation").hidden = !translation;
   if (card.forms) {
     $("task").textContent = "Past & Present Perfect";
     const verb = document.createElement("mark");
@@ -169,7 +172,7 @@ function displayCard() {
     const verb = document.createElement("strong");
     verb.lang = "en";
     verb.textContent = card.base;
-    $("task").replaceChildren("Doplň tvar slovesa ", verb);
+    $("task").replaceChildren("Doplň sloveso ", verb, " v přítomném čase.");
   } else {
     $("task").textContent = card.reverse ? "Přelož do češtiny" : "Přelož do angličtiny";
   }

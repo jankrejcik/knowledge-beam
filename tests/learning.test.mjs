@@ -14,7 +14,7 @@ test("all seven area choices honour both the selection and translation direction
   assert.equal(areaChoice(false, false, false), null);
   for (let mask = 1; mask <= 7; mask++) {
     const topic = areaChoice(mask & 1, mask & 2, mask & 4);
-    const expected = [...(mask & 1 ? ["verbs","nouns","adjectives"] : []),
+    const expected = [...(mask & 1 ? ["verbs","nouns","adjectives","phrasal"] : []),
       ...(mask & 2 ? ["be","present"] : []), ...(mask & 4 ? ["irregular"] : [])];
     assert.deepEqual(selectedTopics(topic), expected);
     for (const adaptive of [true,false]) {
@@ -26,11 +26,11 @@ test("all seven area choices honour both the selection and translation direction
   }
 });
 
-test("all 63 non-empty topic selections round trip and only draw checked topics", () => {
+test("all non-empty topic selections round trip and only draw checked topics", () => {
   const review = createReview("guest", memory());
   const all = catalog().map(g => g.topic);
   assert.equal(topicKey([]), null);
-  for (let mask = 1; mask < 64; mask++) {
+  for (let mask = 1; mask < 2 ** all.length; mask++) {
     const expected = all.filter((_, i) => mask & (1 << i));
     const key = topicKey([...expected].reverse());
     assert.deepEqual(selectedTopics(key), expected);
@@ -44,7 +44,7 @@ test("all 63 non-empty topic selections round trip and only draw checked topics"
 test("3:1 applies across topics, ignoring grammar and keeping the direction of retries", () => {
   for (const adaptive of [true, false]) {
     const review = createReview("guest", memory());
-    for (const key of ["all", "adjectives", "verbs,nouns,be", "random"]) {
+    for (const key of ["all", "adjectives", "phrasal", "verbs,nouns,be", "random"]) {
       const deck = practice(key, "mix", review, adaptive);
       let grade, batch = [];
       for (let i=0; i<130; i++) {
@@ -76,7 +76,7 @@ function memory() {
 }
 
 test("Flyers keeps both directions, including whole phrases and Czech inflections", () => {
-  const added = cards.filter(c => !c.base && !c.reverse && c.id >= 3000);
+  const added = cards.filter(c => !c.base && !c.reverse && c.id >= 3000 && c.id < 4000);
   for (const [topic, count] of Object.entries({ nouns: 262, verbs: 67, adjectives: 63 })) {
     assert.equal(added.filter(c => c.topic === topic).length, count);
   }
@@ -108,6 +108,34 @@ test("Flyers inflects multiword verbs, skips modals and separates meanings of ta
   assert.notEqual(duration.skill, byId(1152).skill);
 });
 
+test("phrasal verbs keep the whole target in both directions and both present forms", () => {
+  const entries = cards.filter(c => c.topic === "phrasal" && !c.reverse);
+  const verbs = new Set(cards.filter(c => c.topic === "verbs").map(c => c.english));
+  assert.equal(entries.length, 10);
+  for (const { id, english, czech, en, cs, level } of entries) {
+    assert.ok(id >= 6000 && id < 7000 && id % 2 === 0);
+    assert.ok(english.includes(" ") && en.startsWith(english + " "));
+    assert.ok(!verbs.has(english), english);
+    verbs.add(english);
+    const [forward, reverse, third, base] = [id, id + 1, id + 1000, id + 1001].map(byId);
+    assert.deepEqual([forward.prompt, forward.focus, forward.answer], [cs, czech, english]);
+    assert.deepEqual([reverse.prompt, reverse.focus, reverse.answer], [en, english, czech]);
+    const group = [forward, reverse, third, base];
+    assert.ok(group.every(c => c.concept === id));
+    assert.deepEqual(group.map(c => c.track), ["phrasal:en", "phrasal:cs", "present", "present"]);
+    assert.deepEqual(group.map(c => c.level), [level, level - 2, level + 3, level + 1]);
+    assert.deepEqual(group.map(c => c.skill), [id, id + 1, id + 2001, id + 2000]);
+    assert.equal(base.answer, english);
+    assert.deepEqual(third.answer.split(" ").slice(1), english.split(" ").slice(1));
+    assert.notEqual(third.answer, english);
+    for (const card of [third, base]) {
+      assert.equal(card.en, card.subject + " " + en.replace(english, card.answer) + ".");
+    }
+  }
+  assert.equal(byId(7006).en, "The plane takes off at noon.");
+  assert.equal(byId(7007).en, "The planes take off at noon.");
+});
+
 test("all concepts have levels and permanent skills, forms share dates but not errors", () => {
   const skills = new Map();
   for (const card of cards) {
@@ -117,7 +145,7 @@ test("all concepts have levels and permanent skills, forms share dates but not e
     if (skills.has(card.skill)) assert.equal(skills.get(card.skill), key);
     skills.set(card.skill, key);
   }
-  assert.equal(skills.size, 1980);
+  assert.equal(skills.size, 2020);
   assert.equal(byId(184).concept, byId(559).concept);
   assert.equal(byId(184).concept, byId(1184).concept);
   assert.equal(new Set([184,185,186,187,559,1184,1185].map(id=>byId(id).skill)).size, 7);
@@ -216,8 +244,8 @@ test("adaptive mode respects filters, retries the precise card and keeps the cat
   assert.equal(byId(first.id).retry, undefined);
   const mixed = practice("random","mix",review);
   for(let i=0;i<10;i++) {
-    const batch = Array.from({length: 6}, () => mixed.next("known").value);
-    assert.equal(new Set(batch.map(c=>c.topic)).size, 6);
+    const batch = Array.from({length: catalog().length}, () => mixed.next("known").value);
+    assert.equal(new Set(batch.map(c=>c.topic)).size, catalog().length);
   }
 });
 

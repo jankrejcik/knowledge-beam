@@ -1,5 +1,6 @@
 import { words } from "./content.js";
 import { flyers } from "./flyers.js";
+import { phrasal } from "./phrasal.js";
 
 // Estimated difficulty for the target in its phrase. Keys are permanent vocabulary
 // IDs, independent of spelling, display order and the learner's choice of book.
@@ -34,7 +35,7 @@ band(24, 2, 16, 40, 44, 48, 358, 374, 328, 348);
 band(26, 18, 324, 356);
 band(28, 352, 360);
 
-for (const entries of Object.values(flyers)) {
+for (const entries of [...Object.values(flyers), phrasal]) {
   for (const [id, level] of entries) band(level, id);
 }
 

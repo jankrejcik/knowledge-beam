@@ -33,7 +33,7 @@ test("stats distinguish stored bytes, session retries and lifetime counters", ()
   assert.equal(stored, 13);
   assert.deepEqual(reload.grades(card), [true, false, true]);
   const cards = catalog().flatMap(group => group.cards);
-  assert.equal(cards.length, 2085);
+  assert.equal(cards.length, 2125);
   assert.equal(new Set(cards.map(item => item.id)).size, cards.length);
 });
 
@@ -43,8 +43,8 @@ function take(topic, count, direction = "en") {
 }
 
 test("all permanent IDs are unique, including directions", () => {
-  const cards = [...take("all", 738), ...take("all", 738, "cs"), ...take("be", 30),
-    ...take("present", 492), ...take("irregular", 87)];
+  const cards = [...take("all", 748), ...take("all", 748, "cs"), ...take("be", 30),
+    ...take("present", 512), ...take("irregular", 87)];
   assert.deepEqual(cards.map(c => c.id).sort((a,b) => a-b), catalog().flatMap(g => g.cards.map(c => c.id)).sort((a,b) => a-b));
   assert.deepEqual(cards.map(c => c.id).filter(id => id < 732).sort((a,b) => a-b), Array.from({length:732}, (_,i) => i));
   const store = memory();
@@ -159,14 +159,15 @@ test("retry crosses round boundary and does not chain", () => {
   for (let i = 0; i < 5; i++) assert.notEqual(deck.next("missed").value, card);
 });
 
-test("random preserves six topics and retries in the third batch", () => {
+test("random preserves all topics and retries in the third batch", () => {
   const groups = catalog().map(group => new Set(group.cards.map(c => c.id)));
+  const size = groups.length;
   const deck = practice("random", "en", { weight: () => 1 });
-  const cards = Array.from({length: 18}, (_,i) => deck.next(i === 1 ? "missed" : "known").value);
-  for (let i = 0; i < 18; i += 6) {
-    for (const group of groups) assert.equal(cards.slice(i,i+6).filter(c => group.has(c.id)).length, 1);
+  const cards = Array.from({length: 3 * size}, (_,i) => deck.next(i === 1 ? "missed" : "known").value);
+  for (let i = 0; i < cards.length; i += size) {
+    for (const group of groups) assert.equal(cards.slice(i,i+size).filter(c => group.has(c.id)).length, 1);
   }
-  assert.ok(cards.slice(12).includes(cards[0]));
+  assert.ok(cards.slice(2 * size).includes(cards[0]));
 });
 
 test("random prioritises missed cards within each topic", t => {
@@ -178,13 +179,13 @@ test("random prioritises missed cards within each topic", t => {
   // Equal draws isolate the weight from the random part of the ordering.
   t.mock.method(Math, "random", () => 0.5);
   const deck = practice("random", "mix", review);
-  const batch = Array.from({length: 6}, () => deck.next("known").value);
+  const batch = Array.from({length: catalog().length}, () => deck.next("known").value);
   assert.ok(batch.some(card => card.id === cards[7].id));
 });
 
 test("cross-topic coverage, focus text and original have IDs", () => {
   const groups = Object.fromEntries(catalog().map(({topic,cards}) => [topic,cards]));
-  for (const card of [...groups.verbs, ...groups.nouns, ...groups.adjectives]) {
+  for (const card of [...groups.verbs, ...groups.nouns, ...groups.adjectives, ...groups.phrasal]) {
     assert.ok(card.focus && card.prompt.includes(card.focus), card.prompt);
   }
   const ask = groups.verbs.find(c => c.id === 57);
@@ -211,7 +212,7 @@ test("nearby variants are deferred even if the weighted order clusters them", t 
 test("mastered have cards cannot collect at the end of the deck", t => {
   t.mock.method(Math, "random", () => 0.5);
   const deck = practice("present", "mix", { weight: card => card.base === "have" ? 0.18 : 5 });
-  const cards = Array.from({length: 492}, () => deck.next("known").value);
+  const cards = Array.from({length: 512}, () => deck.next("known").value);
   let last = -7;
   for (const [i, card] of cards.entries()) {
     if (card.base === "have") {

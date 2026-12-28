@@ -20,7 +20,7 @@ export function setupTopics(players, restart, stopAudio) {
     const label = topics.map(topicName).join(", ");
     $("topic").value = key;
     $("topic").title = label;
-    const short = { nouns: "Podst. jm.", verbs: "Slovesa", adjectives: "Příd. jm.",
+    const short = { nouns: "Podst. jm.", verbs: "Slovesa", adjectives: "Příd. jm.", phrasal: "Fráz. slovesa",
       be: "Be", present: "Tvary sloves", irregular: "Nepravidelná" };
     $("topicText").textContent = summaries[key] || (topics.length === 1 ? label :
       topics.length === 2 ? topics.map(t => short[t]).join(" + ") : `Vybráno ${topics.length} z ${inputs.length}`);

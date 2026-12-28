@@ -1,4 +1,5 @@
 import { flyers } from "./flyers.js";
+import { phrasal } from "./phrasal.js";
 
 // ID, English phrase, Czech verb, object, dictionary form, optional focus without preposition.
 // Permanent first card ID per row (4 slots). Never renumber or reuse.
@@ -307,7 +308,8 @@ export function words(topic) {
       entries.push({ id, en, czech, cs, english: en.split(" ")[1], inflected: cs.split(" ")[0] });
     }
   }
-  for (const [id, , english, czech, en, cs, inflected = czech] of flyers[topic] ?? []) {
+  const supplement = topic === "phrasal" ? phrasal : flyers[topic] ?? [];
+  for (const [id, , english, czech, en, cs, inflected = czech] of supplement) {
     entries.push({ id, english, czech, en, cs, inflected });
   }
   return entries;

@@ -1,6 +1,7 @@
 import { beSentences, words, variants } from "./content.js";
 import { describe } from "./curriculum.js";
 import { activeLimit, adaptivePicker } from "./selection.js";
+import { translations } from "./translations.js";
 
 // ID, base form, past simple, past participle, Czech meaning (British English).
 // Permanent first card ID per row (1 slot). Never renumber or reuse.
@@ -118,6 +119,7 @@ const specialSubjects = {
   happen: ["It", "These things"], fetch: ["The dog", "The dogs"],
   sound: ["The noise", "The voices"], land: ["The spaceship", "The astronauts"],
   "take ten minutes": ["The walk", "The lessons"],
+  "take off": ["The plane", "The planes"],
 };
 
 const modals = new Set(["could", "may", "might", "should", "will"]);
@@ -150,7 +152,7 @@ function grammar(topic) {
     }
   }
   const existing = new Set(patterns.map(row => row[1]));
-  for (const { id, english: base, en } of words("verbs")) {
+  for (const { id, english: base, en } of [...words("verbs"), ...words("phrasal")]) {
     if (existing.has(base) || modals.has(base)) continue;
     const pair = specialSubjects[en] ?? specialSubjects[base] ?? people[(id / 2) % people.length];
     const third = thirdPerson(base);
@@ -189,11 +191,15 @@ function lesson(topic, direction) {
       id, base, cs, forms: [base, past, participle], rule: variants[base],
       // Isolated "read" needs a pronunciation hint for speech synthesis.
       promptSpeech: base === "Read" ? "Reed" : base,
-      speech: base === "Read" ? "Reed. Red. Red." : `${base}. ${past.replace(" / ", ", ")}. ${participle}.`,
+      speech: base === "Read" ? "Reed, red, red." : `${base}, ${past.replace(" / ", ", ")}, ${participle}.`,
     }));
   }
-  if (["be", "present"].includes(topic)) return grammar(topic);
-  const names = topic === "all" ? ["verbs", "nouns", "adjectives"] : [topic];
+  if (["be", "present"].includes(topic)) {
+    const cards = grammar(topic);
+    for (const card of cards) card.cs = translations.get(card.id);
+    return cards;
+  }
+  const names = topic === "all" ? vocabulary : [topic];
   const entries = names.flatMap(name => words(name).map(entry => ({ ...entry, topic: name })));
   if (direction === "mix") shuffle(entries);
   const nextDirection = mixedDirections();
@@ -206,7 +212,7 @@ function lesson(topic, direction) {
   });
 }
 
-export const vocabulary = ["verbs", "nouns", "adjectives"];
+export const vocabulary = ["verbs", "nouns", "adjectives", "phrasal"];
 const present = ["be", "present"];
 const topics = [...vocabulary, ...present, "irregular"];
 

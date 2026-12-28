@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Angličtina 2.0</title>
+  <title>Angličtina</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
@@ -23,7 +23,7 @@
         <rect width="48" height="48" rx="15" fill="#14675e"/>
         <path d="M10 23v3m7-10v16m7-23v30m7-23v16m7-9v3" stroke="#fff1b7" stroke-width="3.5" stroke-linecap="round"/>
       </svg>
-      Angličtina <small>2.0 beta</small>
+      Angličtina <small id="beta" hidden>beta</small>
     </h1>
     <div class="settings" id="practiceOptions">
       <label>Co procvičíme?
@@ -46,6 +46,7 @@
         <div id="display">
           <p id="task"></p>
           <h2 id="prompt"></h2>
+          <p id="translation" hidden></p>
           <div id="answer" hidden>
             <h2 id="word"></h2>
             <p id="example"></p>
@@ -85,6 +86,7 @@
         <legend>Slovní zásoba</legend>
         <label><input type="checkbox" value="nouns"><span>Podstatná jména</span></label>
         <label><input type="checkbox" value="verbs"><span>Slovesa</span></label>
+        <label><input type="checkbox" value="phrasal"><span>Frázová slovesa</span></label>
         <label><input type="checkbox" value="adjectives"><span>Přídavná jména</span></label>
       </fieldset>
       <fieldset>
@@ -109,7 +111,7 @@
         <rect width="48" height="48" rx="15" fill="#14675e"/>
         <path d="M10 23v3m7-10v16m7-23v30m7-19v8m7-5v3" stroke="#fff1b7" stroke-width="3.5" stroke-linecap="round"/>
       </svg>
-      <strong>Angličtina 2.0</strong>
+      <strong>Angličtina</strong>
       <span id="stepCount">1 ze 2</span>
     </div>
     <div class="introBody">

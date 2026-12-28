@@ -31,7 +31,7 @@ U trojic nepravidelných sloves oddělují tvary při čtení čárky. Při dopl
 
 U první otázky se nad tlačítkem ukáže nápověda pro aktuální ovládání. Zmizí při zavření křížkem nebo po odkrytí odpovědi. Samotné zavření nepřidá známku.
 
-Při tažení prstem nebo myší se odpověď odkryje hned. První sekundu tlačítko ukazuje „Zkontroluj odpověď“ a pohyb se nepočítá. Jakmile se objeví šipky, můžeš táhnout ze současné polohy nebo se tlačítka dotknout znovu. Prodleva platí jen jednou na kartu. Klávesnice a režim se dvěma tlačítky zůstávají bez prodlevy.
+Při tažení prstem nebo myší se odpověď odkryje hned. První sekundu je tlačítko šedé, ukazuje „Zkontroluj odpověď“ a pohyb se nepočítá. Jakmile se objeví šipky, můžeš táhnout ze současné polohy nebo se tlačítka dotknout znovu. Prodleva platí jen jednou na kartu. Klávesnice a režim se dvěma tlačítky zůstávají bez prodlevy.
 
 Hráč se hodnotí sám. Doprava znamená „věděl jsem“, nahoru „nevěděl jsem“. Stejně fungují šipky po odkrytí odpovědi. V nastavení může místo gesta zvolit dvě tlačítka. Stisk ukáže odpověď, po uvolnění se nabídnou obě známky. Samotné odkrytí, přehrání nebo zrušení gesta historii nemění.
 
@@ -64,15 +64,25 @@ Rozšíření vychází z oddílu A2 Flyers na stranách 12–15 v [seznamu Camb
 
 Přibylo 262 podstatných jmen, 67 slovesných položek (včetně významu „trvat“ u take) a 63 přídavných jmen.
 
+## Slovní zásoba B1
+
+Základem je abecední seznam na stranách 4–40 v [Cambridge B1 Preliminary a B1 Preliminary for Schools ze srpna 2025](https://www.cambridgeenglish.org/Images/506887-b1-preliminary-vocabulary-list.pdf#page=4). Obsahuje i jednodušší hesla. Stejně jako u A2 jsou zařazena podstatná jména, přídavná jména a slovesa včetně víceslovných výrazů. Příklady, české překlady i stupně obtížnosti jsou vlastní. Osobní jména, ostatní slovní druhy a samostatné doplňování z tematických příloh jsou vynechány.
+
+Při porovnání se počítá slovní druh a význam. Zkratky, běžné pravopisné varianty a britské a americké protějšky jako „lift“ a „elevator“ se pro stejný význam sloučily. Původní karty i jejich historie zůstaly zachované. Různé významy téhož slova se rozlišují spojením, například „save a life“ pro záchranu života a „save money for a bike“ pro šetření na kolo.
+
+Přibylo 1 474 podstatných jmen, 462 přídavných jmen, 398 sloves a 86 položek ve frázových slovesech. Celkem jde o 2 420 nových hesel ve dvou směrech a 954 vět v přítomném čase.
+
 ## Frázová slovesa
 
-Samostatná kategorie obsahuje deset výrazů ze [seznamu 150 nejčastějších frázových sloves Minnesotské univerzity](https://ccaps.umn.edu/documents/DCP/ESL-150-Most-Common-Phrasal-Verbs.pdf). U každého se procvičuje jeden význam v obou směrech a dvě věty v přítomném čase. Například u „take off“ se učíš význam „vzlétnout“. Starší spojení jako „turn on“ a „turn off“ zůstávají mezi slovesy se svou historií.
+Samostatná kategorie má 96 položek. K deseti výrazům ze [seznamu 150 nejčastějších frázových sloves Minnesotské univerzity](https://ccaps.umn.edu/documents/DCP/ESL-150-Most-Common-Phrasal-Verbs.pdf) přibyly výrazy z B1. Každý význam má překlady v obou směrech a dvě věty v přítomném čase. U „take off“ se procvičuje „vzlétnout“ i „svléknout si“. Starší spojení jako „turn on“ a „turn off“ zůstávají mezi slovesy se svou historií.
 
-Celkem je tu 748 položek ve dvou směrech, 512 vět pro přítomný čas, 30 vět pro be a 87 nepravidelných sloves. To je 2 125 karet a 2 020 samostatně plánovaných dovedností.
+Celkem je tu 3 168 položek ve dvou směrech, 1 466 vět pro přítomný čas, 30 vět pro be a 87 nepravidelných sloves. To je 7 919 karet a 7 814 samostatně plánovaných dovedností.
 
 ## Výběr tréninku
 
-- Ve 3. osobě se střídá 216 různých sloves a slovesných spojení včetně have/has. U víceslovných spojení se mění jen první slovo. Modální slovesa could, may, might, should a will se procvičují pouze v překladech. Běžné losování přeskočí slovesa z šesti posledních tahů, pokud má jinou možnost. Časté vzory dostanou místo průběžně i při malé váze. Plánované opravy mají přednost.
+- Ve 3. osobě se střídá 672 různých sloves a slovesných spojení včetně have/has. U víceslovných spojení se mění jen první slovo, například „have to“ na „has to“ nebo „be made of“ na „is made of“ a „are made of“. U počasí se střídá kladná a záporná věta, například „It rains“ a „It doesn't rain“.
+- Modální slovesa can, could, may, might, must, ought, shall, should, will a would se procvičují pouze v překladech. Totéž platí pro minulou vazbu „used to“ a sloveso „afford“, které se v tomto významu běžně pojí s „can“ nebo „could“.
+- Běžné losování přeskočí slovesa z šesti posledních tahů, pokud má jinou možnost. Časté vzory dostanou místo průběžně i při malé váze. Plánované opravy mají přednost.
 - Detail tématu řadí karty podle počtu chyb v uchované historii. Při shodě rozhoduje vyšší podíl chyb. Cílené kolo vybírá z prvních deseti položek v původním směru. Mezi stejnými otázkami jsou tři další tahy. Každý čtvrtý tah doplňuje jiná karta tématu. „Procvičit moje chyby“ se týká jen otevřené oblasti ve statistikách. Hodnocení se uloží. Po dvanácti odpovědích nebo volbou „Zpět k otázce“ se vrátíš k rozdělané otázce s původním výběrem oblastí a směru.
 - U sloves get, learn a shine se po odkrytí ukáže poznámka k variantám. Podklady uvádí [Cambridge Grammar](https://dictionary.cambridge.org/grammar/british-grammar/british-english) a [heslo shine](https://dictionary.cambridge.org/dictionary/english/shine).
 
@@ -143,13 +153,15 @@ U hosta bez bajtu v2 hledá `legacyHistory` původní JSON podle kategorie, angl
 
 ### Rozšíření obsahu a formátu
 
-Každá věta na doplnění slovesa má v `translations.js` český překlad pod ID karty. Překlady nových dvojic vět přidej pod ID první věty. U frázových sloves se načítají z `phrasal.js`.
+Každá věta na doplnění slovesa má v `translations.js` český překlad pod ID karty. Překlady dvojic vět přidej pod ID první věty. Původní frázová slovesa je načítají z `phrasal.js`, všechna slovesa B1 z `preliminary-sentences.js`. Zvláštní podměty B1 určuje `preliminarySubjects` podle ID významu.
 
-První číslo řádku je trvalé počáteční ID. Pořadí ani pravopis na v2 nemají vliv. Při změně významu přiděl nové ID. Vyřazená ID nikdy znovu nepoužívej. Pro další blok použij **9000** a vyšší ID. Původní věty mají rezervováno 1000–1859 a dovednosti 2000–2859 a 2900–2902. A2 má vyhrazeno 3000–3999 pro překlady, 4000–4999 pro věty a 5000–5999 pro jejich dovednosti. Frázová slovesa mají ve stejném pořadí rezervováno 6000–6999, 7000–7999 a 8000–8999. Při přidání aktualizuj počty a ověř unikátnost ID i sdílení termínů v testech.
+První číslo řádku je trvalé počáteční ID. Pořadí ani pravopis na v2 nemají vliv. Při změně významu přiděl nové ID. Vyřazená ID nikdy znovu nepoužívej. Pro další blok použij **16000** a vyšší ID. Původní věty mají rezervováno 1000–1859 a dovednosti 2000–2859 a 2900–2902. A2 má vyhrazeno 3000–3999 pro překlady, 4000–4999 pro věty a 5000–5999 pro jejich dovednosti. První sada frázových sloves má ve stejném pořadí rezervováno 6000–6999, 7000–7999 a 8000–8999. Při přidání aktualizuj počty a ověř unikátnost ID i sdílení termínů v testech.
+
+B1 využívá 9000–9799 pro slovesa a 9800–9999 pro frázová slovesa. Věty mají 10000–10999 a jejich dovednosti 11000–11999. Přídavná jména mají 12000–12999 a podstatná 13000–15999.
 
 | Zdroj | Rezervace na řádek |
 |---|---|
-| `flyers.js`, `phrasal.js` | 2 ID pro oba směry. Druhé číslo je základní obtížnost. U sloves rezervuj také oba tvary vět na +1000 a +1001 a jejich dovednosti na +2000 a +2001. České věty k frázovým slovesům zapiš do `phrasalTranslations` pod ID první věty. |
+| `flyers.js`, `phrasal.js`, `preliminary.js`, `preliminary-adjectives.js`, `preliminary-nouns.js` | 2 ID pro oba směry. Druhé číslo je základní obtížnost. U sloves rezervuj také oba tvary vět na +1000 a +1001 a jejich dovednosti na +2000 a +2001. |
 | `content.js` – verbs, adjectives | 4 ID. +0 a +1 pro hlavní slovo, +2 a +3 pro podstatné jméno. V každé dvojici je první směr do AJ. |
 | `content.js` – extraVerbs, extraAdjectives | 2 ID pro oba směry. Sloveso bez staršího vzoru má navíc dvě věty s ID +1000 a +1001. Stejná rezervace pro věty platí i u sloves se čtyřmi ID. |
 | nouns | 2 ID pro oba směry |

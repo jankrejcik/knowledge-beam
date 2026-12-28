@@ -2,6 +2,7 @@ import { beSentences, words, variants } from "./content.js";
 import { describe } from "./curriculum.js";
 import { activeLimit, adaptivePicker } from "./selection.js";
 import { translations } from "./translations.js";
+import { preliminarySubjects } from "./preliminary.js";
 
 // ID, base form, past simple, past participle, Czech meaning (British English).
 // Permanent first card ID per row (1 slot). Never renumber or reuse.
@@ -122,13 +123,17 @@ const specialSubjects = {
   "take off": ["The plane", "The planes"],
 };
 
-const modals = new Set(["could", "may", "might", "should", "will"]);
+// Modal forms and fixed examples that do not practise present-tense agreement.
+const translationOnly = new Set(["can", "could", "may", "might", "must", "ought", "shall", "should", "will", "would",
+  "used to", "afford"]);
 
 function thirdPerson(base) {
   // Only the verb changes in expressions such as "go out" and "look after".
   const space = base.indexOf(" ");
   if (space !== -1) return thirdPerson(base.slice(0, space)) + base.slice(space);
   if (base === "be") return "is";
+  if (base === "have") return "has";
+  if (base === "video") return "videos";
   if (/[^aeiou]y$/.test(base)) return base.slice(0, -1) + "ies";
   return base + (/(s|sh|ch|x|z|o)$/.test(base) ? "es" : "s");
 }
@@ -153,15 +158,20 @@ function grammar(topic) {
   }
   const existing = new Set(patterns.map(row => row[1]));
   for (const { id, english: base, en } of [...words("verbs"), ...words("phrasal")]) {
-    if (existing.has(base) || modals.has(base)) continue;
-    const pair = specialSubjects[en] ?? specialSubjects[base] ?? people[(id / 2) % people.length];
+    if (existing.has(base) || translationOnly.has(base)) continue;
+    const pair = preliminarySubjects.get(id) ?? specialSubjects[en] ?? specialSubjects[base] ?? people[(id / 2) % people.length];
     const third = thirdPerson(base);
+    const other = base.replace(/^be\b/, "are");
+    let rule = `He / she / it → ${third} · I / you / we / they → ${other}`;
+    if (base === "be") rule = beRule;
+    if (base.startsWith("be ")) rule = `I → am${base.slice(2)} · he / she / it → ${third} · you / we / they → ${other}`;
+    if (pair[1] === "It doesn't") rule = `It → ${third} · It doesn't → ${other}`;
     for (const [offset, subject] of pair.entries()) {
-      const answer = offset === 0 ? third : base === "be" ? "are" : base;
+      const answer = offset === 0 ? third : other;
       const rest = en.slice(base.length + 1).replace(/^your /, "the ");
       const prompt = subject + " _ " + rest + ".";
       cards.push({ id: 1000 + id + offset, concept: id, base, subject, answer, prompt, en: prompt.replace("_", answer),
-        rule: base === "be" ? beRule : `He / she / it → ${third} · I / you / we / they → ${base}` });
+        rule });
     }
   }
   return cards;

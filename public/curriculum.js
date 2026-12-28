@@ -1,6 +1,7 @@
 import { words } from "./content.js";
 import { flyers } from "./flyers.js";
 import { phrasal } from "./phrasal.js";
+import { preliminary } from "./preliminary.js";
 
 // Estimated difficulty for the target in its phrase. Keys are permanent vocabulary
 // IDs, independent of spelling, display order and the learner's choice of book.
@@ -35,7 +36,7 @@ band(24, 2, 16, 40, 44, 48, 358, 374, 328, 348);
 band(26, 18, 324, 356);
 band(28, 352, 360);
 
-for (const entries of [...Object.values(flyers), phrasal]) {
+for (const entries of [...Object.values(flyers), phrasal, ...Object.values(preliminary)]) {
   for (const [id, level] of entries) band(level, id);
 }
 
@@ -64,7 +65,7 @@ export function describe(card) {
     level = beLevels.get(id);
   } else if (topic === "present") {
     // All subjects using the same verb form share a review date.
-    const third = base === "be" ? card.answer === "is" : card.answer !== base;
+    const third = card.answer !== base.replace(/^be\b/, "are");
     skill = 2000 + concept + Number(third);
     level += third ? 4 : 2;
   } else if (topic === "irregular") {

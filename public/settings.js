@@ -13,7 +13,7 @@ function setupEdition() {
   document.title = edition.title;
   $("editionTitle").textContent = $("introEdition").textContent = edition.title;
   $("editionGuide").textContent = "Procvičíš si slovíčka z každodenních situací přibližně na úrovni A2.";
-  $("editionPrompt").textContent = "Přelož výraz. Po odkrytí uvidíš japonský zápis a jeho čtení v kaně.";
+  $("editionPrompt").textContent = "Přelož výraz. Po odkrytí uvidíš japonský zápis a výslovnost v kaně i latince.";
   $("areas").hidden = $("legacyNote").hidden = true;
   $("directionHelp").textContent = "Vyber jedno nebo víc témat. Při střídání 3:1 překládáš třikrát do " + edition.target + " a jednou do češtiny.";
   const options = $("direction").options;
@@ -178,6 +178,7 @@ function showStats(review, card, groups) {
   const metadata = [
     [edition.answerLabel, card.forms?.join(" · ") ?? card.en],
     ["Čtení", card.reading],
+    ["Výslovnost latinkou", card.romanization],
     ["Česky", card.cs],
     ["Odpověď", card.answer],
     ["Pravidlo", card.rule],
@@ -267,7 +268,7 @@ function setupQuestionCatalog() {
         const direction = card.reverse === undefined ? "" : card.reverse ? toCzech : toTarget;
         const detail = [`#${card.id}`, name, direction, `${card.level}/30`, card.cefr && cefrLabel(card), ...(card.tags ?? [])]
           .filter(Boolean).join(" · ");
-        const key = normalize([detail, card.en, card.cs, card.english, card.czech, card.reading, card.prompt,
+        const key = normalize([detail, card.en, card.cs, card.english, card.czech, card.reading, card.romanization, card.prompt,
           card.forms?.join(" "), card.track, "#" + card.concept].join(" "));
         return { card, detail, key };
       });
@@ -295,7 +296,7 @@ export function setupSettings({ players, getCard, switchPlayer, train, syncMode,
   const firstHint = offerStarts($("firstLevel"), $("firstHint"));
   const startHint = offerStarts($("startLevel"), $("startHint"));
   let adding, scroll, selected, manualIrregular;
-  const areas = () => edition.topics ? "all" : areaChoice($("useWords").checked, $("useTense").checked, $("useIrregular").checked);
+  const areas = () => edition.topics ? edition.startingTopics?.[$("firstLevel").value] ?? "all" : areaChoice($("useWords").checked, $("useTense").checked, $("useIrregular").checked);
 
   function updateStart() {
     const invalid = !areas();

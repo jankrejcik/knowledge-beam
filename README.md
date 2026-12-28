@@ -196,7 +196,7 @@ Nové téma přidej do nabídky v `index.html`, tvorby karet v `lesson` a seznam
 
 Větev `prototype/japanese-a2` vychází z `small-stuff`. Výchozí aplikací v `public/` je angličtina. Sestavení japonštiny přidá vlastní konfiguraci a slovník z `japanese/` do oddělené složky. Profily, historie a termíny opakování mají vlastní klíče s prefixem `knowledge-beam.japanese`.
 
-Prototyp má 120 českých a japonských hesel v šesti tématech. Každé se procvičuje ve dvou směrech. Po odkrytí se zobrazí japonský zápis a čtení v kaně. Výslovnost využívá japonský hlas prohlížeče, pokud je dostupný. Úroveň je orientační a výběr se opírá o každodenní situace na úrovni A2 v [Irodori od Japan Foundation](https://www.irodori.jpf.go.jp/en/about.html).
+Prototyp má 170 japonských hesel s českým překladem. Téma **Úplné základy** má 50 pozdravů, číslovek a prvních slovíček. Volba „Začít od úplných základů“ v průvodci otevře právě toto téma. Původních 120 hesel kolem A2 je v šesti dalších tématech. Každé se procvičuje ve dvou směrech. Po odkrytí se zobrazí japonský zápis, čtení v kaně a přepis latinkou ve stylu Hepburna. Dlouhé samohlásky jsou označené vodorovnou čárkou, například v gakkō. Výslovnost využívá japonský hlas prohlížeče, pokud je dostupný. Úroveň je orientační a výběr se opírá o každodenní situace na úrovni A2 v [Irodori od Japan Foundation](https://www.irodori.jpf.go.jp/en/about.html).
 
 Lokální spuštění a nasazení mají samostatné příkazy.
 

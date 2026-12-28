@@ -147,6 +147,8 @@ function displayCard() {
   syncMode();
   $("word").lang = $("example").lang = card.reverse ? "cs" : edition.language;
   $("rule").textContent = card.rule || "";
+  $("romanization").textContent = card.romanization ?? "";
+  $("romanization").hidden = !card.romanization;
   const translation = card.base && !card.forms ? card.cs : "";
   $("translation").textContent = translation;
   $("translation").hidden = !translation;

@@ -10,7 +10,9 @@ export const edition = {
   abbreviation: "JP",
   target: "japonštiny",
   answerLabel: "Japonsky",
+  startingTopics: { basic: "basics" },
   topics: {
+    basics: ["Úplné základy", "Základy"],
     travel: ["Doprava a orientace", "Doprava"],
     shopping: ["Nakupování", "Nákupy"],
     food: ["Jídlo a restaurace", "Jídlo"],
@@ -20,12 +22,13 @@ export const edition = {
   },
   starts: {
     auto: [12, "Odhadnout podle prvních odpovědí", "Prvních 12 samostatných odpovědí pomůže odhadnout obtížnost. Pak ji ladíme pro každou oblast zvlášť."],
-    basic: [8, "Zopakovat základy", "Začneme běžnými slovy jako 出口 (východ) a 野菜 (zelenina)."],
+    basic: [3, "Začít od úplných základů", "Pozdravy, čísla a první slovíčka, třeba こんにちは (dobrý den) a 水 (voda)."],
     daily: [13, "Procvičovat slovíčka kolem A2", "Zkusíme každodenní výrazy jako 乗り換え (přestup) a 大盛り (velká porce)."],
   },
   words(topic) {
-    return vocabulary[topic].map(([id, spelling, reading, meaning, level]) => ({
-      id, en: spelling, cs: meaning, english: spelling, czech: meaning, inflected: meaning, reading, level,
+    return vocabulary[topic].map(([id, spelling, reading, meaning, level, romanization]) => ({
+      id, en: spelling, cs: meaning, english: spelling, czech: meaning, inflected: meaning, reading, romanization, level,
+      cefr: topic === "basics" ? "A1" : "A2",
     }));
   },
 };

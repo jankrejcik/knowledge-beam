@@ -36,7 +36,7 @@ test("fixed expressions and practical phrasal verbs keep their whole targets", (
 });
 
 test("preposition cards ask for the full expression in either direction", () => {
-  assert.equal(words("prepositions").length, 34);
+  assert.equal(words("prepositions").length, 35);
   for (const [id, english, czech] of [
     [19000, "on the bus", "v autobuse"],
     [19002, "in the car", "v autě"],
@@ -169,4 +169,11 @@ test("attention, supervision and warnings have distinct contexts", () => {
     assert.equal(cards.get(id + 1000).en, `She ${third} ${context}.`);
     assert.equal(cards.get(id + 1001).en, `They ${base} ${context}.`);
   }
+});
+
+test("without is a standalone target in the phrase tea without sugar", () => {
+  assert.equal(cards.get(19068).focus, "bez");
+  assert.equal(cards.get(19068).answer, "without");
+  assert.equal(cards.get(19069).focus, "without");
+  assert.equal(cards.get(19069).answer, "bez");
 });

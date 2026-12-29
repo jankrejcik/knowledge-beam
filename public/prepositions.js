@@ -34,4 +34,5 @@ export const prepositions = [
   [19062, 6, "good at", "být dobrý v", "good at maths", "být dobrý v matematice", undefined, ["small-talk"]],
   [19064, 6, "listen to", "poslouchat", "listen to the radio", "poslouchat rádio", undefined, ["everyday"]],
   [19066, 6, "wait for", "čekat na", "wait for a friend", "čekat na kamaráda", undefined, ["everyday"]],
+  [19068, 5, "without", "bez", "tea without sugar", "čaj bez cukru", undefined, ["food"]],
 ];

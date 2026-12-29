@@ -49,8 +49,8 @@ test("all permanent IDs are unique, including directions", () => {
   const ids = cards.map(c => c.id).sort((a, b) => a - b);
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(ids.filter(id => id < 16000).length, 7919);
-  assert.equal(ids.filter(id => id < 20000).length, 8359);
-  assert.equal(ids.filter(id => id < 23000).length, 8499);
+  assert.equal(ids.filter(id => id < 20000).length, 8361);
+  assert.equal(ids.filter(id => id < 23000).length, 8501);
   assert.equal(ids.filter(id => id >= 23000).length, 228);
   assert.deepEqual(ids, groups.flatMap(group => group.cards.map(c => c.id)).sort((a,b) => a-b));
   assert.deepEqual(cards.map(c => c.id).filter(id => id < 732).sort((a,b) => a-b), Array.from({length:732}, (_,i) => i));

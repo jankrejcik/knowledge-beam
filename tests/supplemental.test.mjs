@@ -202,3 +202,12 @@ test("cool describes a pleasantly low temperature", () => {
   assert.equal(cards.get(12167).prompt, "a pleasantly cool evening");
   assert.equal(cards.get(432).answer, "cold");
 });
+
+test("return and take back are separately practised verbs", () => {
+  assert.equal(cards.get(9572).answer, "return");
+  assert.equal(cards.get(9573).prompt, "return a book");
+  assert.equal(cards.get(10572).answer, "returns");
+  assert.equal(cards.get(10573).answer, "return");
+  assert.equal(cards.get(16640).answer, "take back");
+  assert.equal(cards.get(17641).answer, "take back");
+});

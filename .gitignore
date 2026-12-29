@@ -1,4 +1,6 @@
 .wrangler/
+.local/
+node_modules/
 .vscode/
 __pycache__/
 *.pyc

@@ -3,6 +3,7 @@
 body { margin: 0; color: #183637; background: #f5f5ee; font: 17px/1.5 "Segoe UI", sans-serif }
 header, h1, .row, button, .settings { display: flex; align-items: center; gap: 12px }
 header { justify-content: space-between; max-width: 1080px; padding: 22px 18px; margin: auto; font-size: .92rem }
+.headerActions { display: flex; align-items: center; gap: 6px }
 small { color: #14675e }
 input { accent-color: #14675e }
 main { width: min(680px, 94%); margin: clamp(8px, 5vh, 60px) auto 48px }
@@ -192,6 +193,12 @@ dialog button:not(.primary) { background: transparent; color: inherit }
 dialog button:not(.primary):hover { background: #729d942b }
 #stats button:disabled { opacity: .6; cursor: default }
 dialog h2 { font-size: 1.65rem; margin: 0 }
+#feedback { padding: clamp(16px, 4vw, 26px) }
+#feedback:has(#feedbackForm[hidden]) { width: fit-content; text-align: center }
+#feedbackPrompt { overflow-wrap: anywhere }
+#feedbackNote { display: block; width: 100%; margin-top: 6px; padding: 8px; border: 1px solid #819a96; border-radius: 8px; background: transparent; color: inherit; font: inherit; resize: vertical }
+#feedbackResult:empty { display: none }
+#feedback .row { justify-content: flex-end; flex-wrap: wrap }
 #stats h3 { margin: 18px 0 6px; font-size: 1.03rem }
 #stats p { margin: 5px 0 }
 .metrics, #bits, #grades { display: flex; gap: 5px; text-align: center }

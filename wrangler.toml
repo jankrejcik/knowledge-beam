@@ -1,0 +1,26 @@
+name = "english"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/feedback"]
+
+[[d1_databases]]
+binding = "FEEDBACK_DB"
+database_name = "english-feedback"
+
+[env.beta]
+name = "english-beta"
+workers_dev = true
+
+[env.beta.assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/feedback"]
+
+[[env.beta.d1_databases]]
+binding = "FEEDBACK_DB"
+database_name = "english-beta-feedback"

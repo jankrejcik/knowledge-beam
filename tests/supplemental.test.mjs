@@ -189,3 +189,10 @@ test("running out of milk carries no implication of repetition", () => {
   assert.equal(cards.get(17628).en, "She runs out of milk.");
   assert.equal(cards.get(17629).cs, "Dochází jim mléko.");
 });
+
+test("right and correct use timing and grammatical accuracy as cues", () => {
+  assert.equal(cards.get(16054).prompt, "správný čas");
+  assert.equal(cards.get(16055).prompt, "the right time");
+  assert.equal(cards.get(12168).prompt, "gramaticky správný");
+  assert.equal(cards.get(12169).prompt, "grammatically correct");
+});

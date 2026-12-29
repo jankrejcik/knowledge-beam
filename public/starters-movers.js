@@ -27,7 +27,7 @@ export const starters = {
   adjectives: [
     [16050, 3, "English", "anglický", "an English song", "anglická písnička", "anglická"],
     [16052, 4, "paper", "papírový", "a paper bag", "papírová taška", "papírová"],
-    [16054, 4, "right", "správný", "the right answer", "správná odpověď", "správná"],
+    [16054, 4, "right", "správný", "the right time", "správný čas"],
   ],
   verbs: [
     [16060, 5, "bounce", "odrážet", "bounce a ball against the wall", "odrážet míč o zeď"],

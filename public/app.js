@@ -3,6 +3,7 @@ import { createPlayers } from "./players.js";
 import { celebrationLevel } from "./review.js";
 import { setupSettings, setupTopics, topicName } from "./settings.js";
 import { answerSpeech, sentence } from "./speech.js";
+import { setupFeedback } from "./feedback.js";
 
 const players = createPlayers();
 const buttons = () => players.current().mode === "buttons";
@@ -420,6 +421,11 @@ function returnToPractice() {
 const syncTopics = setupTopics(players, restart, stopAudio);
 const welcome = setupSettings({ players, getCard: () => card, switchPlayer, train, syncMode, voices, stopAudio, restart,
   previewVoice: () => speak("English is cool"),
+});
+setupFeedback($, () => {
+  const prompt = $("prompt").textContent;
+  const answer = ["word", "example", "rule"].map(id => $(id).textContent).filter(Boolean).join("\n");
+  return card && { cardId: card.id, topic: card.topic, prompt, answer };
 });
 voices();
 switchPlayer();

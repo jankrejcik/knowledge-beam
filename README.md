@@ -5,9 +5,27 @@
 Z kořene projektu spusť `python start_server.py` a otevři [Angličtinu](http://127.0.0.1:8000/). Pro jiný port použij například `python start_server.py --port 8138`. Stejná adresa a port zachovají přístup k místním výsledkům.
 
 - Testy spustíš příkazem `node --test`.
-- Ve složce `public/` jsou všechny soubory aplikace. Nevyžadují sestavení.
-- Betu nasadíš příkazem `wrangler deploy --name english-beta --assets ./public --compatibility-date 2026-01-01`.
+- Soubory v `public/` nevyžadují sestavení. `worker.js` obsluhuje zpětnou vazbu na Cloudflare.
+- Betu nasadíš příkazem `wrangler deploy --env beta`, ostrý English příkazem `wrangler deploy`. Před prvním nasazením zpětné vazby připrav odpovídající databázi.
 - Štítek „beta“ se u názvu zobrazí jen na `english-beta.tailorlabs.workers.dev`.
+
+## Zpětná vazba ke kartám
+
+Tlačítko Zpětná vazba v horní liště otevře dialog „Odeslat ke kontrole“ pro právě zobrazenou kartu. Po potvrzení se uloží čas, ID a téma karty, její zadání, odpověď a případná poznámka. Úplně stejné odeslání se uloží jednou. Odeslání nevyžaduje hráčský účet a neodesílá jméno, hodnocení ani historii profilu.
+
+### Místní kontrola
+
+Při spuštění přes `python start_server.py` se hlášení ukládají do `.local/feedback.sqlite3`. Po aktualizaci kódu server jednou restartuj. Položky ke kontrole vypíše `python start_server.py --list-feedback`. Databáze je mimo veřejnou složku a server ji založí po prvním úspěšném odeslání.
+
+### Kontrola na Cloudflare
+
+Produkce používá D1 databázi `english-feedback` a beta `english-beta-feedback`. Přehled je v přihlášeném Cloudflare dashboardu v **D1 → příslušná databáze → Studio**. V tabulce `feedback` jsou ke kontrole řádky s prázdným `reviewed_at`. Při uzavření položky nastav `reviewed_at` na aktuální čas. Veřejný endpoint přijímá odeslání, výpis je dostupný pod účtem správce.
+
+Před prvním nasazením vytvoř databázi příkazem `wrangler d1 create english-feedback` a spusť `wrangler d1 migrations apply english-feedback --remote`. Pro betu použij místo ní `english-beta-feedback` a u migrace přidej `--env beta`. Tyto příkazy vyžadují oprávnění k zápisu do D1. Při správě lze použít například:
+
+```sh
+wrangler d1 execute english-feedback --remote --command "SELECT * FROM feedback WHERE reviewed_at IS NULL ORDER BY id"
+```
 
 ## Výchozí obtížnost
 

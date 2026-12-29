@@ -83,7 +83,7 @@ export const preliminaryAdjectives = [
   [12160, 13, "confused", "zmatený", "a confused student", "zmatený student"],
   [12162, 16, "confusing", "matoucí", "a confusing map", "matoucí mapa"],
   [12164, 19, "convenient", "vhodný", "a convenient time", "vhodný čas"],
-  [12166, 7, "cool", "chladný", "a cool day", "chladný den"],
+  [12166, 7, "cool", "chladný", "a pleasantly cool evening", "příjemně chladný večer"],
   [12168, 10, "correct", "správný", "grammatically correct", "gramaticky správný"],
   [12170, 16, "cosy", "útulný", "a cosy room", "útulný pokoj"],
   [12172, 16, "cream", "krémový", "a cream coat", "krémový kabát"],

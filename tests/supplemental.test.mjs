@@ -196,3 +196,9 @@ test("right and correct use timing and grammatical accuracy as cues", () => {
   assert.equal(cards.get(12168).prompt, "gramaticky správný");
   assert.equal(cards.get(12169).prompt, "grammatically correct");
 });
+
+test("cool describes a pleasantly low temperature", () => {
+  assert.equal(cards.get(12166).prompt, "příjemně chladný večer");
+  assert.equal(cards.get(12167).prompt, "a pleasantly cool evening");
+  assert.equal(cards.get(432).answer, "cold");
+});

@@ -59,7 +59,7 @@ export const practical = {
     [16622, 8, "drop off", "vysadit", "drop off the kids at school", "vysadit děti u školy", undefined, ["travel", "everyday"]],
     [16624, 8, "drop off", "odevzdat", "drop off a small parcel", "odevzdat malý balík", undefined, ["everyday", "shopping"]],
     [16626, 8, "look around", "porozhlédnout se", "look around the museum", "porozhlédnout se po muzeu", undefined, ["travel"]],
-    [16628, 8, "run out of", "dojít", "run out of milk again", "zase nám dojde mléko", "dojde", ["food", "everyday"]],
+    [16628, 8, "run out of", "dojít", "run out of milk", "dojde nám mléko", "dojde", ["food", "everyday"]],
     [16630, 9, "figure out", "přijít na", "figure out the answer", "přijít na odpověď", undefined, ["everyday"]],
     [16632, 9, "sort out", "vyřešit", "sort out the booking problem", "vyřešit problém s rezervací", undefined, ["travel", "everyday"]],
     [16634, 8, "log in", "přihlásit se", "log in with a password", "přihlásit se pomocí hesla", undefined, ["everyday"]],

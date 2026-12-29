@@ -32,7 +32,7 @@ export const supplementalTranslations = [
   [17622, "Vysazuje děti u školy.", "Vysazují děti u školy."],
   [17624, "Odevzdává malý balík.", "Odevzdávají malý balík."],
   [17626, "Rozhlíží se po muzeu.", "Rozhlížejí se po muzeu."],
-  [17628, "Zase jí dochází mléko.", "Zase jim dochází mléko."],
+  [17628, "Dochází jí mléko.", "Dochází jim mléko."],
   [17630, "Přichází na odpověď.", "Přicházejí na odpověď."],
   [17632, "Řeší problém s rezervací.", "Řeší problém s rezervací."],
   [17634, "Přihlašuje se pomocí hesla.", "Přihlašují se pomocí hesla."],

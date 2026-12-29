@@ -182,3 +182,10 @@ test("the currency name euro stays lowercase inside both phrases", () => {
   assert.equal(cards.get(13930).prompt, "jedno euro");
   assert.equal(cards.get(13931).prompt, "one euro");
 });
+
+test("running out of milk carries no implication of repetition", () => {
+  assert.equal(cards.get(16628).prompt, "dojde nám mléko");
+  assert.equal(cards.get(16629).prompt, "run out of milk");
+  assert.equal(cards.get(17628).en, "She runs out of milk.");
+  assert.equal(cards.get(17629).cs, "Dochází jim mléko.");
+});

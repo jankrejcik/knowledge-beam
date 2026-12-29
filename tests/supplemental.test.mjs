@@ -150,3 +150,9 @@ test("the full expression be afraid of includes the verb and preposition", () =>
   assert.equal(cards.get(19061).focus, "be afraid of");
   assert.equal(cards.get(19061).prompt, "be afraid of the dark");
 });
+
+test("the only includes the article in the answer and focus", () => {
+  assert.equal(cards.get(12534).answer, "the only");
+  assert.equal(cards.get(12535).focus, "the only");
+  assert.equal(cards.get(12535).answer, "jediný");
+});

@@ -267,7 +267,7 @@ export const preliminaryAdjectives = [
   [12528, 16, "northwest", "severozápadní", "the northwest corner", "severozápadní roh"],
   [12530, 16, "obvious", "zřejmý", "an obvious mistake", "zřejmá chyba", "zřejmá"],
   [12532, 16, "old-fashioned", "staromódní", "an old-fashioned hat", "staromódní klobouk"],
-  [12534, 10, "only", "jediný", "the only child", "jediné dítě", "jediné"],
+  [12534, 10, "the only", "jediný", "the only child", "jediné dítě", "jediné"],
   [12536, 7, "open", "otevřený", "an open window", "otevřené okno", "otevřené"],
   [12538, 13, "opposite", "opačný", "the opposite side", "opačná strana", "opačná"],
   [12540, 4, "orange", "oranžový", "an orange car", "oranžové auto", "oranžové"],

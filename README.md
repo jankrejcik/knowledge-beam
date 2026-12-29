@@ -92,7 +92,7 @@ Samostatná kategorie má 139 položek. K deseti původním výrazům ze seznamu
 
 ## Praktická angličtina a předložky
 
-Praktická sada přidává 63 hesel pro běžný rozhovor, cestování, nákupy, jídlo, zdraví, každodenní starosti a nenadálé situace. Předložky mají dalších 34 položek, které procvičují celé spojení, například „on the bus“, „in the car“ a „at the beach“. Výrazy „have got“, „let's“ a „would like“ mají překladové karty bez automaticky odvozených vět.
+Praktická sada přidává 65 hesel pro běžný rozhovor, cestování, nákupy, jídlo, zdraví, každodenní starosti a nenadálé situace. Pro „dávat pozor“ rozlišuje „pay attention“ při vyučování, „keep an eye on“ při hlídání dětí a „watch out“ při nebezpečí. Předložky mají dalších 35 položek. Procvičují samostatné „without“ i celá spojení, například „on the bus“, „in the car“ a „at the beach“. Výrazy „have got“, „let's“ a „would like“ mají překladové karty bez automaticky odvozených vět.
 
 ## Slovní zásoba B2
 
@@ -108,7 +108,7 @@ Dalších 32 hesel doplňuje běžné školní okruhy. Patří mezi ně škola, 
 
 Zdroj hesel označených `ngsl` je **New General Service List 1.2** od Charlese Brownea, Brenta Culligana a Josepha Phillipse. Členství a frekvenční pořadí jsme ověřovali ve zveřejněné distribuci Wordecks. Její přiřazení úrovní jsme nepřebírali. Úprava zahrnuje zkrácený výběr, vlastní významy, fráze, české překlady a metadata. Data v `public/general-vocabulary.js` jsou dostupná pod licencí CC BY-SA 4.0. [NGSL 1.2](https://www.newgeneralservicelist.com/new-general-service-list) · [Wordecks](https://wordecks.app/ngsl/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-Celkem je tu 3 487 položek ve dvou směrech, 1 628 vět pro přítomný čas, 30 vět pro be a 87 nepravidelných sloves. To je 8 719 karet a 8 614 samostatně plánovaných dovedností.
+Celkem je tu 3 490 položek ve dvou směrech, 1 632 vět pro přítomný čas, 30 vět pro be a 87 nepravidelných sloves. To je 8 729 karet a 8 624 samostatně plánovaných dovedností.
 
 ## Výběr tréninku
 

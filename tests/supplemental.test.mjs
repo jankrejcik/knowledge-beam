@@ -36,7 +36,7 @@ test("fixed expressions and practical phrasal verbs keep their whole targets", (
 });
 
 test("preposition cards ask for the full expression in either direction", () => {
-  assert.equal(words("prepositions").length, 34);
+  assert.equal(words("prepositions").length, 35);
   for (const [id, english, czech] of [
     [19000, "on the bus", "v autobuse"],
     [19002, "in the car", "v autě"],
@@ -136,4 +136,78 @@ test("new present sentences retain the selected meanings and whole phrasal verb"
   }
   assert.equal(cards.get(24092).answer, "zips up");
   assert.equal(cards.get(24093).answer, "zip up");
+});
+
+test("on Fridays describes a weekly habit in both directions and sentences", () => {
+  assert.equal(cards.get(16646).prompt, "v pátky jíst mimo domov");
+  assert.equal(cards.get(16647).prompt, "eat out on Fridays");
+  assert.equal(cards.get(17646).cs, "V pátky jí mimo domov.");
+  assert.equal(cards.get(17647).cs, "V pátky jedí mimo domov.");
+});
+
+test("the full expression be afraid of includes the verb and preposition", () => {
+  assert.equal(cards.get(19060).answer, "be afraid of");
+  assert.equal(cards.get(19061).focus, "be afraid of");
+  assert.equal(cards.get(19061).prompt, "be afraid of the dark");
+});
+
+test("the only includes the article in the answer and focus", () => {
+  assert.equal(cards.get(12534).answer, "the only");
+  assert.equal(cards.get(12535).focus, "the only");
+  assert.equal(cards.get(12535).answer, "jediný");
+});
+
+test("attention, supervision and warnings have distinct contexts", () => {
+  for (const [id, base, third, context, cs] of [
+    [16538, "pay attention", "pays attention", "in class", "dávat pozor při vyučování"],
+    [16540, "keep an eye on", "keeps an eye on", "the children", "dávat pozor na děti"],
+    [16606, "watch out", "watches out", "for broken glass", "dávat pozor na rozbité sklo"],
+  ]) {
+    assert.equal(cards.get(id).prompt, cs);
+    assert.equal(cards.get(id).answer, base);
+    assert.equal(cards.get(id + 1).focus, base);
+    assert.equal(cards.get(id + 1000).en, `She ${third} ${context}.`);
+    assert.equal(cards.get(id + 1001).en, `They ${base} ${context}.`);
+  }
+});
+
+test("without is a standalone target in the phrase tea without sugar", () => {
+  assert.equal(cards.get(19068).focus, "bez");
+  assert.equal(cards.get(19068).answer, "without");
+  assert.equal(cards.get(19069).focus, "without");
+  assert.equal(cards.get(19069).answer, "bez");
+});
+
+test("the currency name euro stays lowercase inside both phrases", () => {
+  assert.equal(cards.get(13930).prompt, "jedno euro");
+  assert.equal(cards.get(13931).prompt, "one euro");
+});
+
+test("running out of milk carries no implication of repetition", () => {
+  assert.equal(cards.get(16628).prompt, "dojde nám mléko");
+  assert.equal(cards.get(16629).prompt, "run out of milk");
+  assert.equal(cards.get(17628).en, "She runs out of milk.");
+  assert.equal(cards.get(17629).cs, "Dochází jim mléko.");
+});
+
+test("right and correct use timing and grammatical accuracy as cues", () => {
+  assert.equal(cards.get(16054).prompt, "správný čas");
+  assert.equal(cards.get(16055).prompt, "the right time");
+  assert.equal(cards.get(12168).prompt, "gramaticky správný");
+  assert.equal(cards.get(12169).prompt, "grammatically correct");
+});
+
+test("cool describes a pleasantly low temperature", () => {
+  assert.equal(cards.get(12166).prompt, "příjemně chladný večer");
+  assert.equal(cards.get(12167).prompt, "a pleasantly cool evening");
+  assert.equal(cards.get(432).answer, "cold");
+});
+
+test("return and take back are separately practised verbs", () => {
+  assert.equal(cards.get(9572).answer, "return");
+  assert.equal(cards.get(9573).prompt, "return a book");
+  assert.equal(cards.get(10572).answer, "returns");
+  assert.equal(cards.get(10573).answer, "return");
+  assert.equal(cards.get(16640).answer, "take back");
+  assert.equal(cards.get(17641).answer, "take back");
 });

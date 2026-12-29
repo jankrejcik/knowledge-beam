@@ -30,8 +30,9 @@ export const prepositions = [
   [19054, 6, "on time", "včas", "arrive on time", "přijít včas", undefined, ["everyday"]],
   [19056, 6, "in a hurry", "ve spěchu", "leave in a hurry", "odejít ve spěchu", undefined, ["everyday"]],
   [19058, 6, "interested in", "zajímat se o", "interested in music", "zajímat se o hudbu", undefined, ["small-talk"]],
-  [19060, 6, "afraid of", "bát se", "afraid of the dark", "bát se tmy", undefined, ["small-talk"]],
+  [19060, 6, "be afraid of", "bát se", "be afraid of the dark", "bát se tmy", undefined, ["small-talk"]],
   [19062, 6, "good at", "být dobrý v", "good at maths", "být dobrý v matematice", undefined, ["small-talk"]],
   [19064, 6, "listen to", "poslouchat", "listen to the radio", "poslouchat rádio", undefined, ["everyday"]],
   [19066, 6, "wait for", "čekat na", "wait for a friend", "čekat na kamaráda", undefined, ["everyday"]],
+  [19068, 5, "without", "bez", "tea without sugar", "čaj bez cukru", undefined, ["food"]],
 ];

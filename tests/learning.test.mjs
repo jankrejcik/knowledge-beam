@@ -148,6 +148,7 @@ test("all concepts have levels and permanent skills, forms share dates but not e
     if (skills.has(card.skill)) assert.equal(skills.get(card.skill), key);
     skills.set(card.skill, key);
   }
+  assert.equal(skills.size, 8622);
   assert.equal(new Set(cards.filter(card => card.id < 16000).map(card => card.skill)).size, 7814);
   assert.equal(new Set(cards.filter(card => card.id >= 23000).map(card => card.skill)).size, 228);
   assert.equal(byId(184).concept, byId(559).concept);

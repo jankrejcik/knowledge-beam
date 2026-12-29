@@ -16,6 +16,8 @@ export const supplementalTranslations = [
   [17532, "Přebookovává let.", "Přebookovávají let."],
   [17534, "Dojíždí vlakem.", "Dojíždějí vlakem."],
   [17536, "Označuje jízdenku před nástupem.", "Označují jízdenku před nástupem."],
+  [17538, "Při vyučování dává pozor.", "Při vyučování dávají pozor."],
+  [17540, "Dává pozor na děti.", "Dávají pozor na děti."],
   [17600, "Pospíchá před školou.", "Pospíchají před školou."],
   [17602, "Zpomaluje u školy.", "Zpomalují u školy."],
   [17604, "Uklidňuje se po několika minutách.", "Uklidňují se po několika minutách."],

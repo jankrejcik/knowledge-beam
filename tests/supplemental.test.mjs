@@ -156,3 +156,17 @@ test("the only includes the article in the answer and focus", () => {
   assert.equal(cards.get(12535).focus, "the only");
   assert.equal(cards.get(12535).answer, "jediný");
 });
+
+test("attention, supervision and warnings have distinct contexts", () => {
+  for (const [id, base, third, context, cs] of [
+    [16538, "pay attention", "pays attention", "in class", "dávat pozor při vyučování"],
+    [16540, "keep an eye on", "keeps an eye on", "the children", "dávat pozor na děti"],
+    [16606, "watch out", "watches out", "for broken glass", "dávat pozor na rozbité sklo"],
+  ]) {
+    assert.equal(cards.get(id).prompt, cs);
+    assert.equal(cards.get(id).answer, base);
+    assert.equal(cards.get(id + 1).focus, base);
+    assert.equal(cards.get(id + 1000).en, `She ${third} ${context}.`);
+    assert.equal(cards.get(id + 1001).en, `They ${base} ${context}.`);
+  }
+});

@@ -41,6 +41,8 @@ export const practical = {
     [16532, 9, "rebook", "přebookovat", "rebook a flight", "přebookovat let", undefined, ["travel"]],
     [16534, 8, "commute", "dojíždět", "commute by train", "dojíždět vlakem", undefined, ["small-talk", "travel"]],
     [16536, 9, "validate", "označit", "validate the ticket before boarding", "označit jízdenku před nástupem", undefined, ["travel"]],
+    [16538, 7, "pay attention", "dávat pozor", "pay attention in class", "dávat pozor při vyučování", undefined, ["school"]],
+    [16540, 10, "keep an eye on", "dávat pozor na", "keep an eye on the children", "dávat pozor na děti", undefined, ["everyday"]],
   ],
   phrasal: [
     [16600, 6, "hurry up", "pospíšit si", "hurry up before school", "pospíšit si před školou", undefined, ["everyday"]],

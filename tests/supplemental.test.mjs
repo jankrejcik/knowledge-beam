@@ -144,3 +144,9 @@ test("on Fridays describes a weekly habit in both directions and sentences", () 
   assert.equal(cards.get(17646).cs, "V pátky jí mimo domov.");
   assert.equal(cards.get(17647).cs, "V pátky jedí mimo domov.");
 });
+
+test("the full expression be afraid of includes the verb and preposition", () => {
+  assert.equal(cards.get(19060).answer, "be afraid of");
+  assert.equal(cards.get(19061).focus, "be afraid of");
+  assert.equal(cards.get(19061).prompt, "be afraid of the dark");
+});

@@ -66,7 +66,7 @@ export const practical = {
     [16640, 7, "take back", "vrátit", "take back a faulty item", "vrátit vadné zboží", undefined, ["shopping"]],
     [16642, 8, "move in", "nastěhovat se", "move in on Saturday", "nastěhovat se v sobotu", undefined, ["small-talk", "everyday"]],
     [16644, 8, "move out", "odstěhovat se", "move out in June", "odstěhovat se v červnu", undefined, ["small-talk", "everyday"]],
-    [16646, 7, "eat out", "jíst mimo domov", "eat out on Fridays", "v pátek jíst mimo domov", undefined, ["food", "small-talk"]],
+    [16646, 7, "eat out", "jíst mimo domov", "eat out on Fridays", "v pátky jíst mimo domov", undefined, ["food", "small-talk"]],
     [16648, 7, "clean up", "uklidit", "clean up after the party", "uklidit po oslavě", undefined, ["everyday"]],
     [16650, 8, "check out", "prohlédnout si", "check out the new café", "prohlédnout si novou kavárnu", undefined, ["small-talk", "food"]],
     [16652, 8, "come across", "narazit na", "come across old photos", "narazit na staré fotky", undefined, ["small-talk", "everyday"]],

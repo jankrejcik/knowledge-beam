@@ -39,7 +39,7 @@ export const supplementalTranslations = [
   [17640, "Vrací vadné zboží.", "Vracejí vadné zboží."],
   [17642, "Nastěhuje se v sobotu.", "Nastěhují se v sobotu."],
   [17644, "Odstěhuje se v červnu.", "Odstěhují se v červnu."],
-  [17646, "Jí v pátek mimo domov.", "Jedí v pátek mimo domov."],
+  [17646, "V pátky jí mimo domov.", "V pátky jedí mimo domov."],
   [17648, "Uklízí po oslavě.", "Uklízejí po oslavě."],
   [17650, "Jde se podívat do nové kavárny.", "Jdou se podívat do nové kavárny."],
   [17652, "Naráží na staré fotky.", "Narážejí na staré fotky."],

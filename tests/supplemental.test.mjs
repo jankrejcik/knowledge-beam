@@ -137,3 +137,10 @@ test("new present sentences retain the selected meanings and whole phrasal verb"
   assert.equal(cards.get(24092).answer, "zips up");
   assert.equal(cards.get(24093).answer, "zip up");
 });
+
+test("on Fridays describes a weekly habit in both directions and sentences", () => {
+  assert.equal(cards.get(16646).prompt, "v pátky jíst mimo domov");
+  assert.equal(cards.get(16647).prompt, "eat out on Fridays");
+  assert.equal(cards.get(17646).cs, "V pátky jí mimo domov.");
+  assert.equal(cards.get(17647).cs, "V pátky jedí mimo domov.");
+});

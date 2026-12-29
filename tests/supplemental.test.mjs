@@ -177,3 +177,8 @@ test("without is a standalone target in the phrase tea without sugar", () => {
   assert.equal(cards.get(19069).focus, "without");
   assert.equal(cards.get(19069).answer, "bez");
 });
+
+test("the currency name euro stays lowercase inside both phrases", () => {
+  assert.equal(cards.get(13930).prompt, "jedno euro");
+  assert.equal(cards.get(13931).prompt, "one euro");
+});

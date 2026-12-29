@@ -63,6 +63,24 @@ export const supplementalTranslations = [
   [21318, "Upozorňuje na překlep.", "Upozorňují na překlep."],
   [21320, "Zasahuje při sporu.", "Zasahují při sporu."],
   [21322, "Přichází o slevu.", "Přicházejí o slevu."],
+  [24022, "Odpovídá na otázku ve třídě.", "Odpovídají na otázku ve třídě."],
+  [24024, "Rádio funguje bez baterií.", "Rádia fungují bez baterií."],
+  [24078, "Bouřka způsobuje výpadek proudu.", "Bouřky způsobují výpadek proudu."],
+  [24080, "Školní výlet závisí na počasí.", "Školní výlety závisí na počasí."],
+  [24082, "Odděluje papír od plastu.", "Oddělují papír od plastu."],
+  [24084, "Třídí knihy podle barev.", "Třídí knihy podle barev."],
+  [24086, "Bláto po bouřce pokrývá cestu.", "Mokré listy po bouřce pokrývají cestu."],
+  [24088, "Používá znovu skleněné zavařovačky.", "Používají znovu skleněné zavařovačky."],
+  [24090, "Cáká v kalužích.", "Cákají v kalužích."],
+  [24092, "Zapíná bundu na zip.", "Zapínají bundu na zip."],
+  [24144, "Vypouští lišku zpět do přírody.", "Vypouštějí lišku zpět do přírody."],
+  [24146, "Léčí kožní infekci.", "Léčí kožní infekci."],
+  [24148, "Podává zprávu o zápase.", "Podávají zprávu o zápase."],
+  [24150, "Přiřazuje každé slovo k obrázku.", "Přiřazují každé slovo k obrázku."],
+  [24152, "Stojí před těžkým rozhodnutím.", "Stojí před těžkým rozhodnutím."],
+  [24182, "Udržuje stálou rychlost.", "Udržují stálou rychlost."],
+  [24184, "Zastupuje třídu na schůzkách.", "Zastupují třídu na schůzkách."],
+  [24186, "Záplava nastává po silném dešti.", "Záplavy nastávají po silném dešti."],
 ];
 
 // Czech sentence translations share these English subjects unless overridden.
@@ -70,6 +88,11 @@ const customSubjects = new Map([
   [17200, ["She", "You"]],
   [21200, ["The airline", "The airlines"]],
   [21310, ["The deal", "The deals"]],
+  [24024, ["The radio", "The radios"]],
+  [24078, ["A storm", "Storms"]],
+  [24080, ["The school trip", "The school trips"]],
+  [24086, ["Mud", "Wet leaves"]],
+  [24186, ["A flood", "Floods"]],
 ]);
 export const supplementalSubjects = new Map(
   supplementalTranslations.map(([id]) => [id - 1000, customSubjects.get(id) ?? ["She", "They"]]),

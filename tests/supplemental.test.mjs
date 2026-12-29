@@ -6,7 +6,8 @@ import { catalog } from "../public/lesson.js";
 const cards = new Map(catalog().flatMap(group => group.cards.map(card => [card.id, card])));
 
 test("Cambridge source levels distinguish the new sets and preserve existing meanings", () => {
-  const entries = ["nouns", "adjectives", "verbs", "phrasal"].flatMap(words);
+  const entries = ["nouns", "adjectives", "verbs", "phrasal"].flatMap(words)
+    .filter(word => word.cefrSource === "cambridge");
   assert.equal(entries.filter(word => word.cefr === "Pre A1").length, 33);
   assert.equal(entries.filter(word => word.cefr === "A1").length, 43);
   assert.equal(cards.get(12082).cefr, "B1");
@@ -60,9 +61,10 @@ test("preposition cards ask for the full expression in either direction", () => 
 });
 
 test("the B2 supplement covers both directions and the generated sentences", () => {
-  const entries = ["nouns", "adjectives", "verbs", "phrasal"].flatMap(words).filter(word => word.id >= 20000);
+  const entries = ["nouns", "adjectives", "verbs", "phrasal"].flatMap(words)
+    .filter(word => word.id >= 20000 && word.id < 20500);
   assert.equal(entries.length, 50);
-  assert.equal([...cards.values()].filter(card => card.id >= 20000).length, 140);
+  assert.equal([...cards.values()].filter(card => card.id >= 20000 && card.id < 23000).length, 140);
   for (const word of entries) {
     const [forward, backward] = [cards.get(word.id), cards.get(word.id + 1)];
     assert.equal(word.cefr, "B2");
@@ -77,4 +79,61 @@ test("the B2 supplement covers both directions and the generated sentences", () 
   assert.equal(cards.get(21210).answer, "reimburses");
   assert.equal(cards.get(21210).cefr, "B2");
   assert.equal(cards.get(21210).cefrSource, "estimate");
+});
+
+test("the frequency and school supplement creates two cards for each new meaning", () => {
+  const counts = { nouns: 66, verbs: 17, adjectives: 12, phrasal: 1 };
+  const bands = new Map([["A1", 0], ["A2", 0], ["B1", 0], ["B2", 0]]);
+  let frequencyCount = 0;
+  for (const [topic, count] of Object.entries(counts)) {
+    const entries = words(topic);
+    const newEntries = entries.filter(word => word.id >= 23000 && word.id < 24000);
+    assert.equal(newEntries.length, count);
+    for (const word of newEntries) {
+      const { id, english, czech, en, cs, inflected, cefr, tags } = word;
+      assert.equal(id % 2, 0);
+      assert.equal(entries.filter(entry => entry.english === english && entry.czech === czech).length, 1);
+      const forward = cards.get(id);
+      const reverse = cards.get(id + 1);
+      assert.deepEqual([forward.prompt, forward.focus, forward.answer], [cs, inflected, english]);
+      assert.deepEqual([reverse.prompt, reverse.focus, reverse.answer], [en, english, czech]);
+      for (const card of [forward, reverse]) {
+        assert.ok(card.prompt.includes(card.focus));
+        assert.equal(card.concept, id);
+        assert.equal(card.cefr, cefr);
+        assert.equal(card.cefrSource, "estimate");
+        assert.deepEqual(card.tags, tags);
+      }
+      assert.equal(forward.level - reverse.level, 2);
+      if (topic === "verbs" || topic === "phrasal") {
+        assert.ok(en.startsWith(english + " "));
+        for (const card of [cards.get(id + 1000), cards.get(id + 1001)]) {
+          assert.equal(card.concept, id);
+          assert.equal(card.cefr, cefr);
+          assert.equal(card.cefrSource, "estimate");
+          assert.match(card.cs, /\.$/);
+        }
+      }
+      if (tags.includes("ngsl")) frequencyCount++;
+      bands.set(cefr, bands.get(cefr) + 1);
+    }
+  }
+  assert.equal(frequencyCount, 64);
+  assert.deepEqual([...bands.values()], [13, 36, 34, 13]);
+});
+
+test("new present sentences retain the selected meanings and whole phrasal verb", () => {
+  for (const [id, en, cs] of [
+    [24022, "She answers a question in class.", "Odpovídá na otázku ve třídě."],
+    [24024, "The radio works without batteries.", "Rádio funguje bez baterií."],
+    [24081, "The school trips depend on the weather.", "Školní výlety závisí na počasí."],
+    [24086, "Mud covers the path after the storm.", "Bláto po bouřce pokrývá cestu."],
+    [24092, "She zips up the jacket.", "Zapíná bundu na zip."],
+    [24150, "She matches each word to a picture.", "Přiřazuje každé slovo k obrázku."],
+  ]) {
+    assert.equal(cards.get(id).en, en);
+    assert.equal(cards.get(id).cs, cs);
+  }
+  assert.equal(cards.get(24092).answer, "zips up");
+  assert.equal(cards.get(24093).answer, "zip up");
 });

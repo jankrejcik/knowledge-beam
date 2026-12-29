@@ -5,6 +5,7 @@ import { starters, movers } from "./starters-movers.js";
 import { practical } from "./practical.js";
 import { prepositions } from "./prepositions.js";
 import { upperIntermediate } from "./advanced.js";
+import { generalVocabulary } from "./general-vocabulary.js";
 
 export const vocabularySources = [
   [flyers, "A2"],
@@ -15,6 +16,7 @@ export const vocabularySources = [
   [practical],
   [{ prepositions }],
   [upperIntermediate, "B2", "estimate"],
+  ...generalVocabulary,
 ];
 
 // ID, English phrase, Czech verb, object, dictionary form, optional focus without preposition.

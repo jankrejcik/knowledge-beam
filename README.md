@@ -78,9 +78,17 @@ Při porovnání se počítá slovní druh a význam. Zkratky, běžné pravopis
 
 Přibylo 1 474 podstatných jmen, 462 přídavných jmen, 398 sloves a 86 položek ve frázových slovesech. Celkem jde o 2 420 nových hesel ve dvou směrech a 954 vět v přítomném čase.
 
+## Pokrytí Cambridge English
+
+- **Papírové Young Learners.** Použili jsme tři samostatné abecední oddíly Pre A1 Starters, A1 Movers a A2 Flyers z vydání 2025. Kumulativní abecední seznamy od str. 17 a 23 opakují hesla z těchto úrovní. Mluvnický rejstřík od str. 31 a tematický rejstřík od str. 38 jsme samostatně nezařazovali. Pokrytí se týká vybraných slovních druhů a významů popsaných výše. Obrázkové slovníčky slouží k procvičování této slovní zásoby. [Cambridge Young Learners 2025](https://www.cambridgeenglish.org/Images/739104-starters-movers-flyers-word-list-2025.pdf#page=2) · [Příprava na Starters](https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/starters/preparation/)
+- **Digitální Young Learners.** Pre A1 Starters Digital a A1 Movers Digital mají vlastní abecední a tematické seznamy i přehled změn oproti papíru. Neproběhlo jejich systematické porovnání. Část položek už má karty, například „pond“ a „wardrobe“. Nově procvičujeme „acrobat“, „ice rink“ a „skate park“. Samostatné cíle jako „make friends“ a „swim shorts“ stále chybějí. [Cambridge Digital Wordlists](https://www.cambridgeenglish.org/br/Images/722860-dyl-wordlists.pdf#page=3)
+- **A2 Key a A2 Key for Schools.** Společný seznam ze srpna 2025 jsme zatím samostatně nezpracovali. Obsahuje i cíle, které už procvičujeme, například „write down“ a „work out“ ve významu „cvičit“. Jiné chybějí, například „working hours“. Zvlášť uvádí slovní skupiny a tematický přehled. [A2 Key 2025](https://www.cambridgeenglish.org/Images/506886-a2-key-2020-vocabulary-list.pdf)
+- **B1 Preliminary a B1 Preliminary for Schools.** Využili jsme společný abecední seznam. Tematická příloha vydání 2025 přeskupuje abecední hesla. Samostatnou kontrolou neprošly slovní skupiny z první přílohy ani všechny slovní druhy. [B1 Preliminary 2025](https://www.cambridgeenglish.org/Images/506887-b1-preliminary-vocabulary-list.pdf#page=3)
+- **B2 a vyšší zkoušky.** Cambridge nevydává obecné zkouškové seznamy nad B1. English Vocabulary Profile nabízí širší referenci podle konkrétních významů až po C2. [Cambridge Research Notes](https://www.cambridgeenglish.org/Images/561337-key-preliminary-revisions-wordlists.pdf#page=4) · [English Vocabulary Profile](https://assets.cambridgeenglish.org/webinars/overview-of-cambridge-english-key-for-schools.pdf#page=16)
+
 ## Frázová slovesa
 
-Samostatná kategorie má 138 položek. K deseti původním výrazům ze seznamu Minnesotské univerzity přibylo 86 výrazů z B1, 3 z A1, 27 z praktických situací a 12 z výběru B2. Každý význam má překlady v obou směrech a dvě věty v přítomném čase. U „take off“ se procvičuje „vzlétnout“ i „svléknout si“. Starší spojení jako „turn on“ a „turn off“ zůstávají mezi slovesy se svou historií. [Seznam 150 nejčastějších frázových sloves Minnesotské univerzity](https://ccaps.umn.edu/documents/DCP/ESL-150-Most-Common-Phrasal-Verbs.pdf)
+Samostatná kategorie má 139 položek. K deseti původním výrazům ze seznamu Minnesotské univerzity přibylo 86 výrazů z B1, 3 z A1, 27 z praktických situací, 12 z výběru B2 a „zip up“ ze školní a tematické sady. Každý význam má překlady v obou směrech a dvě věty v přítomném čase. U „take off“ se procvičuje „vzlétnout“ i „svléknout si“. Starší spojení jako „turn on“ a „turn off“ zůstávají mezi slovesy se svou historií. [Seznam 150 nejčastějších frázových sloves Minnesotské univerzity](https://ccaps.umn.edu/documents/DCP/ESL-150-Most-Common-Phrasal-Verbs.pdf)
 
 ## Praktická angličtina a předložky
 
@@ -90,11 +98,21 @@ Praktická sada přidává 63 hesel pro běžný rozhovor, cestování, nákupy,
 
 Praktický výběr přidává 50 hesel B2 pro práci, plánování, cestování a řešení problémů. Patří sem například „request reimbursement“, „rule out a fault“ a „miss out on a discount“. Jde o autorský výběr a odhad úrovně pro daný význam a spojení. Nová hesla přidávají 100 překladových karet a 40 vět v přítomném čase.
 
-Celkem je tu 3 391 položek ve dvou směrech, 1 592 vět pro přítomný čas, 30 vět pro be a 87 nepravidelných sloves. To je 8 491 karet a 8 386 samostatně plánovaných dovedností.
+## Častá slova a školní témata
+
+Nová sada má 96 hesel. Přidává 66 podstatných jmen, 17 sloves, 12 přídavných jmen a jedno frázové sloveso. Výsledkem je 192 karet překladu a 36 vět v přítomném čase. Odhady CEFR rozdělují hesla na 13 A1, 36 A2, 34 B1 a 13 B2. Základní obtížnost spojení je 7–23, výsledné karty jsou na stupních 6–26.
+
+Výběr 64 hesel vychází z frekvenčního pořadí New General Service List 1.2. Tvar jsme nejdřív porovnali s procvičovanými cíli, pak ověřili slovní druh a význam. Přidali jsme nové cíle jako „task“ i jiné významy dosavadních tvarů, například „answer“ pro odpověď na otázku vedle zvednutí telefonu. Varianty jsme zohlednili, například britské „programme“ pro nový význam hesla „program“. Příklady, české překlady, obtížnost i CEFR jsme určili pro konkrétní použití. CEFR jsme u vybraných hesel, například „answer“, „church“ a „maintain“, porovnali s Oxfordem. [Oxford 3000 podle CEFR](https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/The_Oxford_3000_by_CEFR_level.pdf)
+
+Dalších 32 hesel doplňuje běžné školní okruhy. Patří mezi ně škola, cestování a počasí v návaznosti na Project, třída a zvířata podle témat Kid’s Box a každodenní situace a vesmír v návaznosti na Wow!English. V katalogu je najdeš podle štítků jako `school`, `weather`, `animals` a `space`. Řazení podle konkrétních lekcí těchto učebnic v aplikaci není. [Project 1](https://www.oup.es/wp-content/uploads/2025/03/Project4E-Upgraded_SB1_TableofContents.pdf#page=1) · [Project 2](https://www.oup.es/wp-content/uploads/2025/03/Project4E-Upgraded_SB2_TableofContents.pdf#page=1) · [Kid’s Box](https://assets.cambridge.org/97884132/24411/frontmatter/9788413224411_frontmatter.pdf#page=4) · [Wow!English](https://www.wowenglish.com/en/frequently-asked-questions/)
+
+Zdroj hesel označených `ngsl` je **New General Service List 1.2** od Charlese Brownea, Brenta Culligana a Josepha Phillipse. Členství a frekvenční pořadí jsme ověřovali ve zveřejněné distribuci Wordecks. Její přiřazení úrovní jsme nepřebírali. Úprava zahrnuje zkrácený výběr, vlastní významy, fráze, české překlady a metadata. Data v `public/general-vocabulary.js` jsou dostupná pod licencí CC BY-SA 4.0. [NGSL 1.2](https://www.newgeneralservicelist.com/new-general-service-list) · [Wordecks](https://wordecks.app/ngsl/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+Celkem je tu 3 487 položek ve dvou směrech, 1 628 vět pro přítomný čas, 30 vět pro be a 87 nepravidelných sloves. To je 8 719 karet a 8 614 samostatně plánovaných dovedností.
 
 ## Výběr tréninku
 
-- Ve 3. osobě se střídá 672 různých sloves a slovesných spojení včetně have/has. U víceslovných spojení se mění jen první slovo, například „have to“ na „has to“ nebo „be made of“ na „is made of“ a „are made of“. U počasí se střídá kladná a záporná věta, například „It rains“ a „It doesn't rain“.
+- V přítomném čase se střídá 743 různých sloves a slovesných spojení včetně have/has. U víceslovných spojení se mění jen první slovo, například „have to“ na „has to“ nebo „be made of“ na „is made of“ a „are made of“. U počasí se střídá kladná a záporná věta, například „It rains“ a „It doesn't rain“.
 - Modální slovesa can, could, may, might, must, ought, shall, should, will a would se procvičují pouze v překladech. Totéž platí pro minulou vazbu „used to“ a sloveso „afford“, které se v tomto významu běžně pojí s „can“ nebo „could“.
 - Běžné losování přeskočí slovesa z šesti posledních tahů, pokud má jinou možnost. Časté vzory dostanou místo průběžně i při malé váze. Plánované opravy mají přednost.
 - Detail tématu řadí karty podle počtu chyb v uchované historii. Při shodě rozhoduje vyšší podíl chyb. „Procvičit moje chyby“ připraví 6–39 otázek podle počtu chybných karet v otevřené oblasti. Vybere až 30 nejčastěji chybných karet v původním směru a proloží je dalšími otázkami z téže oblasti. Hodnocení se uloží. Po skončení kola nebo volbou „Zpět k otázce“ se vrátíš k rozdělané otázce.
@@ -146,7 +164,9 @@ Při srovnání variant měň jeden parametr a použij stejné výchozí histori
 
 Nastavení otevřeš ozubeným kolečkem vpravo nahoře. Dev stats rozbalíš pod přehledem témat. Zavření tě vrátí ke stejné otázce. Pro ladění rozlišuj tři rozsahy.
 
-U aktuální otázky najdeš ID karty, pojmu i dovednosti, obtížnost 1–30, oblast a směr, text zadání a řešení, označení CEFR se zdrojem a případné tematické štítky. Pokrok hráče zahrnuje až sedm známek, fázi a termín opakování. Ze známek se počítá váha otázky. V katalogu můžeš hledat podle textu, ID, oblasti, CEFR nebo štítku a řadit podle obtížnosti.
+U aktuální otázky najdeš ID karty, pojmu i dovednosti, obtížnost 1–30, oblast a směr, text zadání a řešení, označení CEFR se zdrojem a případné tematické štítky. Pokrok hráče zahrnuje až sedm známek, fázi a termín opakování. Ze známek se počítá váha otázky.
+
+V katalogu můžeš vyhledávat podle textu, ID, oblasti, CEFR nebo štítku a řadit podle obtížnosti. Při dotazu `ngsl nouns` se musí shodovat obě části dotazu. Vyhledávání ignoruje diakritiku a velikost písmen. Výsledky zahrnují oba směry překladu i výskyty v příkladech. Pro přesné ověření, zda je výraz samostatný cíl, použij `words(topic)` a pole `english`, případně `catalog()` a odpovědi překladových karet.
 
 Všechny karty mají označení CEFR. „Cambridge“ u překladových karet označuje seznam, ze kterého bylo heslo převzato. Hodnota se může lišit od úrovně, na které se s daným významem žák setká poprvé. Ostatní přiřazení jsou autorské odhady podle běžnosti, významu a náročnosti spojení nebo tvaru. Věty v přítomném čase zohledňují obtížnost použité slovní zásoby, takže pokročilejší označení může mít i věta s jednoduchou gramatikou. Model učení pracuje s interní obtížností od 1 do 30.
 
@@ -171,15 +191,17 @@ U hosta bez bajtu v2 hledá `legacyHistory` původní JSON podle kategorie, angl
 
 ### Rozšíření obsahu a formátu
 
-Každá věta na doplnění slovesa má v `translations.js` český překlad pod ID karty. Překlady dvojic vět přidej pod ID první věty. Původní frázová slovesa je načítají z `phrasal.js`, slovesa B1 z `preliminary-sentences.js` a nové věty z Pre A1, A1 a praktické sady ze `supplemental-sentences.js`. Podměty určuje `preliminarySubjects` nebo `supplementalSubjects` podle ID významu.
+Každá věta na doplnění slovesa má v `translations.js` český překlad pod ID karty. Překlady dvojic vět přidej pod ID první věty. Původní frázová slovesa je načítají z `phrasal.js`, slovesa B1 z `preliminary-sentences.js` a další věty ze `supplemental-sentences.js`. Podměty určuje `preliminarySubjects` nebo `supplementalSubjects` podle ID významu.
 
-První číslo řádku je trvalé počáteční ID. Pořadí ani pravopis na v2 nemají vliv. Při změně významu přiděl nové ID. Vyřazená ID nikdy znovu nepoužívej. Pro další blok použij **23000** a vyšší ID. Původní věty mají rezervováno 1000–1859 a dovednosti 2000–2859 a 2900–2902. A2 má vyhrazeno 3000–3999 pro překlady, 4000–4999 pro věty a 5000–5999 pro jejich dovednosti. První sada frázových sloves má ve stejném pořadí rezervováno 6000–6999, 7000–7999 a 8000–8999. Při přidání aktualizuj počty a ověř unikátnost ID i sdílení termínů v testech.
+První číslo řádku je trvalé počáteční ID. Pořadí ani pravopis na v2 nemají vliv. Při změně významu přiděl nové ID. Vyřazená ID nikdy znovu nepoužívej. Původní věty mají rezervováno 1000–1859 a dovednosti 2000–2859 a 2900–2902. A2 má vyhrazeno 3000–3999 pro překlady, 4000–4999 pro věty a 5000–5999 pro jejich dovednosti. První sada frázových sloves má ve stejném pořadí rezervováno 6000–6999, 7000–7999 a 8000–8999. Při přidání aktualizuj počty a ověř unikátnost ID i sdílení termínů v testech.
 
 B1 využívá 9000–9799 pro slovesa a 9800–9999 pro frázová slovesa. Věty mají 10000–10999 a jejich dovednosti 11000–11999. Přídavná jména mají 12000–12999 a podstatná 13000–15999.
 
 Pre A1, A1 a praktická sada využívají 16000–16999, věty 17000–17999 a jejich dovednosti 18000–18999. Předložková spojení mají překlady v rozsahu 19000–19999. B2 využívá 20000–20499 pro překlady, 21000–21499 pro věty a 22000–22499 pro jejich dovednosti. Rozsahy 20500–20999, 21500–21999 a 22500–22999 jsou rezervované pro vyřazenou sadu C1. Její ID se znovu nepoužívají.
 
-Registr `vocabularySources` spojuje moduly podle témat a může dodat `cefr` a `cefrSource`. Odhady u starší slovní zásoby využívají základní obtížnost s výjimkami podle jednotlivých významů. Gramatické karty mají vždy `cefrSource: "estimate"`. Za volitelným českým zvýrazněním může být pole `tags` s hodnotami `small-talk`, `travel`, `emergencies`, `shopping`, `food`, `health`, `everyday` a `work`. Štítky slouží jako metadata a nemění výběr karet.
+Frekvenční a tematická sada má vyhrazeno 23000–23999 pro překlady, 24000–24999 pro věty a 25000–25999 pro jejich dovednosti. Další samostatný blok začíná na **26000**.
+
+Registr `vocabularySources` spojuje moduly podle témat a může dodat `cefr` a `cefrSource`. Odhady u starší slovní zásoby využívají základní obtížnost s výjimkami podle jednotlivých významů. Gramatické karty mají vždy `cefrSource: "estimate"`. Za volitelným českým zvýrazněním může být pole `tags` se štítky témat nebo původu, například `travel`, `school`, `space` a `ngsl`. Štítky slouží k vyhledávání v katalogu.
 
 | Zdroj | Rezervace na řádek |
 |---|---|
